@@ -1,0 +1,42 @@
+{
+  "active_ticket": null,
+  "authorization_refs": [],
+  "baseline": {
+    "kind": "inventory",
+    "ref": "34d59f17f9ace6ab9d189d0c4ac6b6059a76e1acdc8b9d077b48efb9a60e2a81"
+  },
+  "blockers": [],
+  "effort_id": "001-catalogo-local",
+  "inputs": {
+    "contract": {
+      "fingerprint": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f",
+      "path": "specs/001-catalogo-local/spec.md",
+      "revision": 1
+    },
+    "plan": {
+      "fingerprint": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+      "path": "specs/001-catalogo-local/plan.md",
+      "revision": 1
+    }
+  },
+  "last_evidence": null,
+  "last_invalidation": {
+    "evidence": [],
+    "inputs": {
+      "plan": {
+        "current": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+        "path": "specs/001-catalogo-local/plan.md",
+        "recorded": "e7e2120558ba467eb3bf49986f5847b5d60895a100f4ff0a459b2c830e8bfeda"
+      }
+    },
+    "timestamp": "2026-12-07T21:01:09+00:00"
+  },
+  "mode": "standard",
+  "next_action": "Nova sessão: hybrid-start em 001-catalogo-local e executar TK-001 (marco M1 = TK-001, TK-003, TK-002, TK-004)",
+  "pending_questions": [],
+  "phase": "implementation",
+  "revision": 6,
+  "schema_version": "1.0",
+  "status": "active",
+  "updated_at": "2026-12-07T21:01:09+00:00"
+}

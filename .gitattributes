@@ -1,0 +1,6 @@
+# Finais de linha LF em todas as máquinas: os fingerprints do kit Hybrid dependem do conteúdo exato.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.onnx binary
+*.safetensors binary

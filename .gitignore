@@ -1,0 +1,29 @@
+# Dependências e builds
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Dados locais do oh-my-tools (catálogo, modelos, caches)
+*.db
+*.db-wal
+*.db-shm
+.omt/
+
+# Dados do autor que podem citar repositórios privados (spec: decisão "Dados do autor")
+eval/local/
+fixtures/recorded/private/
+
+# Projeções geradas por sessão do kit Hybrid
+.hybrid/packets/
+
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
