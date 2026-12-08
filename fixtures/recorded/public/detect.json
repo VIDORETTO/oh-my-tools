@@ -1,0 +1,44 @@
+{
+  "viewer": {
+    "login": "fixture-user",
+    "starredRepositories": {
+      "totalCount": 149,
+      "edges": [
+        {
+          "starredAt": "2026-12-07T23:43:11Z",
+          "node": {
+            "id": "R_kgDOUEedyA",
+            "nameWithOwner": "monid-ai/monid",
+            "isPrivate": false,
+            "pushedAt": "2026-12-03T06:17:33Z",
+            "updatedAt": "2026-12-08T00:47:22Z"
+          }
+        }
+      ]
+    },
+    "repositories": {
+      "totalCount": 39,
+      "nodes": [
+        {
+          "id": "R_kgDOV6-IZg",
+          "nameWithOwner": "fixture-user/t3code",
+          "isPrivate": false,
+          "pushedAt": "2026-12-07T23:55:40Z",
+          "updatedAt": "2026-11-29T04:21:17Z",
+          "defaultBranchRef": {
+            "target": {
+              "oid": "1329d710f2de5f5bc266b2e01a6abe0a006f1f00"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "rateLimit": {
+    "cost": 1,
+    "remaining": 4997,
+    "resetAt": "2026-12-08T01:50:35Z",
+    "limit": 5000,
+    "used": 3
+  }
+}

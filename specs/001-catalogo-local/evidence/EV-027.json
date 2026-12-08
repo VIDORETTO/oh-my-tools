@@ -1,0 +1,41 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-check",
+  "cwd": ".",
+  "duration_s": 77.93,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; vitest EBADENGINE, node:sqlite ExperimentalWarning); FakeGitHub/fixtures only, no network; rerun after TK-008 (incremental sync, migration 004)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-027",
+  "input_fingerprints": {
+    "package.json": "4f5dd20c721266ff1b092459c7a33f5932fe4ba73bc05d72ca67ca62ca58d259",
+    "packages/cli": "452db68d9a0a79a18de728ad5849751e472c02282304017f528d5b7032b535a4",
+    "packages/core": "0681b00954328552481e3378fc90f9740c500cc94cd9071dbadbfbdec0a04cb4",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f",
+    "tsconfig.base.json": "e9babccdca7c490f9185e3f96cbb1aa34181f53e74d5a6f7ba09750a68a91d8c",
+    "vitest.config.ts": "a0bbdb9adb4323658a4be9ae857bb9bcf039be76a1d16e0902656b94f0fcda2a"
+  },
+  "input_paths": [
+    "package.json",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "packages/core",
+    "packages/cli",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 77.93s",
+  "output_sha256": "aaf6740bbd44c5789d05f31bbf51c7ec800d80e5405d9eb24c7e14a89de1d2e0",
+  "procedure": "npm install && npm run check",
+  "result": "passed",
+  "tested_revision": "local:d88201b833b4c33dadb9ac1b5712f13c26ebbe357d68bf8431e9540b1c58b35c",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-08T02:38:58+00:00"
+}

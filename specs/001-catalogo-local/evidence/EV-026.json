@@ -1,0 +1,27 @@
+{
+  "acceptance_refs": [
+    "AC-041"
+  ],
+  "check_id": "tk007-author-golden",
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1",
+  "evidence_refs": [],
+  "execution_status": "observed_only",
+  "id": "EV-026",
+  "input_fingerprints": {
+    "scripts/golden/draft.ts": "94bba205bfd4d35713ff0a1f6145752b95151f8070d785c8e744ecbcb0f794ae",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "scripts/golden/draft.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Not executed: needs the author's real catalog (no omt sync with the real account authorized in this session) and labels that only the author can decide (FR-024, SC-007).",
+  "observations": "Draft script validated end to end against the fictional catalog only (21 queries, 6 none, refuses versioned output paths).",
+  "procedure": "npx tsx scripts/golden/draft.ts --out eval/local/golden.draft.toml (real catalog) + author review: eval/local/golden.toml with >= 60 confirmed queries, PT and EN, ~30% none",
+  "result": "not_run",
+  "tested_revision": "local:92295c20c2005222884aeab8c78644214a4b039684552e72619255611836b127",
+  "ticket": "TK-007",
+  "timestamp": "2026-12-08T02:19:13+00:00"
+}

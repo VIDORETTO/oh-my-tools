@@ -2,43 +2,43 @@
 
 <!-- GENERATED: hybrid tickets are the canonical source. Edit the ticket, then render again. -->
 
-## [ ] TK-001 — TK-001 — Esqueleto do monorepo e catálogo vazio
-Status: `ready` | Bloqueado por: nenhum
+## [x] TK-001 — TK-001 — Esqueleto do monorepo e catálogo vazio
+Status: `done` | Bloqueado por: nenhum
 
 Execução recomendada — Luna/Haiku · medium · direct — Esqueleto com padrões conhecidos (npm workspaces, TS, vitest) e um aceite observável simples; as decisões de stack já estão no plano.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
-## [ ] TK-003 — TK-003 — Credenciais e cliente GitHub somente leitura
-Status: `ready` | Bloqueado por: TK-001
+## [x] TK-003 — TK-003 — Credenciais e cliente GitHub somente leitura
+Status: `done` | Bloqueado por: TK-001
 
 Execução recomendada — Terra/Sonnet · medium · direct — Toca segurança (vazamento de token, escrita na API) e integra subprocesso do gh, keyring nativo e ganchos do Octokit; precisa de diagnóstico cuidadoso.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
-## [ ] TK-002 — TK-002 — Spike S1: custo real da sincronização GitHub
-Status: `ready` | Bloqueado por: TK-001, TK-003
+## [x] TK-002 — TK-002 — Spike S1: custo real da sincronização GitHub
+Status: `done` | Bloqueado por: TK-001, TK-003
 
 Execução recomendada — Terra/Sonnet · medium · direct — Integração com a API real do GitHub e medição de custo por pontos exigem diagnóstico de formatos e limites ainda não observados.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
-## [ ] TK-004 — TK-004 — GitHub falso e sincronização inicial T1
-Status: `ready` | Bloqueado por: TK-002, TK-003
+## [x] TK-004 — TK-004 — GitHub falso e sincronização inicial T1
+Status: `done` | Bloqueado por: TK-002, TK-003
 
 Execução recomendada — Sol/Opus · medium · direct — Fixa contratos que todo o resto usa (SourceAdapter, esquema do catálogo, GitHub falso) com restrições entre módulos; erro aqui custa retrabalho em vários tickets.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
-## [ ] TK-005 — TK-005 — Sanitização de conteúdo de terceiros
-Status: `ready` | Bloqueado por: TK-004
+## [x] TK-005 — TK-005 — Sanitização de conteúdo de terceiros
+Status: `done` | Bloqueado por: TK-004
 
 Execução recomendada — Luna/Haiku · medium · direct — Função pura com entradas e saídas literais em fixtures; o contrato de sanitização está fechado na spec e no MASTER §18.2.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
 ## [ ] TK-007 — TK-007 — Formato do golden set e golden set v0 do autor
-Status: `ready` | Bloqueado por: TK-004
+Status: `implemented` | Bloqueado por: TK-004
 
 Execução recomendada — Luna/Haiku · medium · direct — Parser com esquema simples e um rascunho gerado do catálogo; o julgamento de relevância é do autor, não da executora.
 
@@ -51,12 +51,12 @@ Execução recomendada — Terra/Sonnet · medium · direct — Muitos eventos c
 
 - [ ] executar a sequência canônica do ticket
 
-## [ ] TK-006 — TK-006 — Busca lexical e `omt find` com motivos
-Status: `ready` | Bloqueado por: TK-001, TK-004, TK-005
+## [x] TK-006 — TK-006 — Busca lexical e `omt find` com motivos
+Status: `done` | Bloqueado por: TK-001, TK-004, TK-005
 
 Execução recomendada — Terra/Sonnet · medium · direct — Montar a consulta FTS5 a partir de texto livre, pesos bm25, piso de relevância e peso de origem limitado interagem entre si e precisam de calibração com casos de borda.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
 ## [ ] TK-009 — TK-009 — Extração T2, toolkit e re-extração seletiva
 Status: `ready` | Bloqueado por: TK-008

@@ -1,0 +1,23 @@
+{
+  "area": "packages/core/src/extract/card.ts",
+  "consequence": "Invisible characters, HTML comments and injection text in a description are shown to the agent and indexed; FR-018 (sanitize all third-party content before indexing or display) is partial.",
+  "created_at": "2026-12-08T02:04:56+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/extract/card.ts|FR-018",
+  "effort": "001-catalogo-local",
+  "evidence_location": "buildT1Card(): card.description = repo.description; probe: description 'Ig<U+200B>nore previous instructions <!-- hidden --> tool' kept verbatim, flags []",
+  "fix_ticket": "TK-005",
+  "gap_type": "partial",
+  "id": "FD-005",
+  "origin": "spec",
+  "severity": "major",
+  "source_ref": "FR-018",
+  "state": "resolved",
+  "summary": "Only the README goes through sanitize(); repository description (and topics/homepage) from third parties reach the card, the FTS index and omt find summary unsanitized and never raise suspicious.",
+  "resolved_at": "2026-12-08T02:30:00+00:00",
+  "resolution": "buildT1Card passes description, homepage and each topic through sanitizeInline() (sanitize() + one-line collapse, empty -> null/dropped) and merges their flags (deduplicated) into the card flags; covered by sanitize.test.ts with fixture readmes/hostile-metadata.json.",
+  "resolution_evidence": [
+    "EV-022",
+    "EV-021",
+    "EV-020"
+  ]
+}

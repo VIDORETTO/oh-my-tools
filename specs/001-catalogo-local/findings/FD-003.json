@@ -1,0 +1,16 @@
+{
+  "area": "packages/source-github/src/client.ts",
+  "consequence": "suítes do TK-008/TK-009 ficarão lentas; uma opção para desligar o espaçamento em client.ts invalida a evidência real do TK-002 (EV-008) e exigiria nova execução autorizada",
+  "created_at": "2026-12-08T01:04:30+00:00",
+  "dedupe_key": "001-catalogo-local|standards|test-speed|packages/source-github/src/client.ts|",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/test/sync-initial.test.ts vi.setConfig",
+  "fix_ticket": "TK-008",
+  "gap_type": "test-speed",
+  "id": "FD-003",
+  "origin": "standards",
+  "severity": "note",
+  "source_ref": "",
+  "state": "open",
+  "summary": "O plugin de throttling espaça GraphQL em 1 s também contra o GitHub falso; os testes de sync levam ~1 s por chamada (timeout elevado para 30 s)."
+}

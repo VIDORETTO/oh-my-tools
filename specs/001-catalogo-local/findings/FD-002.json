@@ -1,0 +1,16 @@
+{
+  "area": "packages/source-github/src/source.ts",
+  "consequence": "uma página lenta pode consumir pontos em repetições antes de falhar",
+  "created_at": "2026-12-08T01:04:30+00:00",
+  "dedupe_key": "001-catalogo-local|spec|deferred|packages/source-github/src/source.ts|ADR-004",
+  "effort": "001-catalogo-local",
+  "evidence_location": "docs/adr/ADR-004-sync-incremental.md decisão 4; source.ts RECONCILE_PAGE_SIZE",
+  "fix_ticket": "TK-010",
+  "gap_type": "deferred",
+  "id": "FD-002",
+  "origin": "spec",
+  "severity": "minor",
+  "source_ref": "ADR-004",
+  "state": "open",
+  "summary": "L1 usa página fixa de 50 e o retry automático do Octokit em 5xx; o ADR-004 pede reduzir para 25 sem repetir a mesma página (tentativas falhas custaram pontos no S1)."
+}

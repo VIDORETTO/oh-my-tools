@@ -1,0 +1,28 @@
+{
+  "name": "@oh-my-tools/source-github",
+  "version": "0.0.0",
+  "private": true,
+  "description": "GitHub source for oh-my-tools: read-only client and credentials.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    "./client": "./src/client.ts",
+    "./credentials": "./src/credentials/index.ts",
+    "./queries": "./src/queries/index.ts",
+    "./read-only": "./src/read-only.ts",
+    "./source": "./src/source.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.2",
+    "@octokit/plugin-retry": "8.1.1",
+    "@octokit/plugin-throttling": "11.0.5",
+    "@octokit/rest": "22.0.1",
+    "@oh-my-tools/core": "0.0.0"
+  }
+}

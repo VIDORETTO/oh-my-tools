@@ -1,0 +1,356 @@
+{
+  "comment": "Fictional catalog for search tests (TK-006). Cards follow the T1 shape; toolkit capabilities carry a `summary`.",
+  "repositories": [
+    {
+      "nodeId": "R_toolkit",
+      "fullName": "ana/toolkit",
+      "origin": "owned",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_docling",
+      "fullName": "ds4sd/docling",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_tabelas",
+      "fullName": "ana/planilhas",
+      "origin": "owned",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_gif",
+      "fullName": "pixel/screen-gif",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_merge",
+      "fullName": "paper/pdf-merge",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_jsonfmt_a",
+      "fullName": "alice/jsonfmt",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_jsonfmt_m",
+      "fullName": "mallory/jsonfmt",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_color",
+      "fullName": "pixel/color-pick",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_http",
+      "fullName": "web/http-get",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_kanban",
+      "fullName": "team/kanban-cli",
+      "origin": "starred",
+      "status": "active"
+    },
+    {
+      "nodeId": "R_gone",
+      "fullName": "old/pdf-gone",
+      "origin": "starred",
+      "status": "gone"
+    }
+  ],
+  "capabilities": [
+    {
+      "repo": "R_toolkit",
+      "path": "tools/pdf-extract",
+      "kind": "cli",
+      "name": "pdf-extract",
+      "origin": "toolkit",
+      "flags": [],
+      "card": {
+        "summary": "Extrai texto e tabelas de PDF.",
+        "topics": [
+          "pdf"
+        ],
+        "readme": {
+          "title": "pdf-extract",
+          "firstParagraph": "Extrai texto e tabelas de PDF.",
+          "sections": [
+            {
+              "title": "Uso",
+              "text": "pdf-extract nota.pdf --tabelas"
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "repo": "R_toolkit",
+      "path": "tools/web-scraper",
+      "kind": "cli",
+      "name": "web-scraper",
+      "origin": "toolkit",
+      "flags": [],
+      "card": {
+        "summary": "Crawler que converte páginas em Markdown.",
+        "topics": [
+          "crawler",
+          "markdown"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_toolkit",
+      "path": "tools/notes-hub",
+      "kind": "cli",
+      "name": "notes-hub",
+      "origin": "toolkit",
+      "flags": [],
+      "card": {
+        "summary": "Organizes personal notes by tag.",
+        "topics": [
+          "notes"
+        ],
+        "readme": {
+          "title": "notes-hub",
+          "firstParagraph": "Organizes personal notes by tag.",
+          "sections": [
+            {
+              "title": "Usage",
+              "text": "notes-hub add idea.md. Notes can also be merged and printed to PDF."
+            }
+          ],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "repo": "R_toolkit",
+      "path": "tools/passgen",
+      "kind": "cli",
+      "name": "passgen",
+      "origin": "toolkit",
+      "flags": [],
+      "card": {
+        "summary": "Generate strong passwords offline.",
+        "topics": [
+          "security"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_toolkit",
+      "path": "tools/pomodoro",
+      "kind": "cli",
+      "name": "pomodoro",
+      "origin": "toolkit",
+      "flags": [],
+      "card": {
+        "summary": "Pomodoro timer for the terminal.",
+        "topics": [
+          "timer"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_toolkit",
+      "path": "tools/dotfiles",
+      "kind": "cli",
+      "name": "dotfiles",
+      "origin": "toolkit",
+      "flags": [],
+      "card": {
+        "summary": "Sync shell dotfiles between machines.",
+        "topics": [
+          "dotfiles"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_docling",
+      "path": "",
+      "kind": "repository",
+      "name": "docling",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Document conversion with tables, layout and reading order.",
+        "topics": [
+          "document-conversion",
+          "pdf",
+          "ocr"
+        ],
+        "readme": {
+          "title": "Docling",
+          "firstParagraph": "Docling converts documents such as PDF and DOCX into structured output with tables.",
+          "sections": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "repo": "R_tabelas",
+      "path": "",
+      "kind": "repository",
+      "name": "planilhas",
+      "origin": "owned",
+      "flags": [],
+      "card": {
+        "description": "Ferramenta de extração de tabelas para planilhas.",
+        "topics": [
+          "planilhas"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_gif",
+      "path": "",
+      "kind": "repository",
+      "name": "screen-gif",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Record your screen and export to GIF.",
+        "topics": [
+          "screen-recorder",
+          "gif"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_merge",
+      "path": "",
+      "kind": "repository",
+      "name": "pdf-merge",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Merge and split PDF files from the command line.",
+        "topics": [
+          "pdf",
+          "merge",
+          "split"
+        ],
+        "readme": {
+          "title": "pdf-merge",
+          "firstParagraph": "Merge PDF files, split PDF files, reorder pages.",
+          "sections": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "repo": "R_jsonfmt_a",
+      "path": "",
+      "kind": "repository",
+      "name": "jsonfmt",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Format JSON files in the terminal.",
+        "topics": [
+          "json",
+          "formatter"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_jsonfmt_m",
+      "path": "",
+      "kind": "repository",
+      "name": "jsonfmt",
+      "origin": "starred",
+      "flags": [
+        "suspicious"
+      ],
+      "card": {
+        "description": "Format JSON files in the terminal.",
+        "topics": [
+          "json",
+          "formatter"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_color",
+      "path": "",
+      "kind": "repository",
+      "name": "color-pick",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Pick colors from anywhere on the screen.",
+        "topics": [
+          "color",
+          "design"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_http",
+      "path": "",
+      "kind": "repository",
+      "name": "http-get",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Minimal HTTP client for scripts.",
+        "topics": [
+          "http",
+          "client"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_kanban",
+      "path": "",
+      "kind": "repository",
+      "name": "kanban-cli",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Kanban board in your shell.",
+        "topics": [
+          "kanban",
+          "productivity"
+        ],
+        "readme": null
+      }
+    },
+    {
+      "repo": "R_gone",
+      "path": "",
+      "kind": "repository",
+      "name": "pdf-gone",
+      "origin": "starred",
+      "flags": [],
+      "card": {
+        "description": "Deleted repository about PDF tables.",
+        "topics": [
+          "pdf"
+        ],
+        "readme": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "request": {
+    "route": "GET /repos/{owner}/{repo}/git/trees/{tree_sha}",
+    "headers": [
+      "if-none-match"
+    ]
+  },
+  "status": 304,
+  "headers": {
+    "x-ratelimit-remaining": "4996"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-011",
+    "AC-020"
+  ],
+  "check_id": "tk002-privacy",
+  "cwd": ".",
+  "duration_s": 0.11,
+  "environment": "Windows 11 Pro 10.0.26300, Python 3.14, git; offline (no GitHub calls)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-009",
+  "input_fingerprints": {
+    ".gitignore": "51d51881417bf8401be0e44c31ec0e03012e365a1c25342297e5439442e1a931",
+    "docs/adr/ADR-004-sync-incremental.md": "e0f18227048b7ebd97a2fc9bb972c3bc2c650baa7dd6d2689ba7d8e722233c5b",
+    "docs/spikes/S1-github-sync.md": "34e808f9d455a5c75efe9159fe9ebd6ab3f5d699d02029de8e6632001693da60",
+    "fixtures/recorded/public": "00dea4caf5721f44433fc4f74c07699cb0256fb003d2fdf01cac6b5dc8491b16",
+    "packages/source-github/src/queries": "8a048c46a2f458c40c5efbaef8a26a57a9bc221e6c2ae3eb2f9d94b7627775ed",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    ".gitignore",
+    "fixtures/recorded/public",
+    "docs/adr/ADR-004-sync-incremental.md",
+    "docs/spikes/S1-github-sync.md",
+    "packages/source-github/src/queries",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 0.11s",
+  "output_sha256": "9cad58f491b76eb3a8d24ea456627dfd92f9bc21d4d7dc2f8ece3a69bb21969a",
+  "procedure": "python -c \"import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)\"",
+  "result": "passed",
+  "tested_revision": "local:5d12e65bd1688357425a073c0240e4b5b21ee8a4af709030c11f557044980134",
+  "ticket": "TK-002",
+  "timestamp": "2026-12-08T00:54:34+00:00"
+}

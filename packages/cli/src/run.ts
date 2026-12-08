@@ -1,0 +1,73 @@
+import { Command, CommanderError } from "commander";
+import { createCatalog, isOmtError, type Catalog } from "@oh-my-tools/core";
+import type { ExecFn, KeyringStore } from "@oh-my-tools/source-github/credentials";
+import { commands, type CommandContext } from "./commands/registry.ts";
+
+export interface Writable {
+  write(chunk: string): unknown;
+}
+
+export interface CliIo {
+  stdout: Writable;
+  stderr: Writable;
+}
+
+export interface CliDeps {
+  /** Environment for data-dir resolution; defaults to `process.env`. */
+  env?: Record<string, string | undefined>;
+  createCatalog?: typeof createCatalog;
+  /** GitHub wiring; real `gh`, OS vault and network by default. */
+  github?: { exec?: ExecFn; keyring?: KeyringStore; fetch?: typeof globalThis.fetch };
+  /** Reads a secret (e.g. a token piped to `--with-token`); defaults to all of stdin. */
+  readSecret?: () => Promise<string>;
+}
+
+/** Stable exit codes (FR-020). */
+export const EXIT = { ok: 0, failure: 1, usage: 2 } as const;
+
+/** Runs `omt` in-process. `bin.ts` is the only place that touches `process`. */
+export async function run(argv: readonly string[], io: CliIo, deps: CliDeps = {}): Promise<number> {
+  let exitCode: number = EXIT.ok;
+  let catalog: Catalog | undefined;
+  const factory = deps.createCatalog ?? createCatalog;
+
+  const context: CommandContext = {
+    io,
+    deps,
+    catalog: () => (catalog ??= factory({ env: deps.env ?? process.env })),
+    usageError(message) {
+      io.stderr.write(`error: ${message}\n`);
+      exitCode = EXIT.usage;
+    },
+    fail(error, { json }) {
+      if (!isOmtError(error)) throw error;
+      if (json) {
+        const payload = { error: { code: error.code, message: error.message, ...(error.hint ? { hint: error.hint } : {}) } };
+        io.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+      } else {
+        io.stderr.write(`error: ${error.message}\n`);
+      }
+      exitCode = EXIT.failure;
+    },
+  };
+
+  const program = new Command("omt")
+    .description("Find the tools you already have, by goal.")
+    .exitOverride()
+    .configureOutput({
+      writeOut: (text) => io.stdout.write(text),
+      writeErr: (text) => io.stderr.write(text),
+    });
+  for (const command of commands) command.register(program, context);
+
+  try {
+    await program.parseAsync([...argv], { from: "user" });
+  } catch (error) {
+    if (error instanceof CommanderError) {
+      return error.code === "commander.helpDisplayed" || error.code === "commander.version" ? EXIT.ok : EXIT.usage;
+    }
+    io.stderr.write(`unexpected error: ${error instanceof Error ? error.message : String(error)}\n`);
+    return EXIT.failure;
+  }
+  return exitCode;
+}
