@@ -1,0 +1,16 @@
+{
+  "area": "packages/core/src/extract/card.ts",
+  "consequence": "A release tag with zero-width or bidi characters could reach omt show output; FR-018 asks for all third-party text to be sanitized before display.",
+  "created_at": "2026-12-08T02:19:29+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/extract/card.ts|FR-018",
+  "effort": "001-catalogo-local",
+  "evidence_location": "buildT1Card(): health.latestRelease = repo.latestRelease; license = repo.license",
+  "fix_ticket": "TK-011",
+  "gap_type": "partial",
+  "id": "FD-006",
+  "origin": "spec",
+  "severity": "minor",
+  "source_ref": "FR-018",
+  "state": "open",
+  "summary": "latestRelease.tag and license name from third parties still enter the T1 card without sanitize(); not indexed nor shown by omt find today, but omt show (TK-011) will display the card."
+}

@@ -1,0 +1,45 @@
+{
+  "acceptance_refs": [
+    "AC-036",
+    "AC-037",
+    "AC-038"
+  ],
+  "check_id": "tk005-sanitize",
+  "cwd": ".",
+  "duration_s": 27.34,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; vitest EBADENGINE, node:sqlite ExperimentalWarning); fixtures and fake GitHub only, no network",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-016",
+  "input_fingerprints": {
+    "packages/core/src/extract/card.ts": "5f4683567b5decfb97679a68a34c7e40cffb4ecfa129eb11ab84d662d9e719d5",
+    "packages/core/src/extract/readme.ts": "156c5a4205a761b58b89712c397516ee0d30ab82cce8687738dc8fe3ceac3f25",
+    "packages/core/src/extract/sanitize.ts": "448ae2e23efa045b83315a1dc5b6a7687ee9bd0014cfc48bc6dd11c146c14bab",
+    "packages/core/test/extract/sanitize.test.ts": "6a8510012a7c0f815fb93ecc6765657e619327180fe275d2e217711a9e3686d8",
+    "packages/core/test/fixtures/readmes": "a2ceee4cb61a21751a18ac0aab4f7701a28437112f78424cd8e5f7f1252f7d1e",
+    "packages/core/test/sync-initial.test.ts": "e003081a1e8ec546938b3ac40672036b9de301425835763a08ec1243a1547c41",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/core/src/extract/sanitize.ts",
+    "packages/core/src/extract/readme.ts",
+    "packages/core/src/extract/card.ts",
+    "packages/core/test/extract/sanitize.test.ts",
+    "packages/core/test/fixtures/readmes",
+    "packages/core/test/sync-initial.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Evidence invalidated because an input changed.",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 27.34s",
+  "output_sha256": "04901718b8703a6a3679dda4334ae512a153637a612c98418b8015ad1ffebdd9",
+  "procedure": "npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts",
+  "result": "stale",
+  "tested_revision": "local:e544d2b4ab43d891fa1ac75bf6c9c41171178fe19ea1f5a06c8209af74a3f32d",
+  "ticket": "TK-005",
+  "timestamp": "2026-12-08T01:57:03+00:00"
+}

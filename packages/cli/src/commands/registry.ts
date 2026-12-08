@@ -1,0 +1,25 @@
+import type { Command } from "commander";
+import type { Catalog } from "@oh-my-tools/core";
+import type { CliDeps, CliIo } from "../run.ts";
+import { authCommand } from "./auth.ts";
+import { findCommand } from "./find.ts";
+import { statusCommand } from "./status.ts";
+import { syncCommand } from "./sync.ts";
+
+export interface CommandContext {
+  io: CliIo;
+  deps: CliDeps;
+  /** Lazily created catalog; commands never touch `process`. */
+  catalog(): Catalog;
+  /** Reports a usage problem (exit code 2). */
+  usageError(message: string): void;
+  /** Reports an `OmtError` (JSON on stdout or text on stderr, exit code 1); rethrows anything else. */
+  fail(error: unknown, options: { json: boolean }): void;
+}
+
+export interface CliCommand {
+  register(program: Command, context: CommandContext): void;
+}
+
+/** One command per file in `commands/`; register new ones here. */
+export const commands: readonly CliCommand[] = [findCommand, authCommand, syncCommand, statusCommand];

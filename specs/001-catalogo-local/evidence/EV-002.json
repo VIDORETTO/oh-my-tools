@@ -1,0 +1,27 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-ci",
+  "environment": "OS=Windows-11-10.0.26300-SP0; Python=3.14.2",
+  "evidence_refs": [],
+  "execution_status": "observed_only",
+  "id": "EV-002",
+  "input_fingerprints": {
+    ".github/workflows/ci.yml": "c6819faa514e5982c4d72f1beab6c1034481196685cd9f563a412c4d6a17d386",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    ".github/workflows/ci.yml",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Remote GitHub repository does not exist yet (author creates it); no push allowed. Workflow written but never observed running.",
+  "observations": "Local run on Node 25.2.1 only; Node 24.x and 26.x untested locally.",
+  "procedure": "GitHub Actions .github/workflows/ci.yml: npm ci && npm run check on ubuntu-latest/windows-latest x Node 24.x/26.x (FR-029, SC-006)",
+  "result": "not_run",
+  "tested_revision": "local:0ed312deb5dbadbfb0e3e8b0f622630efaf389316f6ccf5582fbc40e5212c634",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-07T23:52:07+00:00"
+}

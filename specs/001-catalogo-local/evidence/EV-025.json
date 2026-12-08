@@ -1,0 +1,43 @@
+{
+  "acceptance_refs": [
+    "AC-041"
+  ],
+  "check_id": "tk007-golden",
+  "cwd": ".",
+  "duration_s": 1.09,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; vitest EBADENGINE, node:sqlite ExperimentalWarning); smol-toml 1.9.1; fictional catalog fixture only, no network, no author data",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-025",
+  "input_fingerprints": {
+    "packages/core/package.json": "7be27e004c248232c74a678161e6c1725d3a923319f0338b104fa4bd823a133b",
+    "packages/core/src/errors.ts": "a7f29d9c2b4b9f3bba97b952645f659c65c15618c62e4450df92f5904fe09fbc",
+    "packages/core/src/eval": "6812033bf8db5230535482c0d4a3303e1d98a4adc4ef40ff2bccb316cea97989",
+    "packages/core/test/fixtures/catalog-fictional": "998f879fd9460c9a464f954fb0ef3410a6dcdffa4a90bdc46d9614bb5e188069",
+    "packages/core/test/golden.test.ts": "253227e8b0ff68665a03e6ac33470917059c88530256cf88a47676f87bc8767a",
+    "scripts/golden/draft.ts": "94bba205bfd4d35713ff0a1f6145752b95151f8070d785c8e744ecbcb0f794ae",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/core/src/eval",
+    "packages/core/src/errors.ts",
+    "packages/core/package.json",
+    "packages/core/test/golden.test.ts",
+    "packages/core/test/fixtures/catalog-fictional",
+    "scripts/golden/draft.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 1.09s",
+  "output_sha256": "42b8f20558cf8d736e66819c99dc727bc543ce372879fa5ebe405de46460a6cd",
+  "procedure": "npx vitest run packages/core/test/golden.test.ts",
+  "result": "passed",
+  "tested_revision": "local:655e25774f088593129003c3c6689b90f76dd7beeeb1e72773fc630b07229e93",
+  "ticket": "TK-007",
+  "timestamp": "2026-12-08T02:19:06+00:00"
+}

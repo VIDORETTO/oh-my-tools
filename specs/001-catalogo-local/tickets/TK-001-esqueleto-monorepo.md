@@ -1,21 +1,46 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-001
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
+status: done
+ticket_revision: 25
 requires: []
-requirement_refs: [FR-021, FR-026, FR-029]
-acceptance_refs: [AC-043]
+requirement_refs: ["FR-021", "FR-026", "FR-029"]
+acceptance_refs: ["AC-043"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [package.json, tsconfig.base.json, vitest.config.ts, .github/workflows/ci.yml, LICENSE, .gitignore, README.md, packages/core/package.json, packages/core/src/catalog.ts, packages/core/src/errors.ts, packages/core/src/index.ts, packages/core/src/store/store.ts, packages/core/src/store/migrations/001_init.sql, packages/core/src/config/config.ts, packages/core/src/config/paths.ts, packages/core/test/errors.test.ts, packages/cli/package.json, packages/cli/src/run.ts, packages/cli/src/bin.ts, packages/cli/src/commands/registry.ts, packages/cli/src/commands/find.ts, packages/cli/test/find-empty.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Luna/Haiku","reasoning_effort":"medium","execution_mode":"direct","reason":"Esqueleto com padrões conhecidos (npm workspaces, TS, vitest) e um aceite observável simples; as decisões de stack já estão no plano."}
+owned_areas: ["package.json", "tsconfig.base.json", "vitest.config.ts", ".github/workflows/ci.yml", "LICENSE", ".gitignore", "README.md", "packages/core/package.json", "packages/core/src/catalog.ts", "packages/core/src/errors.ts", "packages/core/src/index.ts", "packages/core/src/store/store.ts", "packages/core/src/store/migrations/001_init.sql", "packages/core/src/config/config.ts", "packages/core/src/config/paths.ts", "packages/core/test/errors.test.ts", "packages/cli/package.json", "packages/cli/src/run.ts", "packages/cli/src/bin.ts", "packages/cli/src/commands/registry.ts", "packages/cli/src/commands/find.ts", "packages/cli/test/find-empty.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Esqueleto com padrões conhecidos (npm workspaces, TS, vitest) e um aceite observável simples; as decisões de stack já estão no plano."}
+last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-001 — Esqueleto do monorepo e catálogo vazio
 

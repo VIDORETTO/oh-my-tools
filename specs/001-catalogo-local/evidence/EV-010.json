@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-check",
+  "cwd": ".",
+  "duration_s": 8.79,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; vitest EBADENGINE, node:sqlite ExperimentalWarning); fake GitHub only, no network",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 1,
+  "id": "EV-010",
+  "input_fingerprints": {
+    "package.json": "4f5dd20c721266ff1b092459c7a33f5932fe4ba73bc05d72ca67ca62ca58d259",
+    "packages/cli": "ffb4ecb748303a37ca14ad97a9051273e9acb0e5cbda9891edf295439d5befa7",
+    "packages/core": "80f3717a228d94df86d049496cc29d249d462e30ded33f9dcd1d43c3296f5d8d",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f",
+    "tsconfig.base.json": "e9babccdca7c490f9185e3f96cbb1aa34181f53e74d5a6f7ba09750a68a91d8c",
+    "vitest.config.ts": "a0bbdb9adb4323658a4be9ae857bb9bcf039be76a1d16e0902656b94f0fcda2a"
+  },
+  "input_paths": [
+    "package.json",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "packages/core",
+    "packages/cli",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Evidence invalidated because an input changed.",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=1; 8.79s",
+  "output_sha256": "7d29dbcfa550065521770e596ac817c1ac743e1c9d6afc783e451052540acef9",
+  "output_tail": "(node:11292) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  packages/core/test/errors.test.ts > AC-043: library errors are typed and silent > other methods throw not_implemented as a typed error\nAssertionError: expected 'source_missing' to be 'not_implemented' // Object.is equality\n\nExpected: \"not_implemented\"\nReceived: \"source_missing\"\n\n ❯ packages/core/test/errors.test.ts:69:40\n     67|     for (const call of [() => catalog.sync(), () => catalog.show(\"gh:a…\n     68|       const error = await captureError(call());\n     69|       expect((error as OmtError).code).toBe(\"not_implemented\");\n       |                                        ^\n     70|     }\n     71|   });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+  "procedure": "npm install && npm run check",
+  "result": "stale",
+  "tested_revision": "local:0539e13bb30e0e23a3b1696abe57f13ef1456f798f534cbf6036d44e97c8aaac",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-08T01:01:28+00:00"
+}

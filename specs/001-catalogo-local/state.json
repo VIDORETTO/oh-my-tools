@@ -1,5 +1,5 @@
 {
-  "active_ticket": null,
+  "active_ticket": "TK-007",
   "authorization_refs": [],
   "baseline": {
     "kind": "inventory",
@@ -19,24 +19,27 @@
       "revision": 1
     }
   },
-  "last_evidence": null,
+  "last_evidence": "EV-026",
   "last_invalidation": {
-    "evidence": [],
-    "inputs": {
-      "plan": {
-        "current": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
-        "path": "specs/001-catalogo-local/plan.md",
-        "recorded": "e7e2120558ba467eb3bf49986f5847b5d60895a100f4ff0a459b2c830e8bfeda"
-      }
-    },
-    "timestamp": "2026-12-07T21:01:09+00:00"
+    "evidence": [
+      "EV-013",
+      "EV-021",
+      "EV-022",
+      "EV-023",
+      "EV-024"
+    ],
+    "inputs": {},
+    "timestamp": "2026-12-08T02:37:31+00:00"
   },
   "mode": "standard",
-  "next_action": "Nova sessão: hybrid-start em 001-catalogo-local e executar TK-001 (marco M1 = TK-001, TK-003, TK-002, TK-004)",
-  "pending_questions": [],
+  "next_action": "M3: TK-008 done (EV-032, revisão passou; FD-007 minor aguarda aceite do autor, FD-008/FD-009 notas). Evidências de TK-001/003/004/005/006 reexecutadas após o TK-008. TK-007: catálogo real sincronizado (autorizado; 188 repositórios, 4 chamadas) e rascunho em eval/local/golden.draft.toml (80 consultas, 24 none); falta o autor rotular >= 60 em eval/local/golden.toml e registrar EV-026 com evidence add --executed. Próximo: TK-009 (extração T2), depois TK-010 (robustez; FD-002), TK-011, TK-012.",
+  "pending_questions": [
+    "TK-007: rotular >= 60 consultas a partir de eval/local/golden.draft.toml e salvar em eval/local/golden.toml",
+    "FD-007: aceitar que renomeação/transferência/arquivamento/README de estrelas entram só na reconciliação completa diária (ou com --full)?"
+  ],
   "phase": "implementation",
-  "revision": 6,
+  "revision": 18,
   "schema_version": "1.0",
   "status": "active",
-  "updated_at": "2026-12-07T21:01:09+00:00"
+  "updated_at": "2026-12-08T02:37:31+00:00"
 }

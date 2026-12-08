@@ -1,0 +1,16 @@
+{
+  "area": "packages/core/src/sync/detect.ts",
+  "consequence": "Até 24 h de atraso para essas mudanças em estrelas; o autor precisa aceitar a leitura ou pedir outra política (ex.: L0 com próprios por UPDATED_AT, sem nova medição)",
+  "created_at": "2026-12-08T02:42:08+00:00",
+  "dedupe_key": "001-catalogo-local|spec|interpretation|packages/core/src/sync/detect.ts|AC-023",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/test/sync-incremental.test.ts (nextDay; teste 'a rename alone is not seen by L0')",
+  "fix_ticket": null,
+  "gap_type": "interpretation",
+  "id": "FD-007",
+  "origin": "spec",
+  "severity": "minor",
+  "source_ref": "AC-023",
+  "state": "open",
+  "summary": "Em repositórios com estrela, renomeação, transferência, arquivamento e README novo (AC-023, AC-024, AC-026, AC-027) só entram na reconciliação completa diária ou com --full; o L0 não os vê (ADR-004, Consequências; MASTER, tabela de custo: 'Diária, ou quando totalCount diverge'). O texto dos AC diz apenas 'quando omt sync roda'."
+}

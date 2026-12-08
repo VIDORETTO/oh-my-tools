@@ -1,21 +1,31 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-006
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-001, TK-004, TK-005]
-requirement_refs: [FR-016, FR-019, FR-020]
-acceptance_refs: [AC-012, AC-014, AC-015, AC-016, AC-018, AC-019, AC-037]
+status: done
+ticket_revision: 10
+requires: ["TK-001", "TK-004", "TK-005"]
+requirement_refs: ["FR-016", "FR-019", "FR-020"]
+acceptance_refs: ["AC-012", "AC-014", "AC-015", "AC-016", "AC-018", "AC-019", "AC-037"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/core/src/index/lexical.ts, packages/core/src/index/search.ts, packages/core/src/index/why.ts, packages/core/src/store/migrations/003_fts.sql, packages/core/test/find.test.ts, packages/core/test/fixtures/catalog-fictional, packages/cli/src/commands/find.ts, packages/cli/test/find.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Montar a consulta FTS5 a partir de texto livre, pesos bm25, piso de relevância e peso de origem limitado interagem entre si e precisam de calibração com casos de borda."}
+owned_areas: ["packages/core/src/index/lexical.ts", "packages/core/src/index/search.ts", "packages/core/src/index/why.ts", "packages/core/src/store/migrations/003_fts.sql", "packages/core/test/find.test.ts", "packages/core/test/fixtures/catalog-fictional", "packages/cli/src/commands/find.ts", "packages/cli/test/find.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Montar a consulta FTS5 a partir de texto livre, pesos bm25, piso de relevância e peso de origem limitado interagem entre si e precisam de calibração com casos de borda."}
+last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
 ---
+
+
+
+
+
+
+
+
+
 
 # TK-006 — Busca lexical e `omt find` com motivos
 
