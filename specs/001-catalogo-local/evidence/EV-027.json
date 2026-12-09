@@ -29,12 +29,12 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "",
+  "limitations": "Evidence invalidated because an input changed.",
   "model_used": "claude-sonnet-5-5",
   "observations": "exit=0; 77.93s",
   "output_sha256": "aaf6740bbd44c5789d05f31bbf51c7ec800d80e5405d9eb24c7e14a89de1d2e0",
   "procedure": "npm install && npm run check",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:d88201b833b4c33dadb9ac1b5712f13c26ebbe357d68bf8431e9540b1c58b35c",
   "ticket": "TK-001",
   "timestamp": "2026-12-08T02:38:58+00:00"

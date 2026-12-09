@@ -11,6 +11,11 @@
   "origin": "spec",
   "severity": "minor",
   "source_ref": "ADR-004",
-  "state": "open",
-  "summary": "L1 usa página fixa de 50 e o retry automático do Octokit em 5xx; o ADR-004 pede reduzir para 25 sem repetir a mesma página (tentativas falhas custaram pontos no S1)."
+  "state": "resolved",
+  "summary": "L1 usa página fixa de 50 e o retry automático do Octokit em 5xx; o ADR-004 pede reduzir para 25 sem repetir a mesma página (tentativas falhas custaram pontos no S1).",
+  "resolved_at": "2026-12-08T23:45:00+00:00",
+  "resolution": "TK-010: as consultas L1 vão com request.retries = 0 (sem retry automático do Octokit); em 5xx, erro de rede/timeout ou resposta não JSON, a mesma página é pedida uma vez, do mesmo cursor, com 25, e o resto da execução segue com 25 (source.ts, reconcilePage). Se falhar de novo, a sync falha com source_failed e o cursor salvo permite retomar. Teste: sync-ratelimit.test.ts, 'adaptive L1 page'.",
+  "resolution_evidence": [
+    "EV-047"
+  ]
 }

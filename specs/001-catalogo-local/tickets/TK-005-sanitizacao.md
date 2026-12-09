@@ -5,7 +5,7 @@ id: TK-005
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 9
+ticket_revision: 15
 requires: ["TK-004"]
 requirement_refs: ["FR-018"]
 acceptance_refs: ["AC-036", "AC-037", "AC-038"]
@@ -15,8 +15,14 @@ owned_areas: ["packages/core/src/extract/sanitize.ts", "packages/core/src/extrac
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Função pura com entradas e saídas literais em fixtures; o contrato de sanitização está fechado na spec e no MASTER §18.2."}
-last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
 
 
 

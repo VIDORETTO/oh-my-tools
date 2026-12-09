@@ -71,6 +71,7 @@ export function buildT1Card(repo: SourceRepo, origin: CapabilityOrigin, sourceId
   };
   const description = inline(repo.description);
   const homepage = inline(repo.homepage);
+  const latestRelease = repo.latestRelease;
   const topics = [...new Set(repo.topics.map(inline).filter((topic): topic is string => topic !== null))];
   const card: T1Card = {
     name: repo.name,
@@ -81,7 +82,7 @@ export function buildT1Card(repo: SourceRepo, origin: CapabilityOrigin, sourceId
     topics,
     languages: repo.languages,
     primaryLanguage: repo.primaryLanguage,
-    license: repo.license,
+    license: inline(repo.license),
     health: {
       archived: repo.isArchived,
       template: repo.isTemplate,
@@ -89,7 +90,7 @@ export function buildT1Card(repo: SourceRepo, origin: CapabilityOrigin, sourceId
       stars: repo.stars,
       forks: repo.forks,
       pushedAt: repo.pushedAt,
-      latestRelease: repo.latestRelease,
+      latestRelease: latestRelease === null ? null : { ...latestRelease, tag: inline(latestRelease.tag) ?? "" },
     },
     readme,
     provenance: { source: sourceId, tier: "T1", headOid: repo.headOid, readmeOid: repo.readme?.oid ?? null, observedAt },

@@ -1,21 +1,31 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-010
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-008]
-requirement_refs: [FR-012]
-acceptance_refs: [AC-028, AC-029, AC-030]
+status: done
+ticket_revision: 10
+requires: ["TK-008"]
+requirement_refs: ["FR-012"]
+acceptance_refs: ["AC-028", "AC-029", "AC-030"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/core/src/sync/lock.ts, packages/core/src/sync/budget.ts, packages/core/test/sync-ratelimit.test.ts, packages/cli/test/sync-process.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Sol/Opus","reasoning_effort":"medium","execution_mode":"direct","reason":"Concorrência entre processos, WAL, transações e retomada após morte do processo exigem raciocínio cuidadoso e testes com processos reais."}
+owned_areas: ["packages/core/src/sync/lock.ts", "packages/core/src/sync/budget.ts", "packages/core/test/sync-ratelimit.test.ts", "packages/cli/test/sync-process.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Concorrência entre processos, WAL, transações e retomada após morte do processo exigem raciocínio cuidadoso e testes com processos reais."}
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
+
+
+
 
 # TK-010 — Lock, limite de taxa, interrupção e orçamento
 

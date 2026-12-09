@@ -33,12 +33,12 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "",
+  "limitations": "Evidence invalidated because an input changed.",
   "model_used": "claude-sonnet-5-5",
   "observations": "exit=0; 38.4s",
   "output_sha256": "6bc13ae3fe5d70b732436113eca1133069160e35c1815fc958b5bfbc75b9b0ff",
   "procedure": "npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:ae90317efc454c2cd36ff366304df0d98cdc2c9203b4f63965af882fa76ae8f3",
   "ticket": "TK-005",
   "timestamp": "2026-12-08T02:40:19+00:00"

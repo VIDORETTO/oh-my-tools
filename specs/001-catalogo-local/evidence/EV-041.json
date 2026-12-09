@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-046"
+  ],
+  "check_id": "tk003-tests",
+  "cwd": ".",
+  "duration_s": 2.32,
+  "effort_used": "low",
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-041",
+  "input_fingerprints": {
+    "packages/cli/src/commands/auth.ts": "261bd746303dd2393c97f0066d7b932d020c2c6bed5b193a654ba7519d6b2f14",
+    "packages/cli/test/auth.test.ts": "5aa922f60ca356e5292896c1271dd462f4cc62729cc21f24047c0357a22a71ff",
+    "packages/core/src/sources/credentials.ts": "e044da3dde0d3da92036a0dcdd8672b6f9689a9e3657a2ea42388d6e82559d70",
+    "packages/source-github": "fed466786c71f0152dbd1f3438250c4d753cd2e0f32d8f5b1d63067fa08cd40a",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/core/src/sources/credentials.ts",
+    "packages/source-github",
+    "packages/cli/src/commands/auth.ts",
+    "packages/cli/test/auth.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 2.32s",
+  "output_sha256": "f8450b720bc64aa3e15c9cff275289b2f0a281c905fe1e574d3877eea80f9ee6",
+  "procedure": "npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts",
+  "result": "passed",
+  "tested_revision": "local:e3a8e016767be33899a771aeec7ad34892ec374f179c82727b51016b11e3c09b",
+  "ticket": "TK-003",
+  "timestamp": "2026-12-09T02:35:59+00:00"
+}

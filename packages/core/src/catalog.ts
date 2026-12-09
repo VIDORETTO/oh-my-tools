@@ -1,4 +1,6 @@
 import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { acquireSyncLock } from "./sync/lock.ts";
 import { resolveCatalogPaths, type CatalogOptions, type CatalogPaths } from "./config/config.ts";
 import { OmtError } from "./errors.ts";
 import { CatalogRepo } from "./store/catalog-repo.ts";
@@ -9,34 +11,20 @@ import { DEFAULT_SYNC_CONFIG, SyncEngine, type SyncConfig, type SyncRunOptions }
 import type { SyncReport } from "./sync/report.ts";
 
 import { search, type FindQuery, type FindResult } from "./index/search.ts";
+import { show, type ShowLevel, type ShownCapability } from "./show.ts";
 
 export type CapabilityOrigin = "toolkit" | "owned" | "starred" | "external";
 export type { FindItem, FindQuery, FindResult } from "./index/search.ts";
 export type { CatalogStatus } from "./status.ts";
-
-/**
- * A capability looked up by id. `requestedId` is what was asked; `id` differs when
- * an old id (rename, transfer) resolved through its alias (FR-025). The levels
- * of `omt show` (summary, usage, full) come with TK-011.
- */
-export interface ShownCapability {
-  requestedId: string;
-  id: string;
-  name: string;
-  kind: string;
-  origin: CapabilityOrigin;
-  tier: string;
-  status: "active" | "gone";
-  flags: string[];
-  card: unknown;
-}
+export type { ShowLevel, ShownCapability, ShowProvenance } from "./show.ts";
 
 /** Public interface of the catalog (ADR-011). The CLI, MCP and extensions only go through it. */
 export interface Catalog {
   readonly paths: CatalogPaths;
   sync(options?: SyncRunOptions): Promise<SyncReport>;
   find(query: FindQuery): Promise<FindResult>;
-  show(id: string): Promise<ShownCapability>;
+  /** One capability by id or alias, at `level` (default `summary`); unknown ids throw `capability_not_found` with suggestions. */
+  show(id: string, options?: { level?: ShowLevel }): Promise<ShownCapability>;
   status(): Promise<CatalogStatus>;
 }
 
@@ -44,14 +32,22 @@ export interface CreateCatalogOptions extends CatalogOptions {
   /** Source adapters (the CLI wires GitHub); the core never imports a source package. */
   sources?: readonly SourceAdapter[];
   /** Sync settings, e.g. `forks.countAsOwned`. The config file loader (TK-013) fills this. */
-  config?: { forks?: Partial<SyncConfig["forks"]> };
+  config?: { forks?: Partial<SyncConfig["forks"]>; toolkits?: readonly string[] };
   /** Time source for sync and status; tests move it to cross the daily full reconciliation. */
   clock?: () => Date;
+  /** Waits out a rate limit during sync (AC-028); tests pass a fake clock. */
+  sleep?: (ms: number) => Promise<void>;
 }
+
+/** Lock file in the data dir that keeps a second `sync` out (plan: PID and start time, stale after 30 min). */
+export const SYNC_LOCK_FILE = "sync.lock";
 
 export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
   const paths = resolveCatalogPaths(options);
-  const syncConfig: SyncConfig = { forks: { ...DEFAULT_SYNC_CONFIG.forks, ...options.config?.forks } };
+  const syncConfig: SyncConfig = {
+    forks: { ...DEFAULT_SYNC_CONFIG.forks, ...options.config?.forks },
+    toolkits: [...(options.config?.toolkits ?? DEFAULT_SYNC_CONFIG.toolkits)],
+  };
   const clock = options.clock ?? (() => new Date());
 
   /** Opens the existing catalog for a read; never creates `index.db`. */
@@ -69,11 +65,17 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
         });
       }
       mkdirSync(paths.dataDir, { recursive: true });
-      const store = Store.open(paths.indexFile, { create: true });
+      // One sync per catalog (FR-012, AC-029), taken before index.db opens so migrations never race.
+      const lock = acquireSyncLock(join(paths.dataDir, SYNC_LOCK_FILE), { now: clock });
       try {
-        return await new SyncEngine(store, sources, syncConfig, clock).run(runOptions);
+        const store = Store.open(paths.indexFile, { create: true });
+        try {
+          return await new SyncEngine(store, sources, { config: syncConfig, clock, ...(options.sleep === undefined ? {} : { sleep: options.sleep }) }).run(runOptions);
+        } finally {
+          store.close();
+        }
       } finally {
-        store.close();
+        lock.release();
       }
     },
     async find(query) {
@@ -84,13 +86,10 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
         store.close();
       }
     },
-    async show(id) {
+    async show(id, showOptions) {
       const store = openForRead();
       try {
-        const found = new CatalogRepo(store).resolveCapability(id);
-        if (!found) throw new OmtError("invalid_input", `No capability has the id ${id}. Search with \`omt find\` to get valid ids.`);
-        const { repoNodeId: _node, path: _path, cardSha: _sha, ...rest } = found;
-        return { requestedId: id, ...rest };
+        return show(new CatalogRepo(store), id, showOptions?.level ?? "summary");
       } finally {
         store.close();
       }

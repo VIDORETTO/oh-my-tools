@@ -156,7 +156,8 @@ describe("lexical index upkeep", () => {
                DROP TRIGGER capabilities_fts_update_old; DROP TRIGGER capabilities_fts_update_new;
                DROP TABLE fts_capabilities; DROP VIEW capability_search;
                DROP TABLE capability_aliases; ALTER TABLE sync_state DROP COLUMN hint; ALTER TABLE sync_state DROP COLUMN last_full;
-               DELETE FROM schema_migrations WHERE name LIKE '003%' OR name LIKE '004%';
+               ALTER TABLE repositories DROP COLUMN t2_version; ALTER TABLE repositories DROP COLUMN t2_oid; ALTER TABLE repositories DROP COLUMN tree_etag;
+               DELETE FROM schema_migrations WHERE name LIKE '003%' OR name LIKE '004%' OR name LIKE '005%' OR name LIKE '006%';
                UPDATE meta SET value = '2' WHERE key = 'schema_version';`);
     } finally {
       db.close();

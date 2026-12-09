@@ -3,6 +3,7 @@ import type { Catalog } from "@oh-my-tools/core";
 import type { CliDeps, CliIo } from "../run.ts";
 import { authCommand } from "./auth.ts";
 import { findCommand } from "./find.ts";
+import { showCommand } from "./show.ts";
 import { statusCommand } from "./status.ts";
 import { syncCommand } from "./sync.ts";
 
@@ -22,4 +23,4 @@ export interface CliCommand {
 }
 
 /** One command per file in `commands/`; register new ones here. */
-export const commands: readonly CliCommand[] = [findCommand, authCommand, syncCommand, statusCommand];
+export const commands: readonly CliCommand[] = [findCommand, showCommand, authCommand, syncCommand, statusCommand];

@@ -109,9 +109,50 @@ export function toSourceRepo(node: RepoNode, starredAt?: string): SourceRepo {
   };
 }
 
+/** L1 page size after a failed page (ADR-004, decision 4: the same page is not repeated at the same size). */
+export const RECONCILE_SMALL_PAGE_SIZE = 25;
+
+type Headers = Record<string, string | number | undefined>;
+
+function headerOf(headers: Headers | undefined, name: string): string | undefined {
+  const value = headers?.[name];
+  return value === undefined ? undefined : String(value);
+}
+
+/**
+ * How long GitHub asked to wait, when the error is a rate limit: `retry-after`
+ * (secondary limit), or `x-ratelimit-reset` when the quota is spent
+ * (`x-ratelimit-remaining: 0` or a GraphQL `RATE_LIMITED` error). `null` otherwise.
+ */
+export function rateLimitWaitMs(error: unknown, now: number = Date.now()): number | null {
+  const e = error as { status?: unknown; response?: { headers?: Headers }; headers?: Headers; errors?: { type?: string }[] };
+  const headers = e.response?.headers ?? e.headers;
+  const graphqlLimited = Array.isArray(e.errors) && e.errors.some((item) => item.type === "RATE_LIMITED");
+  if (!graphqlLimited && e.status !== 403 && e.status !== 429) return null;
+  const retryAfter = Number(headerOf(headers, "retry-after"));
+  if (Number.isFinite(retryAfter) && retryAfter >= 0 && headerOf(headers, "retry-after") !== undefined) return retryAfter * 1000;
+  const reset = Number(headerOf(headers, "x-ratelimit-reset"));
+  if (graphqlLimited || headerOf(headers, "x-ratelimit-remaining") === "0") {
+    return Number.isFinite(reset) && reset > 0 ? Math.max(reset * 1000 - now, 0) + 1000 : 60_000;
+  }
+  return e.status === 429 ? 60_000 : null;
+}
+
+/** A failure that ADR-004 answers with a smaller page: 5xx, timeout or network error, or a response that is not JSON. */
+function isPageFailure(error: unknown): boolean {
+  if (error instanceof OmtError) return false;
+  const status = (error as { status?: unknown }).status;
+  if (status === undefined) return !(error as { errors?: unknown }).errors; // network error, timeout, body not JSON
+  return typeof status === "number" && status >= 500;
+}
+
 function sourceError(error: unknown, what: string): unknown {
   if (error instanceof OmtError) return error;
   const status = (error as { status?: unknown }).status;
+  const waitMs = rateLimitWaitMs(error);
+  if (waitMs !== null) {
+    return new OmtError("rate_limited", `GitHub rate limit reached while ${what}; it asks to wait ${Math.ceil(waitMs / 1000)} s.`, { retryAfterMs: waitMs, cause: error });
+  }
   if (status === 401) {
     return new OmtError("auth_failed", "GitHub rejected the credential. Run `gh auth login` again, or `omt auth login --with-token`.", { hint: "gh auth login", cause: error });
   }
@@ -125,7 +166,10 @@ export function createGitHubSource(client: GitHubClient): SourceAdapter {
     usage.apiCalls++;
   });
 
-  async function graphql<T extends { rateLimit: RateLimit }>(query: string, variables: Record<string, unknown>, what: string): Promise<T> {
+  /** Current L1 page size; drops to 25 for the rest of the run after a failed page (ADR-004). */
+  let pageSize = RECONCILE_PAGE_SIZE;
+
+  async function graphql<T extends { rateLimit: RateLimit }>(query: string, variables: Record<string, unknown>, what: string, rawErrors = false): Promise<T> {
     try {
       const data = await client.graphql<T>(query, variables);
       usage.graphqlCost += data.rateLimit.cost;
@@ -133,7 +177,28 @@ export function createGitHubSource(client: GitHubClient): SourceAdapter {
       if (typeof remaining === "number" && typeof limit === "number") usage.rate = { remaining, limit, resetAt: resetAt ?? null };
       return data;
     } catch (error) {
+      if (rawErrors && isPageFailure(error)) throw error;
       throw sourceError(error, what);
+    }
+  }
+
+  /**
+   * One L1 page without Octokit's automatic 5xx retry (it repeated pages that cost
+   * points in S1). A failed page is asked again once, from the same cursor, at 25.
+   */
+  async function reconcilePage<T extends { rateLimit: RateLimit }>(query: string, cursor: string | null, what: string): Promise<T> {
+    const ask = (first: number) => graphql<T>(query, { first, after: cursor, withReadme: true, request: { retries: 0 } }, what, true);
+    try {
+      return await ask(pageSize);
+    } catch (error) {
+      if (!isPageFailure(error)) throw error;
+      if (pageSize === RECONCILE_SMALL_PAGE_SIZE) throw sourceError(error, what);
+      pageSize = RECONCILE_SMALL_PAGE_SIZE;
+      try {
+        return await ask(pageSize);
+      } catch (retryError) {
+        throw sourceError(retryError, what);
+      }
     }
   }
 
@@ -159,9 +224,8 @@ export function createGitHubSource(client: GitHubClient): SourceAdapter {
     },
 
     async reconcile(relation: RepoRelation, cursor: string | null): Promise<RepoPage> {
-      const variables = { first: RECONCILE_PAGE_SIZE, after: cursor, withReadme: true };
       if (relation === "starred") {
-        const data = await graphql<{ viewer: { starredRepositories: Connection<RepoNode> }; rateLimit: RateLimit }>(RECONCILE_STARRED_QUERY, variables, "listing starred repositories");
+        const data = await reconcilePage<{ viewer: { starredRepositories: Connection<RepoNode> }; rateLimit: RateLimit }>(RECONCILE_STARRED_QUERY, cursor, "listing starred repositories");
         const connection = data.viewer.starredRepositories;
         return {
           items: (connection.edges ?? []).map((edge) => toSourceRepo(edge.node, edge.starredAt)),
@@ -169,7 +233,7 @@ export function createGitHubSource(client: GitHubClient): SourceAdapter {
           nextCursor: connection.pageInfo.hasNextPage ? connection.pageInfo.endCursor : null,
         };
       }
-      const data = await graphql<{ viewer: { repositories: Connection<RepoNode> }; rateLimit: RateLimit }>(RECONCILE_OWNED_QUERY, variables, "listing your repositories");
+      const data = await reconcilePage<{ viewer: { repositories: Connection<RepoNode> }; rateLimit: RateLimit }>(RECONCILE_OWNED_QUERY, cursor, "listing your repositories");
       const connection = data.viewer.repositories;
       return {
         items: (connection.nodes ?? []).map((node) => toSourceRepo(node)),

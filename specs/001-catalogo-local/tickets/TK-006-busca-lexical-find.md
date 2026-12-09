@@ -5,7 +5,7 @@ id: TK-006
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 10
+ticket_revision: 21
 requires: ["TK-001", "TK-004", "TK-005"]
 requirement_refs: ["FR-016", "FR-019", "FR-020"]
 acceptance_refs: ["AC-012", "AC-014", "AC-015", "AC-016", "AC-018", "AC-019", "AC-037"]
@@ -15,8 +15,19 @@ owned_areas: ["packages/core/src/index/lexical.ts", "packages/core/src/index/sea
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Montar a consulta FTS5 a partir de texto livre, pesos bm25, piso de relevância e peso de origem limitado interagem entre si e precisam de calibração com casos de borda."}
-last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
+
+
+
+
+
 
 
 

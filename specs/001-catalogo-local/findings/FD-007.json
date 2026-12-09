@@ -11,6 +11,11 @@
   "origin": "spec",
   "severity": "minor",
   "source_ref": "AC-023",
-  "state": "open",
-  "summary": "Em repositórios com estrela, renomeação, transferência, arquivamento e README novo (AC-023, AC-024, AC-026, AC-027) só entram na reconciliação completa diária ou com --full; o L0 não os vê (ADR-004, Consequências; MASTER, tabela de custo: 'Diária, ou quando totalCount diverge'). O texto dos AC diz apenas 'quando omt sync roda'."
+  "state": "resolved",
+  "summary": "Em repositórios com estrela, renomeação, transferência, arquivamento e README novo (AC-023, AC-024, AC-026, AC-027) só entram na reconciliação completa diária ou com --full; o L0 não os vê (ADR-004, Consequências; MASTER, tabela de custo: 'Diária, ou quando totalCount diverge'). O texto dos AC diz apenas 'quando omt sync roda'.",
+  "resolved_at": "2026-12-08T12:00:00+00:00",
+  "resolution": "Aceite do autor (sessão de 2026-12-08): a leitura do ADR-004 vale; mudanças em estrelas (renomeação, transferência, arquivamento, README novo) entram na reconciliação diária ou com --full, com até 24 h de atraso. Sem mudança de código nem de spec.",
+  "resolution_evidence": [
+    "EV-032"
+  ]
 }

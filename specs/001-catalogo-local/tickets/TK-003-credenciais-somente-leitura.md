@@ -5,7 +5,7 @@ id: TK-003
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 12
+ticket_revision: 14
 requires: ["TK-001"]
 requirement_refs: ["FR-001"]
 acceptance_refs: ["AC-001", "AC-002", "AC-046"]
@@ -17,6 +17,8 @@ review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Toca segurança (vazamento de token, escrita na API) e integra subprocesso do gh, keyring nativo e ganchos do Octokit; precisa de diagnóstico cuidadoso."}
 last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
 ---
+
+
 
 
 
