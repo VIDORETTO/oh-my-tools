@@ -1,21 +1,24 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-012
 effort: 001-catalogo-local
 type: spike
-status: ready
-ticket_revision: 1
-requires: [TK-009]
-requirement_refs: [FR-014, FR-015]
-acceptance_refs: [AC-009]
+status: verified
+ticket_revision: 4
+requires: ["TK-009"]
+requirement_refs: ["FR-014", "FR-015"]
+acceptance_refs: ["AC-009"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [scripts/spikes/s2-extraction.ts, docs/spikes/S2-extraction.md, docs/adr/ADR-005-tiers.md, packages/core/src/extract/segment.ts, packages/core/src/extract/detectors]
-verification_status: not_run
+owned_areas: ["scripts/spikes/s2-extraction.ts", "docs/spikes/S2-extraction.md", "docs/adr/ADR-005-tiers.md", "packages/core/src/extract/segment.ts", "packages/core/src/extract/detectors"]
+verification_status: passed
 review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"new_session","reason":"Avaliação independente das heurísticas contra toolkits reais; contexto novo evita confirmar o próprio desenho do TK-009."}
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "new_session", "reason": "Avaliação independente das heurísticas contra toolkits reais; contexto novo evita confirmar o próprio desenho do TK-009."}
 ---
+
+
+
 
 # TK-012 — Spike S2: segmentação em toolkits reais
 

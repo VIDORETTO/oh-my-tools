@@ -1,21 +1,33 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-009
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-008]
-requirement_refs: [FR-004, FR-010, FR-014, FR-015]
-acceptance_refs: [AC-009, AC-010, AC-025, AC-044]
+status: done
+ticket_revision: 12
+requires: ["TK-008"]
+requirement_refs: ["FR-004", "FR-010", "FR-014", "FR-015"]
+acceptance_refs: ["AC-009", "AC-010", "AC-025", "AC-044"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/core/src/extract/detectors, packages/core/src/extract/segment.ts, packages/core/src/sync/t2.ts, packages/core/test/extract/detectors.test.ts, packages/core/test/extract/segment.test.ts, packages/core/test/fixtures/toolkits, packages/core/test/sync-t2.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Detectores e segmentação têm tabela de verdade explícita, mas a re-extração seletiva por blob SHA cruza sync, árvore e store."}
+owned_areas: ["packages/core/src/extract/detectors", "packages/core/src/extract/segment.ts", "packages/core/src/sync/t2.ts", "packages/core/test/extract/detectors.test.ts", "packages/core/test/extract/segment.test.ts", "packages/core/test/fixtures/toolkits", "packages/core/test/sync-t2.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Detectores e segmentação têm tabela de verdade explícita, mas a re-extração seletiva por blob SHA cruza sync, árvore e store."}
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-009 — Extração T2, toolkit e re-extração seletiva
 

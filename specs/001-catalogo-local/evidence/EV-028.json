@@ -29,12 +29,12 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "",
+  "limitations": "Evidence invalidated because an input changed.",
   "model_used": "claude-sonnet-5-5",
   "observations": "exit=0; 2.25s",
   "output_sha256": "20c7b5478acb9cf603b40f9804130c52ba5cefd84bd9332c761c1d0877db638f",
   "procedure": "npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:d56aa7a617386c2fd7046e5b89f5c4af42713afb39c7157eb26ec42b22fc4f74",
   "ticket": "TK-003",
   "timestamp": "2026-12-08T02:39:01+00:00"

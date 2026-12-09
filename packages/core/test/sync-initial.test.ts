@@ -148,7 +148,9 @@ describe("sync report (AC-011)", () => {
     expect(report.repositories).toBe(5);
     expect(report.capabilities).toBe(5);
     expect(report.apiCalls).toBe(fake.apiCalls);
-    expect(report.apiCalls).toBe(3); // L0 detection + one owned page + one starred page (page size 50)
+    // L0 detection + one owned page + one starred page (page size 50), then one T2 tree per owned
+    // repository (FR-014); none has a collection or workspace manifest, so no file is read.
+    expect(report.apiCalls).toBe(3 + 3);
     expect(report.graphqlCost).toBe(fake.cost);
   });
 

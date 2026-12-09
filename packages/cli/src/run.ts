@@ -42,7 +42,8 @@ export async function run(argv: readonly string[], io: CliIo, deps: CliDeps = {}
     fail(error, { json }) {
       if (!isOmtError(error)) throw error;
       if (json) {
-        const payload = { error: { code: error.code, message: error.message, ...(error.hint ? { hint: error.hint } : {}) } };
+        const extra = { ...(error.hint ? { hint: error.hint } : {}), ...(error.suggestions ? { suggestions: error.suggestions } : {}) };
+        const payload = { error: { code: error.code, message: error.message, ...extra } };
         io.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
       } else {
         io.stderr.write(`error: ${error.message}\n`);

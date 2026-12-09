@@ -1,5 +1,7 @@
 export { createCatalog } from "./catalog.ts";
-export type { Catalog, CapabilityOrigin, CatalogStatus, CreateCatalogOptions, FindItem, FindQuery, FindResult, ShownCapability } from "./catalog.ts";
+export type { Catalog, CapabilityOrigin, CatalogStatus, CreateCatalogOptions, FindItem, FindQuery, FindResult, ShowLevel, ShownCapability, ShowProvenance } from "./catalog.ts";
+export { SHOW_LEVELS } from "./show.ts";
+export type { CapabilityUsage, UsageCommand } from "./extract/usage.ts";
 export { FindItemSchema, FindResultSchema } from "./index/search.ts";
 export { OmtError, isOmtError } from "./errors.ts";
 export type { OmtErrorCode, OmtErrorOptions } from "./errors.ts";
@@ -23,7 +25,13 @@ export type {
   TreeEntry,
   TreeResult,
 } from "./sources/adapter.ts";
+export { SYNC_LOCK_FILE } from "./catalog.ts";
 export { DEFAULT_SYNC_CONFIG, SyncEngine } from "./sync/engine.ts";
-export type { SyncConfig, SyncRunOptions } from "./sync/engine.ts";
+export type { SyncConfig, SyncEngineOptions, SyncRunOptions } from "./sync/engine.ts";
+export { DEFAULT_SYNC_BUDGET, MAX_RATE_WAIT_MS } from "./sync/budget.ts";
+export type { RateWait, StopReason, SyncBudget } from "./sync/budget.ts";
+export { LOCK_STALE_MS, acquireSyncLock } from "./sync/lock.ts";
+export type { LockInfo, LockOptions, SyncLock } from "./sync/lock.ts";
 export type { ForkPolicy } from "./sync/reconcile.ts";
-export type { SyncMode, SyncReport } from "./sync/report.ts";
+export type { SyncMode, SyncReport, SyncStopInfo } from "./sync/report.ts";
+export type { PendingWork } from "./status.ts";

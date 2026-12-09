@@ -8,6 +8,19 @@ function seconds(ms: number): string {
   return `${(ms / 1000).toFixed(1)} s`;
 }
 
+/** Rate-limit waits, an early stop and the work left (AC-028). */
+function formatRobustness(report: SyncReport): string[] {
+  const lines: string[] = [];
+  const waited = report.rateWaits.reduce((sum, w) => sum + w.waitedMs, 0);
+  if (report.rateWaits.length > 0) lines.push(`Waited ${seconds(waited)} for GitHub rate limits (${report.rateWaits.length} times).`);
+  if (report.stopped) {
+    const after = report.stopped.resumeAfter ? ` GitHub allows more after ${report.stopped.resumeAfter}.` : "";
+    lines.push(`Stopped early: ${report.stopped.message}${after} The catalog is usable; run \`omt sync\` again to continue from where it stopped.`);
+    if (report.pending.length > 0) lines.push(`Pending: ${report.pending.join("; ")}.`);
+  }
+  return lines;
+}
+
 export function formatSyncReport(report: SyncReport): string {
   const owned = report.bySource.reduce((sum, s) => sum + s.owned, 0);
   const starred = report.bySource.reduce((sum, s) => sum + s.starred, 0);
@@ -16,12 +29,14 @@ export function formatSyncReport(report: SyncReport): string {
       `Nothing changed since the last sync (${seconds(report.durationMs)}).`,
       `Catalog: ${report.capabilities} capabilities.`,
       `GitHub: ${report.apiCalls} API calls (${report.graphqlCost} GraphQL points). No AI model was used.`,
+      ...formatRobustness(report),
     ].join("\n");
   }
   return [
     `Synced ${report.repositories} repositories (${owned} yours, ${starred} starred) in ${seconds(report.durationMs)}.`,
     `Catalog: ${report.capabilities} capabilities${report.gone > 0 ? ` (${report.gone} repositories gone)` : ""}.`,
     `GitHub: ${report.apiCalls} API calls (${report.graphqlCost} GraphQL points). No AI model was used.`,
+    ...formatRobustness(report),
   ].join("\n");
 }
 

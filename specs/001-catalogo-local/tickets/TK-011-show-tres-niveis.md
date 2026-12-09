@@ -1,21 +1,28 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-011
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-009]
-requirement_refs: [FR-022]
-acceptance_refs: [AC-033, AC-034, AC-035]
+status: done
+ticket_revision: 7
+requires: ["TK-009"]
+requirement_refs: ["FR-022"]
+acceptance_refs: ["AC-033", "AC-034", "AC-035"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/core/src/show.ts, packages/core/src/extract/usage.ts, packages/cli/src/commands/show.ts, packages/core/test/show.test.ts, packages/cli/test/show.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Luna/Haiku","reasoning_effort":"medium","execution_mode":"direct","reason":"Leitura e formatação de cards já extraídos, com saídas literais; o único cálculo novo são comandos de uso derivados de manifestos conhecidos."}
+owned_areas: ["packages/core/src/show.ts", "packages/core/src/extract/usage.ts", "packages/cli/src/commands/show.ts", "packages/core/test/show.test.ts", "packages/cli/test/show.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Leitura e formatação de cards já extraídos, com saídas literais; o único cálculo novo são comandos de uso derivados de manifestos conhecidos."}
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
 
 # TK-011 — `omt show` em três níveis com evidência
 

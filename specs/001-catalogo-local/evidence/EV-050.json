@@ -1,0 +1,46 @@
+{
+  "acceptance_refs": [
+    "AC-036",
+    "AC-037",
+    "AC-038"
+  ],
+  "check_id": "tk005-sanitize",
+  "cwd": ".",
+  "duration_s": 38.38,
+  "effort_used": "low",
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-050",
+  "input_fingerprints": {
+    "packages/core/src/extract/card.ts": "9b0ec4b22e29b92882d6beadb31c3bde969669a6977f315d11d2037235e01762",
+    "packages/core/src/extract/readme.ts": "156c5a4205a761b58b89712c397516ee0d30ab82cce8687738dc8fe3ceac3f25",
+    "packages/core/src/extract/sanitize.ts": "adb502199254513ee9ab7732e0fdda307b38f7a017b4df986cb02ab873eb22ed",
+    "packages/core/test/extract/sanitize.test.ts": "96210fcfa562d829453ef290dc5fef72d7458fed0c9bbffc9240b25076c99b77",
+    "packages/core/test/fixtures/readmes": "d7f18be6ef7ad51d51e6d717083c22d75d8f6b64119ed6444674a1927c9eacdd",
+    "packages/core/test/sync-initial.test.ts": "0bff09c545353ed78fd5d0b49ad861ad20bc558c2a21eaf41f4df01995a8bf71",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/core/src/extract/sanitize.ts",
+    "packages/core/src/extract/readme.ts",
+    "packages/core/src/extract/card.ts",
+    "packages/core/test/extract/sanitize.test.ts",
+    "packages/core/test/fixtures/readmes",
+    "packages/core/test/sync-initial.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 38.38s",
+  "output_sha256": "761750df0bde6ab475de72f862711207330d521bc5f6b167059afbce7a58c173",
+  "procedure": "npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts",
+  "result": "passed",
+  "tested_revision": "local:e1d9c72ce815713bb4ba97a18c5315680fc4f7264bbcb2ea1e00ab8152cb6e2e",
+  "ticket": "TK-005",
+  "timestamp": "2026-12-09T03:01:55+00:00"
+}

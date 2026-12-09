@@ -66,6 +66,7 @@ export interface FakeCall {
 interface PendingFailure {
   status: number;
   headers: Record<string, string>;
+  body?: string;
 }
 
 const API = "https://api.github.com";
@@ -81,6 +82,7 @@ export class FakeGitHub {
   private stars: { nodeId: string; starredAt: string }[] = [];
   private tick = 0;
   private failures: PendingFailure[] = [];
+  private readonly failuresAt = new Map<number, PendingFailure>();
 
   constructor(viewer = "ana") {
     this.viewer = viewer;
@@ -202,9 +204,14 @@ export class FakeGitHub {
     repo.headOid = this.computeHead(repo);
   }
 
-  /** The next request answers with this status (and headers) instead of its result. */
-  failNext(status: number, headers: Record<string, string> = {}): void {
-    this.failures.push({ status, headers });
+  /** The next request answers with this status (and headers) instead of its result; `body` replaces the JSON message (e.g. an HTML error page). */
+  failNext(status: number, headers: Record<string, string> = {}, body?: string): void {
+    this.failures.push({ status, headers, ...(body === undefined ? {} : { body }) });
+  }
+
+  /** Request number `call` (1-based, counting every request answered) fails with this status instead. */
+  failAt(call: number, status: number, headers: Record<string, string> = {}, body?: string): void {
+    this.failuresAt.set(call, { status, headers, ...(body === undefined ? {} : { body }) });
   }
 
   /* ---------------- HTTP ---------------- */
@@ -224,9 +231,11 @@ export class FakeGitHub {
   };
 
   private answer(kind: FakeCall["kind"], name: string, handle: () => Response): Response {
-    const failure = this.failures.shift();
+    const failure = this.failuresAt.get(this.calls.length + 1) ?? this.failures.shift();
+    this.failuresAt.delete(this.calls.length + 1);
     if (failure) {
       this.calls.push({ kind, name, status: failure.status });
+      if (failure.body !== undefined) return new Response(failure.body, { status: failure.status, headers: { "content-type": "text/html; charset=utf-8", ...failure.headers } });
       return json({ message: `FakeGitHub: injected ${failure.status}` }, failure.status, failure.headers);
     }
     const response = handle();

@@ -314,7 +314,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-025 — passed
+## EV-025 — stale
 
 - Ticket: `TK-007`
 - Acceptance: `AC-041`
@@ -325,7 +325,7 @@
 - Timestamp: `2026-12-08T02:19:06+00:00`
 - Observations: exit=0; 1.09s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-026 — not_run
 
@@ -340,7 +340,7 @@
 - Evidence refs: none
 - Limitations: Not executed: needs the author's real catalog (no omt sync with the real account authorized in this session) and labels that only the author can decide (FR-024, SC-007).
 
-## EV-027 — passed
+## EV-027 — stale
 
 - Ticket: `TK-001`
 - Acceptance: `AC-043`
@@ -351,9 +351,9 @@
 - Timestamp: `2026-12-08T02:38:58+00:00`
 - Observations: exit=0; 77.93s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-028 — passed
+## EV-028 — stale
 
 - Ticket: `TK-003`
 - Acceptance: `AC-001`, `AC-002`, `AC-046`
@@ -364,9 +364,9 @@
 - Timestamp: `2026-12-08T02:39:01+00:00`
 - Observations: exit=0; 2.25s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-029 — passed
+## EV-029 — stale
 
 - Ticket: `TK-004`
 - Acceptance: `AC-007`, `AC-008`, `AC-011`
@@ -377,9 +377,9 @@
 - Timestamp: `2026-12-08T02:39:40+00:00`
 - Observations: exit=0; 38.4s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-030 — passed
+## EV-030 — stale
 
 - Ticket: `TK-005`
 - Acceptance: `AC-036`, `AC-037`, `AC-038`
@@ -390,9 +390,9 @@
 - Timestamp: `2026-12-08T02:40:19+00:00`
 - Observations: exit=0; 38.4s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-031 — passed
+## EV-031 — stale
 
 - Ticket: `TK-006`
 - Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
@@ -403,9 +403,9 @@
 - Timestamp: `2026-12-08T02:40:21+00:00`
 - Observations: exit=0; 1.48s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-032 — passed
+## EV-032 — stale
 
 - Ticket: `TK-008`
 - Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
@@ -415,5 +415,434 @@
 - Tested revision: `local:73d7d8c7ec1ab503ac4dea9532c7a1b696122d96b011e560fd7791ea86aae412`
 - Timestamp: `2026-12-08T02:41:45+00:00`
 - Observations: exit=0; 76.67s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-033 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `GitHub Actions .github/workflows/ci.yml: npm ci && npm run check on ubuntu-latest/windows-latest x Node 24.x/26.x (FR-029, SC-006)`
+- Execution: `executed`
+- Environment: GitHub Actions run 48060124669 (PR #1, commit 2cfc25f): ubuntu-latest/windows-latest × Node 24.x/26.x
+- Tested revision: `local:0ed312deb5dbadbfb0e3e8b0f622630efaf389316f6ccf5582fbc40e5212c634`
+- Timestamp: `2026-12-09T01:56:12+00:00`
+- Observations: gh run view 48060124669: 4/4 jobs passed (windows 26.x 2m47s, windows 24.x 2m54s, ubuntu 24.x 2m20s, ubuntu 26.x 2m20s); npm ci + npm run check green on clean runners.
+- Evidence refs: `https://github.com/VIDORETTO/oh-my-tools/actions/runs/48060124669`
+- Limitations: none recorded
+
+## EV-034 — stale
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash
+- Tested revision: `local:40847b86c0225f4ccf5a48acfb60f0f8ad77d097f3d9c1ae1e6769930a0e6d86`
+- Timestamp: `2026-12-09T02:13:05+00:00`
+- Observations: exit=0; 78.26s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-035 — stale
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash
+- Tested revision: `local:d024409715dd78a7660f464625a2c3d43a3727060b6df7bb0bc886a233c3996f`
+- Timestamp: `2026-12-09T02:13:44+00:00`
+- Observations: exit=0; 38.48s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-036 — stale
+
+- Ticket: `TK-005`
+- Acceptance: `AC-036`, `AC-037`, `AC-038`
+- Procedure: `npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash
+- Tested revision: `local:14fbc0e5e986a5c991acca536e3336c7ad0c169a7f69e79440a4cc875bd4059a`
+- Timestamp: `2026-12-09T02:14:23+00:00`
+- Observations: exit=0; 38.48s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-037 — stale
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash
+- Tested revision: `local:3ea5b60851bc9537cacf28ebe62e9d15bd8c6bce2c77af3afa4330f525c9a89c`
+- Timestamp: `2026-12-09T02:14:25+00:00`
+- Observations: exit=0; 1.59s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-038 — stale
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash
+- Tested revision: `local:97e4dc902aff435ad5fc5ac744ac7e2e614eca4ef3efb24e17b1101b3c3676a2`
+- Timestamp: `2026-12-09T02:15:42+00:00`
+- Observations: exit=0; 76.52s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-039 — stale
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network
+- Tested revision: `local:064e7026783c6e31c90d124b93b03aeb8b4b6e375a0d77269d23ea9ee625cef3`
+- Timestamp: `2026-12-09T02:16:55+00:00`
+- Observations: exit=0; 66.44s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-040 — stale
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:a406e27ea7cf9b9d51edb8a063e55a37816bd406c63b0e41bdf84e0bcf2d6be3`
+- Timestamp: `2026-12-09T02:35:55+00:00`
+- Observations: exit=0; 78.08s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-041 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`, `AC-002`, `AC-046`
+- Procedure: `npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:e3a8e016767be33899a771aeec7ad34892ec374f179c82727b51016b11e3c09b`
+- Timestamp: `2026-12-09T02:35:59+00:00`
+- Observations: exit=0; 2.32s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-042 — stale
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:1237ab80f7ff28e39bfdef51815cbf3f970d3baa63af83f17d56b27e198a9014`
+- Timestamp: `2026-12-09T02:36:38+00:00`
+- Observations: exit=0; 38.5s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-043 — stale
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:f85e0ec5c4399c14cdc84f0b1f970fbb4081002ac9fc4bf9fb2ebcf19a3821de`
+- Timestamp: `2026-12-09T02:36:40+00:00`
+- Observations: exit=0; 1.54s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-044 — stale
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:734aab265ce01159d2832fdb610099d63b45db8558a382d4b87b14b9a3868d7a`
+- Timestamp: `2026-12-09T02:37:57+00:00`
+- Observations: exit=0; 76.42s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-045 — stale
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:0e73eb2901ecc9ebf470b80c4c0a92dce249cba8223820ec0998c7eef1d64d56`
+- Timestamp: `2026-12-09T02:39:05+00:00`
+- Observations: exit=0; 66.4s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-046 — stale
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-010 (lock, budget, resume) changed covered files.
+- Tested revision: `local:2bc53c249702f66e6a58cc91da44e6b8421d6b9b6d58edc3febcf6e4fbb68a27`
+- Timestamp: `2026-12-09T02:39:06+00:00`
+- Observations: exit=0; 1.07s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-047 — stale
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network; AC-029/AC-030 with real Node child processes (SIGKILL = TerminateProcess on Windows). Linux not run locally: covered by the PR CI once pushed.
+- Tested revision: `local:2f31664b4385223ba763fec3347ef02177a9d632dd686365b0d730415ea135fb`
+- Timestamp: `2026-12-09T02:40:44+00:00`
+- Observations: exit=0; 74.53s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-048 — stale
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:945448c709fba7bbca773a91d90c8b1e29bc550195b634777c831d4950110961`
+- Timestamp: `2026-12-09T03:00:35+00:00`
+- Observations: exit=0; 77.99s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-049 — stale
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:6ec98a661aaa5949368834026c0d48a22237d924507148ff6d0ff02ea2c5b3c6`
+- Timestamp: `2026-12-09T03:01:16+00:00`
+- Observations: exit=0; 38.39s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-050 — passed
+
+- Ticket: `TK-005`
+- Acceptance: `AC-036`, `AC-037`, `AC-038`
+- Procedure: `npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:e1d9c72ce815713bb4ba97a18c5315680fc4f7264bbcb2ea1e00ab8152cb6e2e`
+- Timestamp: `2026-12-09T03:01:55+00:00`
+- Observations: exit=0; 38.38s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-051 — stale
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:fa3865a0d4cec2815367283a4e2e1733b7cfa2d988b9ddaa09a85e8c0b757356`
+- Timestamp: `2026-12-09T03:01:57+00:00`
+- Observations: exit=0; 1.51s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-052 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:2a7551f1fdd97ae7e155ed706b60e21bc3b9d9601561002745813ad37436d2e8`
+- Timestamp: `2026-12-09T03:01:58+00:00`
+- Observations: exit=0; 1.08s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-053 — stale
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:55432b3b4517aaf58273acc5eb37b73417450eb5e25c104e1773097a81aba8a4`
+- Timestamp: `2026-12-09T03:03:15+00:00`
+- Observations: exit=0; 76.44s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-054 — stale
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:53e02007cc373c59c6f08af961c7cade3575c0f065b69219914637bc52adaa5a`
+- Timestamp: `2026-12-09T03:04:23+00:00`
+- Observations: exit=0; 66.43s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-055 — stale
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files. AC-029/AC-030 with real Node child processes (SIGKILL = TerminateProcess on Windows). Linux not run locally: covered by the PR CI once pushed.
+- Tested revision: `local:4212137119f34319abc0b767f20bef23f2a6dfaef542e5037cd2780adcf3dba1`
+- Timestamp: `2026-12-09T03:05:38+00:00`
+- Observations: exit=0; 74.52s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-056 — stale
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Full suite (npm run check) also passed: 222 tests.
+- Tested revision: `local:6ef6fe8156e685f19b96c063ceccfc4a51472452c4d256cfae2548e011f98ef6`
+- Timestamp: `2026-12-09T03:05:59+00:00`
+- Observations: exit=0; 13.81s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-057 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:592082fcc2701c789f3ddaf54685206911ea587804b3209a8f370d9b6fc6b7a8`
+- Timestamp: `2026-12-09T10:54:42+00:00`
+- Observations: exit=0; 79.08s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-058 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:23d686b2947db582463b2c8dc02c9e605166f361639f43d5399c40b0f84bf88d`
+- Timestamp: `2026-12-09T10:55:25+00:00`
+- Observations: exit=0; 38.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-059 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:b2b6c78220cf3326e7acbb2a57f526e162d7d60503b8ae30b34b45fe0b553b3b`
+- Timestamp: `2026-12-09T10:55:27+00:00`
+- Observations: exit=0; 1.5s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-060 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:03f8c667a9fd2610e048be63ecd3ef44e72724bedda73ffe4616f27c088df804`
+- Timestamp: `2026-12-09T10:56:46+00:00`
+- Observations: exit=0; 76.37s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-061 — passed
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:6815891435291267374fce9683e544fe9b94890c09c0036b1eff7b5e2e5c1c96`
+- Timestamp: `2026-12-09T10:58:01+00:00`
+- Observations: exit=0; 73.44s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-062 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:0b0b25a8d62b855651fec0ad0d9583fea41e9f4bcb581bac018cb984974ee8fc`
+- Timestamp: `2026-12-09T10:59:16+00:00`
+- Observations: exit=0; 74.48s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-063 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:c01380106b7b63f36ecf988f0b9042f70a4c6dd101d89bf15ec2fd5455cc95a7`
+- Timestamp: `2026-12-09T10:59:30+00:00`
+- Observations: exit=0; 13.78s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-064 — passed
+
+- Ticket: `TK-012`
+- Acceptance: `AC-009`
+- Procedure: `npx tsx scripts/spikes/s2-extraction.ts --out docs/spikes/S2-extraction.md && npx vitest run packages/core/test/extract`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15), Git Bash. The command analyses offline the cache of the real GitHub reads made earlier in this session with the same script (--fetch: 3 trees REST + 4 GraphQL reads, 4 points; read-only, gh authenticated as the author). The truth for dev-toolkit was derived from the tree by the executor, not confirmed by the author. Ajustes were tuned on the same repositories that measure them.
+- Tested revision: `local:3305dee290086635e12b67f954cc055dd69e1f05e91c3160c5b37627184b14c4`
+- Timestamp: `2026-12-09T10:59:41+00:00`
+- Observations: exit=0; 2.93s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-065 — passed
+
+- Ticket: `TK-012`
+- Acceptance: `AC-009`
+- Procedure: `npx tsx scripts/spikes/s2-extraction.ts --out docs/spikes/S2-extraction.md && npx vitest run packages/core/test/extract`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15), Git Bash. The command analyses offline the cache of the real GitHub reads made earlier in this session with the same script (--fetch: 3 trees REST + 4 GraphQL reads, 4 points; read-only, gh authenticated as the author). The truth for dev-toolkit was derived from the tree by the executor, not confirmed by the author. Ajustes were tuned on the same repositories that measure them.
+- Tested revision: `local:e9675d27e9b81c3ddd4db8fe673d16cdefc6602240957b2c6279b677fa2615d6`
+- Timestamp: `2026-12-09T11:00:16+00:00`
+- Observations: exit=0; 2.67s
 - Evidence refs: none
 - Limitations: none recorded

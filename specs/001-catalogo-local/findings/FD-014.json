@@ -1,0 +1,22 @@
+{
+  "area": "packages/core/src/sync/t2.ts",
+  "consequence": "Card T2 gravado antes da subida de versão fica sem usage até o próximo push no repositório: omt show --usage diz que não há instruções detectadas. Sem impacto hoje (nenhuma sync real com T2 no catálogo do autor). O TK-012 provavelmente sobe T2_VERSION ao ajustar heurísticas: guardar a versão por repositório (por exemplo, t2_oid com sufixo de versão ou coluna nova) e incluí-la no critério de pendência; custa uma leitura de árvore por repositório T2 na sync seguinte.",
+  "created_at": "2026-12-09T03:07:08+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/sync/t2.ts|AC-033",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/src/sync/t2.ts (T2_VERSION, filesKey); packages/core/src/store/catalog-repo.ts (listT2Pending)",
+  "fix_ticket": "TK-012",
+  "gap_type": "partial",
+  "id": "FD-014",
+  "origin": "spec",
+  "resolution": "TK-012: migração 006 guarda t2_version por repositório; listT2Pending(sourceId, version) inclui a versão no critério de pendência (e o status a conta); com versão diferente o ETag da árvore é ignorado e os cards são reconstruídos sem commit novo. T2_VERSION subiu para 3. Teste: sync-t2.test.ts (FD-014).",
+  "resolution_evidence": [
+    "EV-061",
+    "EV-065"
+  ],
+  "resolved_at": "2026-12-09T09:00:00+00:00",
+  "severity": "minor",
+  "source_ref": "AC-033",
+  "state": "resolved",
+  "summary": "T2_VERSION só entra no filesKey; listT2Pending (catalog-repo.ts) só escolhe repositórios com t2_oid <> head_oid. Depois de subir a versão (TK-011 subiu para 2 ao incluir usage no card), as capacidades T2 de repositórios sem commit novo não são reconstruídas, ao contrário do que diz o comentário de T2_VERSION."
+}

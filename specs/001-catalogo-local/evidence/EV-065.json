@@ -1,0 +1,45 @@
+{
+  "acceptance_refs": [
+    "AC-009"
+  ],
+  "check_id": "tk012-s2",
+  "cwd": ".",
+  "duration_s": 2.67,
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15), Git Bash. The command analyses offline the cache of the real GitHub reads made earlier in this session with the same script (--fetch: 3 trees REST + 4 GraphQL reads, 4 points; read-only, gh authenticated as the author). The truth for dev-toolkit was derived from the tree by the executor, not confirmed by the author. Ajustes were tuned on the same repositories that measure them.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-065",
+  "input_fingerprints": {
+    "docs/adr/ADR-005-tiers.md": "0a6cb4248bf8eebc6f9f71159e8e14b518082cd3f1b435dbd7c9aafafe609f17",
+    "packages/core/src/extract/detectors/builtin.ts": "2526b685b3fefafae12a482814fb9a4ee1786a9088a9c2f7d1a255dfc53fefbe",
+    "packages/core/src/extract/segment.ts": "597b425ba4c21ccd7fa7058a7e0d6f601571e2f23f099ef1c33e3a672286ea62",
+    "packages/core/test/extract/detectors.test.ts": "01c97999177055d10a523d9d9200324ae57d9c27d0735575473d2d7120fd3c86",
+    "packages/core/test/extract/segment.test.ts": "b9c52408934e6f8ffa6c92f63d0bd89e3abc3a5f3bd2070f476ad28df30d3158",
+    "scripts/spikes/s2-extraction.ts": "a80a974a2197a1f154159b71c7a5258387014ff3ccdb1fb30add0bbd369f90b9",
+    "scripts/spikes/s2-report-notes.md": "e32de93557d6de4d140f6946b4afb5d61612b915fbbaa63a785ab634d29144b9",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "scripts/spikes/s2-extraction.ts",
+    "scripts/spikes/s2-report-notes.md",
+    "docs/adr/ADR-005-tiers.md",
+    "packages/core/src/extract/segment.ts",
+    "packages/core/src/extract/detectors/builtin.ts",
+    "packages/core/test/extract/segment.test.ts",
+    "packages/core/test/extract/detectors.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 2.67s",
+  "output_sha256": "7dae46ce0f9061b9f3c24489797bfaa9e59e55ee02f4fcadd77fc840881a7fde",
+  "procedure": "npx tsx scripts/spikes/s2-extraction.ts --out docs/spikes/S2-extraction.md && npx vitest run packages/core/test/extract",
+  "result": "passed",
+  "tested_revision": "local:e9675d27e9b81c3ddd4db8fe673d16cdefc6602240957b2c6279b677fa2615d6",
+  "ticket": "TK-012",
+  "timestamp": "2026-12-09T11:00:16+00:00"
+}

@@ -5,7 +5,7 @@ id: TK-001
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 25
+ticket_revision: 36
 requires: []
 requirement_refs: ["FR-021", "FR-026", "FR-029"]
 acceptance_refs: ["AC-043"]
@@ -15,8 +15,19 @@ owned_areas: ["package.json", "tsconfig.base.json", "vitest.config.ts", ".github
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Esqueleto com padrões conhecidos (npm workspaces, TS, vitest) e um aceite observável simples; as decisões de stack já estão no plano."}
-last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
+
+
+
+
+
 
 
 

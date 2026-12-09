@@ -1,0 +1,21 @@
+{
+  "area": "packages/core/src/sync/t2.ts",
+  "consequence": "Se o autor quiser a leitura estrita, o hash do T1 precisa deixar de incluir pushedAt/headOid (decisão de produto, afeta TK-004/TK-008).",
+  "created_at": "2026-12-09T02:17:16+00:00",
+  "dedupe_key": "001-catalogo-local|spec|interpretation|packages/core/src/sync/t2.ts|AC-025",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/test/sync-t2.test.ts (AC-025: changed == [gh:ana/kit-box#, gh:ana/kit-box#skills/b])",
+  "fix_ticket": null,
+  "gap_type": "interpretation",
+  "id": "FD-010",
+  "origin": "spec",
+  "severity": "note",
+  "source_ref": "AC-025",
+  "state": "resolved",
+  "summary": "Num push no toolkit, além da subcapacidade alterada (gh:...#skills/b), o cartão T1 do próprio repositório (gh:...#) também muda de card_sha, porque carrega pushedAt e headOid (TK-004). As demais subcapacidades mantêm o card_sha. Leitura adotada: o repositório como um todo mudou; o plano diz 'só aquele card_sha muda'.",
+  "resolved_at": "2026-12-08T13:00:00+00:00",
+  "resolution": "Aceite do autor (sessão de 2026-12-08): vale a leitura adotada. Num push, o cartão T1 do repositório muda de card_sha junto com a subcapacidade alterada, porque o repositório como um todo mudou (pushedAt/headOid); as demais subcapacidades mantêm o card_sha. Sem mudança de código nem de spec.",
+  "resolution_evidence": [
+    "EV-039"
+  ]
+}

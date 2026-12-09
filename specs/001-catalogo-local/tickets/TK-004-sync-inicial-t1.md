@@ -5,7 +5,7 @@ id: TK-004
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 13
+ticket_revision: 24
 requires: ["TK-002", "TK-003"]
 requirement_refs: ["FR-002", "FR-003", "FR-006", "FR-013", "FR-025", "FR-027"]
 acceptance_refs: ["AC-007", "AC-008", "AC-011"]
@@ -15,8 +15,19 @@ owned_areas: ["packages/core/src/sources/adapter.ts", "packages/core/src/sync/en
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Fixa contratos que todo o resto usa (SourceAdapter, esquema do catálogo, GitHub falso) com restrições entre módulos; erro aqui custa retrabalho em vários tickets."}
-last_update: "closed again after rerun after TK-008 (incremental sync, migration 004)"
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
+
+
+
+
+
+
 
 
 

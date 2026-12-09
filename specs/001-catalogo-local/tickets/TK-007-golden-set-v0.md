@@ -5,18 +5,23 @@ id: TK-007
 effort: 001-catalogo-local
 type: data
 status: implemented
-ticket_revision: 4
+ticket_revision: 9
 requires: ["TK-004"]
 requirement_refs: ["FR-023", "FR-024"]
 acceptance_refs: ["AC-041"]
 spec_revision: 1
 plan_revision: 1
 owned_areas: ["packages/core/src/eval/golden.ts", "packages/core/test/golden.test.ts", "scripts/golden/draft.ts", "eval/local/golden.toml"]
-verification_status: partial
-review_status: passed
+verification_status: passed
+review_status: pending
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Parser com esquema simples e um rascunho gerado do catálogo; o julgamento de relevância é do autor, não da executora."}
-last_update: "M2 review: code (parser, golden_invalid, draft) passed both axes; ticket stays implemented until the author labels >= 60 queries"
+last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
 
 
 
