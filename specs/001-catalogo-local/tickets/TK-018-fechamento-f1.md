@@ -9,8 +9,8 @@ ticket_revision: 1
 requires: [TK-011, TK-012, TK-013, TK-014, TK-017]
 requirement_refs: [FR-024, FR-029]
 acceptance_refs: [AC-039, AC-040]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: [MASTER.md, docs/spikes/F1-exit.md]
 verification_status: not_run
 review_status: pending

@@ -40,7 +40,8 @@ export function formatSyncReport(report: SyncReport): string {
   ].join("\n");
 }
 
-async function sync(context: CommandContext, options: { json: boolean; full: boolean }): Promise<void> {
+/** Runs one sync and prints its report; `omt init` reuses it for the first sync. */
+export async function sync(context: CommandContext, options: { json: boolean; full: boolean }): Promise<void> {
   const { deps } = context;
   const keyring = (): Promise<KeyringStore> => (deps.github?.keyring ? Promise.resolve(deps.github.keyring) : systemKeyring());
   const credential = await resolveCredential([

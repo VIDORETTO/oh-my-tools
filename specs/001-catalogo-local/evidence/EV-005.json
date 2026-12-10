@@ -19,10 +19,10 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "AC-002 (real OS vault write) not exercised manually; covered with a fake keyring only.",
+  "limitations": "AC-002 (real OS vault write) not exercised manually; covered with a fake keyring only. Evidence invalidated because an input changed.",
   "observations": "Exit 0. Showed the author's account, credential source 'GitHub CLI (gh) session', read-only notice, and write-scope warning listing gist, repo. No token in the output.",
   "procedure": "Manual, authorized by the author: npx omt auth status with the real gh session on Windows (one GET /user)",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:dabef774faadd4d41722548b16ff6ef8d5c10a19ddfbae210aeb2278fdcbf1b7",
   "ticket": "TK-003",
   "timestamp": "2026-12-08T00:24:13+00:00"

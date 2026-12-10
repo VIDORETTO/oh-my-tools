@@ -17,10 +17,10 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "Not executed: needs the author's real catalog (no omt sync with the real account authorized in this session) and labels that only the author can decide (FR-024, SC-007).",
+  "limitations": "Not executed: needs the author's real catalog (no omt sync with the real account authorized in this session) and labels that only the author can decide (FR-024, SC-007). Evidence invalidated because an input changed.",
   "observations": "Draft script validated end to end against the fictional catalog only (21 queries, 6 none, refuses versioned output paths).",
   "procedure": "npx tsx scripts/golden/draft.ts --out eval/local/golden.draft.toml (real catalog) + author review: eval/local/golden.toml with >= 60 confirmed queries, PT and EN, ~30% none",
-  "result": "not_run",
+  "result": "stale",
   "tested_revision": "local:92295c20c2005222884aeab8c78644214a4b039684552e72619255611836b127",
   "ticket": "TK-007",
   "timestamp": "2026-12-08T02:19:13+00:00"

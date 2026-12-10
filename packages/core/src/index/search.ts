@@ -100,10 +100,12 @@ export function validateFindQuery(query: FindQuery): { goal: string; limit: numb
 }
 
 /** Local only: reads `index.db`, never the network (AC-015). */
-export function search(db: DatabaseSync, query: FindQuery): FindResult {
+export function search(db: DatabaseSync, query: FindQuery, options: { hide?: ReadonlySet<FindItem["origin"]> } = {}): FindResult {
   const { goal, limit } = validateFindQuery(query);
   const terms = queryTerms(goal);
   const hits = lexicalSearch(db, terms, CANDIDATES);
-  const candidates = hits.filter((hit): hit is Candidate => CapabilityOriginSchema.safeParse(hit.origin).success);
+  const candidates = hits.filter(
+    (hit): hit is Candidate => CapabilityOriginSchema.safeParse(hit.origin).success && !(options.hide?.has(hit.origin as FindItem["origin"]) ?? false),
+  );
   return { mode: "lexical", items: rankCandidates(candidates, terms).slice(0, limit) };
 }

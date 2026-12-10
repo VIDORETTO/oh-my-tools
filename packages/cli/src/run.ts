@@ -2,6 +2,7 @@ import { Command, CommanderError } from "commander";
 import { createCatalog, isOmtError, type Catalog } from "@oh-my-tools/core";
 import type { ExecFn, KeyringStore } from "@oh-my-tools/source-github/credentials";
 import { commands, type CommandContext } from "./commands/registry.ts";
+import type { Prompter } from "./prompter.ts";
 
 export interface Writable {
   write(chunk: string): unknown;
@@ -20,6 +21,8 @@ export interface CliDeps {
   github?: { exec?: ExecFn; keyring?: KeyringStore; fetch?: typeof globalThis.fetch };
   /** Reads a secret (e.g. a token piped to `--with-token`); defaults to all of stdin. */
   readSecret?: () => Promise<string>;
+  /** Answers the `omt init` questions; the terminal (`@clack/prompts`) by default. */
+  prompter?: Prompter;
 }
 
 /** Stable exit codes (FR-020). */

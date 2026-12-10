@@ -28,12 +28,12 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "",
+  "limitations": "Evidence invalidated because an input changed.",
   "model_used": "claude-sonnet-5-5",
   "observations": "exit=0; 164.07s",
   "output_sha256": "b7184fa20a4212ab408f662c84d59558f7684459a1484d06b7c603b4209286ec",
   "procedure": "npx tsx scripts/spikes/s1-github-cost.ts --out docs/spikes/S1-github-sync.md",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:9762d6793773f72a3aae60a1f665fb014043b46d3ab50a526121e6c7d88846ce",
   "ticket": "TK-002",
   "timestamp": "2026-12-08T00:53:13+00:00"

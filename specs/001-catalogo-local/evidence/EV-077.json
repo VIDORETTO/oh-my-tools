@@ -1,0 +1,30 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-003"
+  ],
+  "check_id": "tk013-manual-init",
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; real gh CLI session; data dir %APPDATA%\\oh-my-tools (existing index.db with 188 capabilities).",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-077",
+  "input_fingerprints": {
+    "packages/cli/src/commands/init.ts": "f744ed327b98be71164461e4552c26896767e61c5545e64ba121093c79d39d8f",
+    "packages/cli/src/prompter.ts": "d667e168e1ddece7465a3cd08e2c4a08cf7c87ae3f1b619e2b66db51dbec1bff",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/cli/src/commands/init.ts",
+    "packages/cli/src/prompter.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Run with --yes (no TTY for the agent): the recommended answers were accepted automatically, so typing in the clack prompts was not exercised here (covered by the Prompter tests in EV-075). The offer to switch to a read-only token was shown but declined by default. Real cost (76 calls) was above the 6-15 estimated to the author before the run. Evidence invalidated because an input changed.",
+  "observations": "exit=0; 108 s. gh session reused without asking for a token; screen says oh-my-tools only makes read requests; write scopes (gist, repo) detected and warned, with the read-only token option. Questions shown in plain language with recommended defaults (sign-in, sources owned+starred, toolkits none, forks when_ahead); config.toml written and readable, no token in config.toml or output (regex scan: 0 hits). First sync: 193 repositories (40 own, 154 starred) in 105.4 s; catalog 478 capabilities; GitHub 76 API calls (36 GraphQL points); no AI model used.",
+  "procedure": "Manual, authorized by the author on 2026-12-09: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync",
+  "result": "stale",
+  "tested_revision": "local:2c51e2902e1217706a214ba60dc02d88f9f299c5b99b1e300813256fbb9f648c",
+  "ticket": "TK-013",
+  "timestamp": "2026-12-10T01:16:05+00:00"
+}

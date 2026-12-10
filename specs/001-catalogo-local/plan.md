@@ -2,8 +2,8 @@
 schema: hybrid/plan
 schema_version: "1.0"
 effort_id: 001-catalogo-local
-revision: 1
-spec_revision: 1
+revision: 2
+spec_revision: 2
 status: ready
 ---
 
@@ -108,7 +108,7 @@ Oráculos independentes: estados esperados escritos literalmente nos testes a pa
 | AC-042, AC-043 | `packages/cli/test/parity.test.ts`, `packages/core/test/errors.test.ts` (TK-001), `packages/core/test/library-errors.test.ts` (TK-017) | Saída de `run(['find', ..., '--json'])` × `catalog.find()`; stdout espião vazio |
 | AC-045 | `packages/core/test/source-adapter.test.ts` | Adaptador "pasta de teste" registrado sem tocar no núcleo |
 | SC-002 a SC-004 | `npm run bench` (`scripts/bench.ts`) com 2 mil repositórios e 5 mil capacidades sintéticos | Tempo medido e contador do falso; hardware registrado; confirmação de rede real na conta do autor |
-| SC-001, SC-007 | `omt eval --golden eval/local/golden.toml` | Golden set rotulado pelo autor |
+| SC-001, SC-007 | `omt eval --golden eval/local/golden.toml` | Golden set rotulado pela executora sobre o catálogo real do autor (spec rev 2) |
 | SC-006 | Job de CI com instalação limpa em Windows e Linux sem toolchain nativa | Log do `npm ci` |
 
 Uma falha de teste de comportamento bloqueia o ticket; uma métrica abaixo do limiar em `omt eval` bloqueia o merge (AC-040); número de bench fora da meta reabre o desenho do nível correspondente.
@@ -168,7 +168,7 @@ Contagem inicial: **18 tickets**, criados pelo `hybrid-slice`. Comandos de valid
 | TK-004 | GitHub falso + sincronização inicial T1 (próprios, estrelas, flags, forks) | TK-002, TK-003 | FR-002, FR-003, FR-006, FR-013, FR-025, FR-027 / AC-007, AC-008, AC-011 | `npx vitest run packages/core/test/sync-initial.test.ts` |
 | TK-005 | Sanitização e flag `suspicious`, ligada à montagem do card | TK-004 | FR-018 / AC-036, AC-037, AC-038 | `npx vitest run packages/core/test/extract/sanitize.test.ts` |
 | TK-006 | Busca lexical, `omt find` com motivos, piso, peso de origem, `--json`, offline | TK-004, TK-005 | FR-016, FR-019, FR-020 / AC-012, AC-014 a AC-016, AC-018, AC-019, AC-037 | `npx vitest run packages/core/test/find.test.ts` |
-| TK-007 | Formato e parser do golden set + golden set v0 do autor (rascunho a partir do catálogo real, rótulos do autor) | TK-004 | FR-023, FR-024 / AC-041 | `npx vitest run packages/core/test/golden.test.ts` + revisão do autor |
+| TK-007 | Formato e parser do golden set + golden set v0 (rascunho a partir do catálogo real do autor, rótulos da executora, spec rev 2) | TK-004 | FR-023, FR-024 / AC-041 | `npx vitest run packages/core/test/golden.test.ts` + golden set v0 rotulado pela executora |
 | TK-008 | Sincronização incremental e `omt status` | TK-004 | FR-008, FR-009, FR-011, FR-025 / AC-020 a AC-024, AC-026, AC-027, AC-031, AC-032 | `npx vitest run packages/core/test/sync-incremental.test.ts` |
 | TK-009 | Extração T2: árvore, manifestos, detectores, segmentação, toolkit, re-extração seletiva | TK-008 | FR-004, FR-010, FR-014, FR-015 / AC-009, AC-010, AC-025, AC-044 | `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts` |
 | TK-010 | Robustez: lock, limite de taxa, interrupção, orçamento | TK-008 | FR-012 / AC-028, AC-029, AC-030 | `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts` |

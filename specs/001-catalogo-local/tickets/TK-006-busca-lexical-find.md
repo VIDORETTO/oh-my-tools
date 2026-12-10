@@ -4,19 +4,23 @@ schema_version: 1.0
 id: TK-006
 effort: 001-catalogo-local
 type: delivery
-status: done
-ticket_revision: 21
+status: in_progress
+ticket_revision: 25
 requires: ["TK-001", "TK-004", "TK-005"]
 requirement_refs: ["FR-016", "FR-019", "FR-020"]
 acceptance_refs: ["AC-012", "AC-014", "AC-015", "AC-016", "AC-018", "AC-019", "AC-037"]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: ["packages/core/src/index/lexical.ts", "packages/core/src/index/search.ts", "packages/core/src/index/why.ts", "packages/core/src/store/migrations/003_fts.sql", "packages/core/test/find.test.ts", "packages/core/test/fixtures/catalog-fictional", "packages/cli/src/commands/find.ts", "packages/cli/test/find.test.ts"]
-verification_status: passed
-review_status: passed
+verification_status: stale
+review_status: pending
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Montar a consulta FTS5 a partir de texto livre, pesos bm25, piso de relevância e peso de origem limitado interagem entre si e precisam de calibração com casos de borda."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
 
 
 

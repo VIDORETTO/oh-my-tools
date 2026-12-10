@@ -2,42 +2,42 @@
 
 <!-- GENERATED: hybrid tickets are the canonical source. Edit the ticket, then render again. -->
 
-## [x] TK-001 — TK-001 — Esqueleto do monorepo e catálogo vazio
-Status: `done` | Bloqueado por: nenhum
+## [ ] TK-001 — TK-001 — Esqueleto do monorepo e catálogo vazio
+Status: `in_progress` | Bloqueado por: nenhum
 
 Execução recomendada — Luna/Haiku · medium · direct — Esqueleto com padrões conhecidos (npm workspaces, TS, vitest) e um aceite observável simples; as decisões de stack já estão no plano.
 
-- [x] executar a sequência canônica do ticket
+- [ ] executar a sequência canônica do ticket
 
-## [x] TK-003 — TK-003 — Credenciais e cliente GitHub somente leitura
-Status: `done` | Bloqueado por: TK-001
+## [ ] TK-003 — TK-003 — Credenciais e cliente GitHub somente leitura
+Status: `in_progress` | Bloqueado por: TK-001
 
 Execução recomendada — Terra/Sonnet · medium · direct — Toca segurança (vazamento de token, escrita na API) e integra subprocesso do gh, keyring nativo e ganchos do Octokit; precisa de diagnóstico cuidadoso.
 
-- [x] executar a sequência canônica do ticket
+- [ ] executar a sequência canônica do ticket
 
-## [x] TK-002 — TK-002 — Spike S1: custo real da sincronização GitHub
-Status: `done` | Bloqueado por: TK-001, TK-003
+## [ ] TK-002 — TK-002 — Spike S1: custo real da sincronização GitHub
+Status: `in_progress` | Bloqueado por: TK-001, TK-003
 
 Execução recomendada — Terra/Sonnet · medium · direct — Integração com a API real do GitHub e medição de custo por pontos exigem diagnóstico de formatos e limites ainda não observados.
 
-- [x] executar a sequência canônica do ticket
+- [ ] executar a sequência canônica do ticket
 
-## [x] TK-004 — TK-004 — GitHub falso e sincronização inicial T1
-Status: `done` | Bloqueado por: TK-002, TK-003
+## [ ] TK-004 — TK-004 — GitHub falso e sincronização inicial T1
+Status: `in_progress` | Bloqueado por: TK-002, TK-003
 
 Execução recomendada — Sol/Opus · medium · direct — Fixa contratos que todo o resto usa (SourceAdapter, esquema do catálogo, GitHub falso) com restrições entre módulos; erro aqui custa retrabalho em vários tickets.
 
-- [x] executar a sequência canônica do ticket
+- [ ] executar a sequência canônica do ticket
 
-## [x] TK-005 — TK-005 — Sanitização de conteúdo de terceiros
-Status: `done` | Bloqueado por: TK-004
+## [ ] TK-005 — TK-005 — Sanitização de conteúdo de terceiros
+Status: `in_progress` | Bloqueado por: TK-004
 
 Execução recomendada — Luna/Haiku · medium · direct — Função pura com entradas e saídas literais em fixtures; o contrato de sanitização está fechado na spec e no MASTER §18.2.
 
-- [x] executar a sequência canônica do ticket
+- [ ] executar a sequência canônica do ticket
 
-## [ ] TK-007 — TK-007 — Formato do golden set e golden set v0 do autor
+## [ ] TK-007 — TK-007 — Formato do golden set e golden set v0
 Status: `implemented` | Bloqueado por: TK-004
 
 Execução recomendada — Luna/Haiku · medium · direct — Parser com esquema simples e um rascunho gerado do catálogo; o julgamento de relevância é do autor, não da executora.
@@ -45,28 +45,28 @@ Execução recomendada — Luna/Haiku · medium · direct — Parser com esquema
 - [ ] executar a sequência canônica do ticket
 
 ## [ ] TK-008 — TK-008 — Sincronização incremental e `omt status`
-Status: `ready` | Bloqueado por: TK-004
+Status: `in_progress` | Bloqueado por: TK-004
 
 Execução recomendada — Terra/Sonnet · medium · direct — Muitos eventos com aceites literais e o GitHub falso pronto; a dificuldade é a combinação de casos (contagem divergente, renomeação, transferência), não o desenho.
 
 - [ ] executar a sequência canônica do ticket
 
-## [x] TK-006 — TK-006 — Busca lexical e `omt find` com motivos
-Status: `done` | Bloqueado por: TK-001, TK-004, TK-005
+## [ ] TK-006 — TK-006 — Busca lexical e `omt find` com motivos
+Status: `in_progress` | Bloqueado por: TK-001, TK-004, TK-005
 
 Execução recomendada — Terra/Sonnet · medium · direct — Montar a consulta FTS5 a partir de texto livre, pesos bm25, piso de relevância e peso de origem limitado interagem entre si e precisam de calibração com casos de borda.
 
-- [x] executar a sequência canônica do ticket
+- [ ] executar a sequência canônica do ticket
 
 ## [ ] TK-009 — TK-009 — Extração T2, toolkit e re-extração seletiva
-Status: `ready` | Bloqueado por: TK-008
+Status: `in_progress` | Bloqueado por: TK-008
 
 Execução recomendada — Terra/Sonnet · medium · direct — Detectores e segmentação têm tabela de verdade explícita, mas a re-extração seletiva por blob SHA cruza sync, árvore e store.
 
 - [ ] executar a sequência canônica do ticket
 
 ## [ ] TK-010 — TK-010 — Lock, limite de taxa, interrupção e orçamento
-Status: `ready` | Bloqueado por: TK-008
+Status: `in_progress` | Bloqueado por: TK-008
 
 Execução recomendada — Sol/Opus · medium · direct — Concorrência entre processos, WAL, transações e retomada após morte do processo exigem raciocínio cuidadoso e testes com processos reais.
 
@@ -80,21 +80,21 @@ Execução recomendada — Luna/Haiku · medium · direct — Métricas padrão 
 - [ ] executar a sequência canônica do ticket
 
 ## [ ] TK-011 — TK-011 — `omt show` em três níveis com evidência
-Status: `ready` | Bloqueado por: TK-009
+Status: `in_progress` | Bloqueado por: TK-009
 
 Execução recomendada — Luna/Haiku · medium · direct — Leitura e formatação de cards já extraídos, com saídas literais; o único cálculo novo são comandos de uso derivados de manifestos conhecidos.
 
 - [ ] executar a sequência canônica do ticket
 
 ## [ ] TK-012 — TK-012 — Spike S2: segmentação em toolkits reais
-Status: `ready` | Bloqueado por: TK-009
+Status: `in_progress` | Bloqueado por: TK-009
 
 Execução recomendada — Terra/Sonnet · medium · new_session — Avaliação independente das heurísticas contra toolkits reais; contexto novo evita confirmar o próprio desenho do TK-009.
 
 - [ ] executar a sequência canônica do ticket
 
 ## [ ] TK-013 — TK-013 — Setup e configuração em linguagem simples
-Status: `ready` | Bloqueado por: TK-003, TK-006, TK-009
+Status: `in_progress` | Bloqueado por: TK-003, TK-006, TK-009
 
 Execução recomendada — Terra/Sonnet · medium · direct — Fluxo interativo com Prompter testável, reversibilidade de fontes e reaproveitamento das credenciais; a qualidade do texto em linguagem leiga pede atenção.
 

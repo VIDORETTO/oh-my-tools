@@ -9,8 +9,8 @@ ticket_revision: 1
 requires: [TK-007, TK-013, TK-015]
 requirement_refs: [FR-017, FR-019]
 acceptance_refs: [AC-012, AC-013, AC-017]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: [packages/embeddings, packages/core/src/index/vector.ts, packages/core/src/index/fusion.ts, packages/core/src/store/migrations/005_vectors.sql, packages/core/test/find-hybrid.test.ts, scripts/spikes/s3-embeddings.ts, docs/spikes/S3-embeddings.md, docs/adr/ADR-015-embeddings.md, packages/cli/src/commands/init.ts]
 verification_status: not_run
 review_status: pending
