@@ -30,12 +30,12 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "",
+  "limitations": "Evidence invalidated because an input changed.",
   "model_used": "claude-opus-5-5",
   "observations": "exit=0; 78.06s",
   "output_sha256": "967f279e16e4cd8130e202895a46f9fd4ce1079e0aef6f37562f9338278af278",
   "procedure": "npm install && npm run check",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:8e9466a8190dcd28324111add14f860fa5ce5f5356bb0f69c36ed57454def9de",
   "ticket": "TK-001",
   "timestamp": "2026-12-10T01:23:32+00:00"

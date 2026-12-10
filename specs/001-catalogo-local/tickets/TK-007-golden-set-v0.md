@@ -4,19 +4,24 @@ schema_version: 1.0
 id: TK-007
 effort: 001-catalogo-local
 type: data
-status: implemented
-ticket_revision: 10
+status: done
+ticket_revision: 15
 requires: ["TK-004"]
 requirement_refs: ["FR-023", "FR-024"]
 acceptance_refs: ["AC-041"]
 spec_revision: 2
 plan_revision: 2
 owned_areas: ["packages/core/src/eval/golden.ts", "packages/core/test/golden.test.ts", "scripts/golden/draft.ts", "eval/local/golden.toml"]
-verification_status: stale
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Parser com esquema simples e um rascunho gerado do catálogo; o julgamento de relevância é do autor, não da executora."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
+
 
 
 

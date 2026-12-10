@@ -1,10 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { loadGolden, parseGolden } from "../src/eval/golden.ts";
 import { OmtError } from "../src/errors.ts";
-import { buildDraft, readDraftSources } from "../../../scripts/golden/draft.ts";
+import { assertSafeOut, buildDraft, DEFAULT_OUT, readDraftSources } from "../../../scripts/golden/draft.ts";
 import { loadFictionalCatalog } from "./fixtures/catalog-fictional/load.ts";
 
 const VALID = `# Golden set (fictional example)
@@ -128,9 +128,30 @@ describe("golden set draft", () => {
     expect(set.queries).toHaveLength(10);
     expect(set.queries.filter((query) => query.expect.length === 0)).toHaveLength(3);
   });
+});
 
-  it("is never written inside a versioned folder by default", () => {
-    const script = readFileSync(join(import.meta.dirname, "..", "..", "..", "scripts", "golden", "draft.ts"), "utf8");
-    expect(script).toContain('"eval/local/golden.draft.toml"');
+describe("golden draft output guard (forbidden effect: draft in a versioned folder)", () => {
+  const root = resolve(import.meta.dirname, "..", "..", "..");
+  const refused = /^Refusing to write the draft to .*: inside the repository it may only go under eval\/local\/ \(git-ignored\)\.$/;
+
+  it("defaults to the git-ignored eval/local/ folder", () => {
+    expect(DEFAULT_OUT).toBe("eval/local/golden.draft.toml");
+    expect(assertSafeOut(join(root, DEFAULT_OUT))).toBe(join(root, "eval", "local", "golden.draft.toml"));
+  });
+
+  it("refuses versioned folders inside the repository", () => {
+    for (const out of ["golden.draft.toml", "eval/golden.draft.toml", "fixtures/golden.draft.toml", "eval/localx/golden.draft.toml", "eval/local"]) {
+      expect(() => assertSafeOut(join(root, out)), out).toThrow(refused);
+    }
+  });
+
+  it("refuses a path that escapes eval/local/ back into the repository", () => {
+    expect(() => assertSafeOut(join(root, "eval", "local", "..", "..", "specs", "golden.draft.toml"))).toThrow(refused);
+  });
+
+  it("accepts subfolders of eval/local/ and paths outside the repository", () => {
+    expect(assertSafeOut(join(root, "eval", "local", "v0", "draft.toml"))).toBe(join(root, "eval", "local", "v0", "draft.toml"));
+    const outside = join(tmpdir(), "omt-draft-outside.toml");
+    expect(assertSafeOut(outside)).toBe(resolve(outside));
   });
 });

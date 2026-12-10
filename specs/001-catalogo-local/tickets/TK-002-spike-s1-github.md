@@ -4,19 +4,23 @@ schema_version: 1.0
 id: TK-002
 effort: 001-catalogo-local
 type: spike
-status: in_progress
-ticket_revision: 6
+status: done
+ticket_revision: 10
 requires: ["TK-001", "TK-003"]
 requirement_refs: ["FR-008", "FR-009"]
 acceptance_refs: ["AC-011", "AC-020"]
 spec_revision: 2
 plan_revision: 2
 owned_areas: ["scripts/spikes/s1-github-cost.ts", "packages/source-github/src/queries", "docs/spikes/S1-github-sync.md", "docs/adr/ADR-004-sync-incremental.md", "fixtures/recorded/public", "fixtures/recorded/private"]
-verification_status: stale
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Integração com a API real do GitHub e medição de custo por pontos exigem diagnóstico de formatos e limites ainda não observados."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
 
 
 

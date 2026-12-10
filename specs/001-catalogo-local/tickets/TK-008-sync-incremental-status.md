@@ -4,19 +4,21 @@ schema_version: 1.0
 id: TK-008
 effort: 001-catalogo-local
 type: delivery
-status: in_progress
-ticket_revision: 19
+status: done
+ticket_revision: 21
 requires: ["TK-004"]
 requirement_refs: ["FR-008", "FR-009", "FR-011", "FR-025"]
 acceptance_refs: ["AC-020", "AC-021", "AC-022", "AC-023", "AC-024", "AC-026", "AC-027", "AC-031", "AC-032"]
 spec_revision: 2
 plan_revision: 2
 owned_areas: ["packages/core/src/sync/detect.ts", "packages/core/src/sync/incremental.ts", "packages/core/src/store/migrations/004_aliases.sql", "packages/core/src/status.ts", "packages/cli/src/commands/status.ts", "packages/core/test/sync-incremental.test.ts", "packages/cli/test/status.test.ts"]
-verification_status: stale
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Muitos eventos com aceites literais e o GitHub falso pronto; a dificuldade é a combinação de casos (contagem divergente, renomeação, transferência), não o desenho."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
 
 
 

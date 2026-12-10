@@ -1,21 +1,24 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-014
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-009]
-requirement_refs: [FR-005, FR-028]
-acceptance_refs: [AC-044, AC-045]
+status: done
+ticket_revision: 4
+requires: ["TK-009"]
+requirement_refs: ["FR-005", "FR-028"]
+acceptance_refs: ["AC-044", "AC-045"]
 spec_revision: 2
 plan_revision: 2
-owned_areas: [packages/core/src/sources/registry.ts, packages/core/test/source-adapter.test.ts, packages/core/test/generality.test.ts, docs/extending/source-adapter.md]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Luna/Haiku","reasoning_effort":"medium","execution_mode":"direct","reason":"A Interface SourceAdapter já existe; o ticket a exercita com um adaptador de teste e um teste de auditoria, com resultados observáveis diretos."}
+owned_areas: ["packages/core/src/sources/registry.ts", "packages/core/test/source-adapter.test.ts", "packages/core/test/generality.test.ts", "docs/extending/source-adapter.md"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "A Interface SourceAdapter já existe; o ticket a exercita com um adaptador de teste e um teste de auditoria, com resultados observáveis diretos."}
 ---
+
+
+
 
 # TK-014 — Interface de adaptador de fonte e generalidade
 

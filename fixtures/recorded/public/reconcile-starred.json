@@ -1,12 +1,488 @@
 {
   "viewer": {
     "starredRepositories": {
-      "totalCount": 149,
+      "totalCount": 154,
       "pageInfo": {
         "hasNextPage": true,
-        "endCursor": "Y3Vyc29yOnYyOpK5MjAyNi0xMC0yNlQyMjowMDoxMC0wMzowMM4tYKeq"
+        "endCursor": "Y3Vyc29yOnYyOpK5MjAyNi0xMC0zMFQyMDo0MToyMC0wMzowMM4tgoix"
       },
       "edges": [
+        {
+          "starredAt": "2026-12-09T14:51:47Z",
+          "node": {
+            "id": "MDEwOlJlcG9zaXRvcnkyNTc3OTE1MDE=",
+            "nameWithOwner": "diced/zipline",
+            "name": "zipline",
+            "owner": {
+              "login": "diced"
+            },
+            "url": "https://github.com/diced/zipline",
+            "description": "A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!",
+            "homepageUrl": "https://zipline.diced.sh",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-08T15:23:35Z",
+            "updatedAt": "2026-12-09T14:51:47Z",
+            "stargazerCount": 3543,
+            "forkCount": 261,
+            "primaryLanguage": {
+              "name": "TypeScript"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 1604311,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 2470,
+                  "node": {
+                    "name": "Nix"
+                  }
+                },
+                {
+                  "size": 1441,
+                  "node": {
+                    "name": "Dockerfile"
+                  }
+                },
+                {
+                  "size": 1017,
+                  "node": {
+                    "name": "CSS"
+                  }
+                },
+                {
+                  "size": 998,
+                  "node": {
+                    "name": "HTML"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "zipline"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "sharex"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-upload"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "gallery"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "reactjs"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "screenshot"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "sharex-server"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-sharing"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "docker"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "sharex-uploader"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "MIT",
+              "name": "MIT License"
+            },
+            "latestRelease": {
+              "tagName": "v4.8.4",
+              "publishedAt": "2026-11-20T01:20:21Z"
+            },
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "trunk",
+              "target": {
+                "oid": "7f2b2d0c355810a5159ee53c6fd4facbf6043988"
+              }
+            },
+            "readme": {
+              "oid": "bdb7ec620fc2fd4ecbe0d17824f95c4fa9f91085",
+              "byteSize": 11052,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "<div align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/diced/zipline/trunk/public/zipline_small.png\"/>\n\nThe next generation ShareX / File upload server\n\n![Stars](https://img.shields.io/github/stars/diced/zipline?logo=github&style=for-the-badge)\n![Version](https://img.shields.io/github/package-json/v/diced/zipline?logo=git&logoColor=white&style=for-the-badge)\n![GitHub last commit (branch)](https://img.shields.io/github/last-commit/diced/zipline/trunk?logo=git&logoColor=white&style=for-the-badge)\n[![Discord](https://img.shields.io/discord/729771078196527176?color=%23777ed3&label=discord&logo=discord&logoColor=white&style=for-the-badge)](https://discord.gg/EAhCRfGxCF)\n\n![Build](https://img.shields.io/github/actions/workflow/status/diced/zipline/build.yml?logo=github&style=for-the-badge&branch=trunk)\n\nDocumentation: [zipline.diced.sh](https://zipline.diced.sh)\n\n</div>\n\n## Features\n\n- Setup Quickly: [Get Started with Docker](https://zipline.diced.sh/docs/get-started/docker)\n- Configure\n- Upload any file\n- Folders\n- Tags\n- URL shortening\n- Embeds\n- Discord Webhooks\n- HTTP Webhooks\n- OAuth2\n- 2FA\n- Passkeys\n- Password Protection\n- Image Compression\n- Video Thumbnails\n- API\n- PWA\n- Partial Uploads\n- Invites\n- Quotas\n- Custom Themes\n- ... and more!\n\n# Usage\n\nVisit [the docs](https://zipline.diced.sh/docs/get-started/docker) for a more in-depth guide on how to get started.\n\n## Install and Run with Docker\n\nThis is the recommended way to run Zipline:\n\n```yaml\nservices:\n  post"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-09T14:45:44Z",
+          "node": {
+            "id": "MDEwOlJlcG9zaXRvcnkxMzQyODI2NA==",
+            "nameWithOwner": "ShareX/ShareX",
+            "name": "ShareX",
+            "owner": {
+              "login": "ShareX"
+            },
+            "url": "https://github.com/ShareX/ShareX",
+            "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
+            "homepageUrl": "https://getsharex.com",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-01T12:54:22Z",
+            "updatedAt": "2026-12-10T01:21:38Z",
+            "stargazerCount": 42013,
+            "forkCount": 4157,
+            "primaryLanguage": {
+              "name": "C#"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 11397352,
+                  "node": {
+                    "name": "C#"
+                  }
+                },
+                {
+                  "size": 90757,
+                  "node": {
+                    "name": "PowerShell"
+                  }
+                },
+                {
+                  "size": 30224,
+                  "node": {
+                    "name": "HTML"
+                  }
+                },
+                {
+                  "size": 12524,
+                  "node": {
+                    "name": "Inno Setup"
+                  }
+                },
+                {
+                  "size": 1353,
+                  "node": {
+                    "name": "CSS"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "screen-capture"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "screen-recorder"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-sharing"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-upload"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "url-shortener"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "color-picker"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "region-capture"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "dropbox"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "gif"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "gif-recorder"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "GPL-3.0",
+              "name": "GNU General Public License v3.0"
+            },
+            "latestRelease": {
+              "tagName": "v22.5.0",
+              "publishedAt": "2026-11-26T18:27:47Z"
+            },
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "develop",
+              "target": {
+                "oid": "9a806cad31da045b8d474f406a2ddc20280a86df"
+              }
+            },
+            "readme": {
+              "oid": "820a55bd6a6ad1b0c2831c21966bffe9f169622f",
+              "byteSize": 11783,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "<p align=\"center\"><a href=\"https://getsharex.com\"><img src=\"https://getsharex.com/img/ShareX_Banner.png\" alt=\"ShareX Banner\"/></a></p>\n<h3 align=\"center\">Screen capture, file sharing and productivity tool</h3>\n<br>\n<div align=\"center\">\n  <a href=\"https://github.com/ShareX/ShareX/actions/workflows/build.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/ShareX/ShareX/build.yml?branch=develop&label=Build&cacheSeconds=3600\" alt=\"GitHub Workflow Status\"/></a>\n  <a href=\"./LICENSE.txt\"><img src=\"https://img.shields.io/github/license/ShareX/ShareX?label=License&color=brightgreen&cacheSeconds=3600\" alt=\"License\"/></a>\n  <a href=\"https://github.com/ShareX/ShareX/releases/latest\"><img src=\"https://img.shields.io/github/v/release/ShareX/ShareX?label=Release&color=brightgreen&cacheSeconds=3600\" alt=\"Release\"/></a>\n  <a href=\"https://getsharex.com/downloads\"><img src=\"https://img.shields.io/github/downloads/ShareX/ShareX/total?label=Downloads&cacheSeconds=3600\" alt=\"Downloads\"/></a>\n  <a href=\"https://discord.gg/ShareX\"><img src=\"https://img.shields.io/discord/194170124859736065?label=Discord&cacheSeconds=3600\" alt=\"Discord\"/></a>\n  <a href=\"https://twitter.com/intent/follow?screen_name=ShareX\"><img src=\"https://img.shields.io/twitter/follow/ShareX?cacheSeconds=3600\" alt=\"Twitter\"/></a>\n</div>\n<br>\n<p align=\"center\"><a href=\"https://getsharex.com\"><img src=\"https://getsharex.com/img/ShareX_Screenshot.png\" alt=\"ShareX Screenshot\"/></a></p>\n<p align=\"center\">For further i"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-08T18:14:42Z",
+          "node": {
+            "id": "R_kgDOWKZRVQ",
+            "nameWithOwner": "machina-exm/machinas-ugc-studio",
+            "name": "machinas-ugc-studio",
+            "owner": {
+              "login": "machina-exm"
+            },
+            "url": "https://github.com/machina-exm/machinas-ugc-studio",
+            "description": "Machina's UGC Studio — open-source local AI UGC production studio + 4 agent skills (teardown, ref-to-prompt, scriptwriter, montage)",
+            "homepageUrl": "https://guides.weeklyaiops.com/ai-ugc/",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-07T16:15:25Z",
+            "updatedAt": "2026-12-10T00:36:07Z",
+            "stargazerCount": 224,
+            "forkCount": 59,
+            "primaryLanguage": {
+              "name": "TypeScript"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 970548,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 152968,
+                  "node": {
+                    "name": "CSS"
+                  }
+                },
+                {
+                  "size": 131250,
+                  "node": {
+                    "name": "Python"
+                  }
+                },
+                {
+                  "size": 38901,
+                  "node": {
+                    "name": "HTML"
+                  }
+                },
+                {
+                  "size": 8018,
+                  "node": {
+                    "name": "JavaScript"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "ai-agents"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "ai-ugc"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "antigravity"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "claude-code"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "open-source"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "ugc"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "vidlab"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "MIT",
+              "name": "MIT License"
+            },
+            "latestRelease": null,
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "main",
+              "target": {
+                "oid": "833432c482de050abb2893d619319767e9c3bbab"
+              }
+            },
+            "readme": {
+              "oid": "9c5e43b7bf85803b0350aed721dc43f01efade7b",
+              "byteSize": 9120,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "<div align=\"center\">\n\n# Machina's UGC Studio\n\n**Open-source AI UGC production studio + 4 agent skills.**  \nScrape winning ads, tear down what converts, generate original hyper-realistic creators, write direct-response scripts, lock `@audio` clip consistency, and cut organic 9:16 ads — all local-first on your machine.\n\n<p>\n  <a href=\"https://guides.weeklyaiops.com/ai-ugc/\"><img src=\"https://img.shields.io/badge/Companion_Guide-guides.weeklyaiops.com-F93332?style=for-the-badge\" alt=\"Companion Guide\" /></a>\n  <a href=\"https://vidlab.ai/?ref=machina\"><img src=\"https://img.shields.io/badge/VidLab-100_Free_Generations-111111?style=for-the-badge\" alt=\"VidLab 100 Free Generations\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-444444?style=for-the-badge\" alt=\"MIT License\" /></a>\n</p>\n\n<br />\n\n<img src=\"docs/visuals/ugc-pipeline-light.png\" alt=\"Machina's UGC Studio — 6-Stage AI UGC Production Pipeline\" width=\"100%\" />\n\n</div>\n\n---\n\n## What's Inside This Repo\n\nEverything from the full walkthrough merged into **one repository**:\n\n1. **The Visual Studio Dashboard** (`apps/studio` + `src/`) — Local-first React 19 + Bun + SQLite + FFmpeg app (`http://127.0.0.1:7777`) covering all 6 production stages: **Research → Script → Images → Clips → Audio → Montage**.\n2. **4 Open-Source Agent Skills** (`skills/`) — Drop straight into **Google Antigravity**, **Claude Code**, **Codex**, or any agent that reads `SKILL.md`:\n   - [`skills/ugc-teardown`](skills/ugc-teardown/S"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-08T02:17:59Z",
+          "node": {
+            "id": "R_kgDOVdB0vg",
+            "nameWithOwner": "akatz-labs/opencast-studio",
+            "name": "opencast-studio",
+            "owner": {
+              "login": "akatz-labs"
+            },
+            "url": "https://github.com/akatz-labs/opencast-studio",
+            "description": "OpenCast Studio: character sheets, character swaps and motion transfer with local or hosted ComfyUI execution.",
+            "homepageUrl": null,
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-11-04T14:33:58Z",
+            "updatedAt": "2026-12-08T02:18:00Z",
+            "stargazerCount": 40,
+            "forkCount": 7,
+            "primaryLanguage": {
+              "name": "JavaScript"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 284360,
+                  "node": {
+                    "name": "JavaScript"
+                  }
+                },
+                {
+                  "size": 192267,
+                  "node": {
+                    "name": "Python"
+                  }
+                },
+                {
+                  "size": 86637,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 529,
+                  "node": {
+                    "name": "CSS"
+                  }
+                },
+                {
+                  "size": 433,
+                  "node": {
+                    "name": "HTML"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": []
+            },
+            "licenseInfo": {
+              "spdxId": "MIT",
+              "name": "MIT License"
+            },
+            "latestRelease": null,
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "main",
+              "target": {
+                "oid": "fde828bf88480b5a0a15145fcb5bca71a51e0e8c"
+              }
+            },
+            "readme": {
+              "oid": "e21e10d0eee77a41489fb92308ab7a5c6d3a9686",
+              "byteSize": 9804,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "# OpenCast Studio\n\n[![Follow @akatz_ai on X](https://img.shields.io/badge/Follow-%40akatz__ai-111111?style=flat-square&logo=x&logoColor=white)](https://x.com/akatz_ai)\n[![Patreon](https://img.shields.io/badge/Support-Patreon-FF424D?style=flat-square&logo=patreon&logoColor=white)](https://www.patreon.com/Akatz)\n[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/akatz-ai)\n[![Ko-fi](https://img.shields.io/badge/Tip-Ko--fi-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/akatz)\n\n**OpenCast Studio** is an open-source app by Akatz Labs for creating character reference sheets and using those characters in video. This repository includes the frontend, local API, local GPU executor, workflows, and model manifests. It runs on your own workstation or a GPU workstation you connect over SSH.\n\nSource: [akatz-labs/opencast-studio](https://github.com/akatz-labs/opencast-studio). Generation availability depends on the configured executor and its installed or deployed workflows.\n\n[![Eighteen selected Krea 2 OpenCast character portraits](docs/assets/opencast-mosaic-branded.webp)](docs/assets/opencast-mosaic-branded.png)\n\nSelected portraits generated with the [Krea 2 OpenCast LoRA](https://huggingface.co/akatz-ai/Krea-2-OpenCast-LoRA) at strength 1.0. Click the collage for the full-resolution image. Exact prompts, seeds, original images, and workflows are available in the"
+            },
+            "readmeLower": null
+          }
+        },
         {
           "starredAt": "2026-12-07T23:43:11Z",
           "node": {
@@ -25,9 +501,9 @@
             "isTemplate": false,
             "isEmpty": false,
             "pushedAt": "2026-12-03T06:17:33Z",
-            "updatedAt": "2026-12-08T00:51:44Z",
-            "stargazerCount": 6058,
-            "forkCount": 806,
+            "updatedAt": "2026-12-10T01:39:37Z",
+            "stargazerCount": 6877,
+            "forkCount": 897,
             "primaryLanguage": {
               "name": "TypeScript"
             },
@@ -79,482 +555,15 @@
             },
             "readmeLower": null
           }
-        },
-        {
-          "starredAt": "2026-12-07T13:34:47Z",
-          "node": {
-            "id": "MDEwOlJlcG9zaXRvcnk1OTA1MzMw",
-            "nameWithOwner": "greensock/GSAP",
-            "name": "GSAP",
-            "owner": {
-              "login": "greensock"
-            },
-            "url": "https://github.com/greensock/GSAP",
-            "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
-            "homepageUrl": "https://gsap.com",
-            "isPrivate": false,
-            "isFork": false,
-            "isArchived": false,
-            "isTemplate": false,
-            "isEmpty": false,
-            "pushedAt": "2026-11-04T00:56:41Z",
-            "updatedAt": "2026-12-08T00:20:02Z",
-            "stargazerCount": 31990,
-            "forkCount": 2545,
-            "primaryLanguage": {
-              "name": "JavaScript"
-            },
-            "languages": {
-              "edges": [
-                {
-                  "size": 1826717,
-                  "node": {
-                    "name": "JavaScript"
-                  }
-                },
-                {
-                  "size": 26318,
-                  "node": {
-                    "name": "TypeScript"
-                  }
-                }
-              ]
-            },
-            "repositoryTopics": {
-              "nodes": [
-                {
-                  "topic": {
-                    "name": "animation"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "gsap"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "javascript"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "javascript-library"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "scroll"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "canvas"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "scrolltrigger"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "spring"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "svg"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "web-animations"
-                  }
-                }
-              ]
-            },
-            "licenseInfo": null,
-            "latestRelease": null,
-            "parent": null,
-            "defaultBranchRef": {
-              "name": "master",
-              "target": {
-                "oid": "5e6c35ff8eedea12d4f229129def635277d8b0f2"
-              }
-            },
-            "readme": {
-              "oid": "9e79ffa4d9f19b38030f161c96c1a5f8b08acbc5",
-              "byteSize": 6140,
-              "isBinary": false,
-              "isTruncated": false,
-              "text": "# GSAP (GreenSock Animation Platform)\n\n[![GSAP - Animate anything](https://gsap.com/GSAP-share-image.png)](https://gsap.com)\n\nGSAP is a 100% free **framework-agnostic** JavaScript animation library that turns developers into animation superheroes. Build high-performance animations that work in **every** major browser. Animate CSS, SVG, canvas, React, Vue, WebGL, colors, strings, motion paths, generic objects... anything JavaScript can touch! GSAP's <a href=\"https://gsap.com/docs/v3/Plugins/ScrollTrigger/\">ScrollTrigger</a> plugin delivers jaw-dropping scroll-based animations with minimal code. <a href=\"https://gsap.com/docs/v3/GSAP/gsap.matchMedia()\">gsap.matchMedia()</a> makes building responsive, accessibility-friendly animations a breeze.\n\nNo other library delivers such advanced sequencing, reliability, and tight control while solving real-world problems on over 12 million sites. GSAP works around countless browser inconsistencies; your animations ***just work***. At its core, GSAP is a high-speed property manipulator, updating values over time with extreme accuracy.\n\nGSAP is completely flexible; sprinkle it wherever you want. **Zero dependencies.**\n\nThere are many optional <a href=\"https://gsap.com/docs/v3/Plugins\">plugins</a> and <a href=\"https://gsap.com/docs/v3/Eases\">easing</a> functions for achieving advanced effects easily like <a href=\"https://gsap.com/docs/v3/Plugins/ScrollTrigger/\">scrolling</a>, <a href=\"https://gsap.com/docs/v3/Plugins/MorphSVGPlugin\">morphing<"
-            },
-            "readmeLower": null
-          }
-        },
-        {
-          "starredAt": "2026-12-07T13:22:38Z",
-          "node": {
-            "id": "R_kgDOV4Qrkw",
-            "nameWithOwner": "DougBotAPP/DougBot",
-            "name": "DougBot",
-            "owner": {
-              "login": "DougBotAPP"
-            },
-            "url": "https://github.com/DougBotAPP/DougBot",
-            "description": "Open-source workspace where your team and AI agents work together. Self-host free, or let our team implement it.",
-            "homepageUrl": "https://dougbot.app",
-            "isPrivate": false,
-            "isFork": false,
-            "isArchived": false,
-            "isTemplate": false,
-            "isEmpty": false,
-            "pushedAt": "2026-12-08T00:43:11Z",
-            "updatedAt": "2026-12-07T22:36:36Z",
-            "stargazerCount": 49,
-            "forkCount": 10,
-            "primaryLanguage": {
-              "name": "TypeScript"
-            },
-            "languages": {
-              "edges": [
-                {
-                  "size": 96095937,
-                  "node": {
-                    "name": "TypeScript"
-                  }
-                },
-                {
-                  "size": 3179267,
-                  "node": {
-                    "name": "CSS"
-                  }
-                },
-                {
-                  "size": 821216,
-                  "node": {
-                    "name": "JavaScript"
-                  }
-                },
-                {
-                  "size": 465486,
-                  "node": {
-                    "name": "Python"
-                  }
-                },
-                {
-                  "size": 395375,
-                  "node": {
-                    "name": "HTML"
-                  }
-                }
-              ]
-            },
-            "repositoryTopics": {
-              "nodes": [
-                {
-                  "topic": {
-                    "name": "ai-agents"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "chat"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "self-hosted"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "workspace"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "agpl"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "automation"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "bun"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "collaboration"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "docker"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "llm"
-                  }
-                }
-              ]
-            },
-            "licenseInfo": {
-              "spdxId": "AGPL-3.0",
-              "name": "GNU Affero General Public License v3.0"
-            },
-            "latestRelease": {
-              "tagName": "dougbot-desktop-v0.8.29",
-              "publishedAt": "2026-12-07T22:43:14Z"
-            },
-            "parent": null,
-            "defaultBranchRef": {
-              "name": "main",
-              "target": {
-                "oid": "76655bae77a7a4bf3016b003dfeb0fecdbd7d0c6"
-              }
-            },
-            "readme": {
-              "oid": "517d1098c2c74d1e2687a23878553beb8cc96d7b",
-              "byteSize": 1908,
-              "isBinary": false,
-              "isTruncated": false,
-              "text": "<p align=\"center\">\n  <img src=\"apps/web/public/icon-512.png\" alt=\"DougBot\" width=\"96\">\n</p>\n\n<h1 align=\"center\">DougBot</h1>\n\n<p align=\"center\"><b>The open-source workspace where your team and AI agents work together, and the work gets done.</b></p>\n\n<p align=\"center\">\n  <a href=\"https://dougbot.app\">dougbot.app</a> ·\n  <a href=\".github/README.md\">The full page</a> ·\n  <a href=\".github/README.pt-BR.md\">Em português</a> ·\n  <a href=\".github/CONTRIBUTING.md\">Contribute</a>\n</p>\n\nThe repository's page, with screens and everything DougBot does, is [.github/README.md](.github/README.md)\n([em português](.github/README.pt-BR.md)).\n\nTwo ways to get it:\n\n- **Install it on your own server, free.** On a 64-bit Linux server:\n\n  ```sh\n  curl -fsSL https://dougbot.app/install | sh\n  ```\n\n  Add `-s -- --lang en` after `sh` for the installer in English. Running it, every setting and what to do when\n  something fails: [SELF_HOSTING.md](SELF_HOSTING.md).\n- **Have our team implement it in your company,** on a server that is yours alone, with support: join the list at\n  [dougbot.app/#lista](https://dougbot.app/#lista).\n\nOn your phone: DougBot for iPhone is on the [App Store](https://apps.apple.com/us/app/dougbot/id6834280635).\n\n<p align=\"center\">\n  <a href=\"https://apps.apple.com/us/app/dougbot/id6834280635\"><img src=\"https://img.shields.io/badge/Download_on_the-App_Store-000000?style=for-the-badge&logo=apple&logoColor=white\" alt=\"Download DougBot on the App Store\"></a>\n</p>\n\nHow the code is org"
-            },
-            "readmeLower": null
-          }
-        },
-        {
-          "starredAt": "2026-12-07T10:46:41Z",
-          "node": {
-            "id": "R_kgDOWJc08A",
-            "nameWithOwner": "ogabrielzim/RecorteIDEAL-1.0",
-            "name": "RecorteIDEAL-1.0",
-            "owner": {
-              "login": "ogabrielzim"
-            },
-            "url": "https://github.com/ogabrielzim/RecorteIDEAL-1.0",
-            "description": "RecorteIDEAL 1.0 — Repositório seed do fluxo RECORTE PERFEITO (DougSam 1.0 + RecorteIDEAL 1.0), GPU na nuvem (Modal) ou local, anti-halo, QA em 4 fundos, skill e playbooks plugáveis",
-            "homepageUrl": null,
-            "isPrivate": false,
-            "isFork": false,
-            "isArchived": false,
-            "isTemplate": true,
-            "isEmpty": false,
-            "pushedAt": "2026-12-07T08:58:38Z",
-            "updatedAt": "2026-12-07T14:57:50Z",
-            "stargazerCount": 4,
-            "forkCount": 2,
-            "primaryLanguage": {
-              "name": "Python"
-            },
-            "languages": {
-              "edges": [
-                {
-                  "size": 989391,
-                  "node": {
-                    "name": "Python"
-                  }
-                },
-                {
-                  "size": 423748,
-                  "node": {
-                    "name": "TypeScript"
-                  }
-                },
-                {
-                  "size": 79870,
-                  "node": {
-                    "name": "Jupyter Notebook"
-                  }
-                },
-                {
-                  "size": 31847,
-                  "node": {
-                    "name": "GLSL"
-                  }
-                },
-                {
-                  "size": 7461,
-                  "node": {
-                    "name": "Cuda"
-                  }
-                }
-              ]
-            },
-            "repositoryTopics": {
-              "nodes": []
-            },
-            "licenseInfo": {
-              "spdxId": "AGPL-3.0",
-              "name": "GNU Affero General Public License v3.0"
-            },
-            "latestRelease": null,
-            "parent": null,
-            "defaultBranchRef": {
-              "name": "main",
-              "target": {
-                "oid": "51490b48d9a59c4e421ee08d58e0a2a93257ce29"
-              }
-            },
-            "readme": {
-              "oid": "dc80288a32dd11842b31dd995542bd258966df00",
-              "byteSize": 22031,
-              "isBinary": false,
-              "isTruncated": false,
-              "text": "<p align=\"center\">\n  <img src=\"assets/recorteideal-logo-3d-chrome.png\" alt=\"RecorteIDEAL 1.0\" width=\"680\" />\n</p>\n\n# RecorteIDEAL 1.0 — Fluxo RECORTE PERFEITO\n\n[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)\n[![Modal GPU](https://img.shields.io/badge/Modal_GPU-L40S_%7C_A10G_%7C_T4-10B981)](https://modal.com/)\n[![Local GPU](https://img.shields.io/badge/Local-CUDA_%7C_MPS_%7C_CPU-76B900)](https://pytorch.org/)\n[![Motores](https://img.shields.io/badge/Motores-DougSam_1.0_%2B_RecorteIDEAL_1.0-6366F1)](#arquitetura-recorte-perfeito)\n[![Playbooks](https://img.shields.io/badge/Agentes-Playbooks_Plug%C3%A1veis-F59E0B)](playbooks/README.md)\n[![Licença AGPL-3.0](https://img.shields.io/badge/Licen%C3%A7a-AGPL--3.0-blue)](LICENSE)\n\nPipeline completo, reproduzível e plugável para **rotoscopia de pessoas em vídeo real sem fundo verde**, entregando **alfa 8 bits contínuo** com fios de cabelo, barba, mãos em movimento e roupas intactas — pronto para **FFmpeg**, **HyperFrames**, **EffectCraft**, **Blender**, **DaVinci Resolve** e qualquer **agente de edição de vídeo** (Claude Code, Codex, Antigravity).\n\n## Repositório Seed (Template)\n\nUse este repositório como **template / seed** oficial do **RecorteIDEAL 1.0** para novos projetos ou workspaces de edição:\n\n```bash\n# Criar um novo projeto a partir deste template (GitHub Template)\ngh repo create meu-projeto --template ogabrielzim/RecorteIDEAL-1.0 --private --clone\n\n# Ou "
-            },
-            "readmeLower": null
-          }
-        },
-        {
-          "starredAt": "2026-12-07T02:05:50Z",
-          "node": {
-            "id": "R_kgDOVCDIEg",
-            "nameWithOwner": "haiderfarooq3/khan-explainer",
-            "name": "khan-explainer",
-            "owner": {
-              "login": "haiderfarooq3"
-            },
-            "url": "https://github.com/haiderfarooq3/khan-explainer",
-            "description": "Claude Code skill: Khan Academy style explainer videos. A pen draws while a voice explains. Free, local, no API keys.",
-            "homepageUrl": "https://haiderfarooq.dev/blog/claude-code-skills-for-content",
-            "isPrivate": false,
-            "isFork": false,
-            "isArchived": false,
-            "isTemplate": false,
-            "isEmpty": false,
-            "pushedAt": "2026-12-03T11:29:27Z",
-            "updatedAt": "2026-12-07T16:04:26Z",
-            "stargazerCount": 177,
-            "forkCount": 33,
-            "primaryLanguage": {
-              "name": "JavaScript"
-            },
-            "languages": {
-              "edges": [
-                {
-                  "size": 26058,
-                  "node": {
-                    "name": "JavaScript"
-                  }
-                },
-                {
-                  "size": 12768,
-                  "node": {
-                    "name": "HTML"
-                  }
-                },
-                {
-                  "size": 7516,
-                  "node": {
-                    "name": "Python"
-                  }
-                },
-                {
-                  "size": 4209,
-                  "node": {
-                    "name": "Swift"
-                  }
-                },
-                {
-                  "size": 2832,
-                  "node": {
-                    "name": "Shell"
-                  }
-                }
-              ]
-            },
-            "repositoryTopics": {
-              "nodes": [
-                {
-                  "topic": {
-                    "name": "agent-skills"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "ai-video"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "claude-code"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "claude-code-skill"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "claude-skills"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "explainer-video"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "ffmpeg"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "khan-academy"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "macos"
-                  }
-                },
-                {
-                  "topic": {
-                    "name": "playwright"
-                  }
-                }
-              ]
-            },
-            "licenseInfo": {
-              "spdxId": "MIT",
-              "name": "MIT License"
-            },
-            "latestRelease": null,
-            "parent": null,
-            "defaultBranchRef": {
-              "name": "main",
-              "target": {
-                "oid": "d5a258e221619b30c8d0af874f6041ee66486301"
-              }
-            },
-            "readme": {
-              "oid": "dbf3e7eeac1e8cfc52d41a91a113017dc70413f0",
-              "byteSize": 6211,
-              "isBinary": false,
-              "isTruncated": false,
-              "text": "# khan-explainer\n\nA Claude Code skill that makes Khan Academy style explainer videos: a pen draws while a voice explains. You describe the video, Claude writes a scene file, and one command renders the MP4.\n\nWrite-up: [Claude Code skills for content: how I make Khan Academy style videos for free](https://haiderfarooq.dev/blog/claude-code-skills-for-content)\n\n![The same scene on the blackboard and on the whiteboard](docs/board.jpg)\n\nIt runs on your Mac or Windows PC with an HTML canvas, Playwright, ffmpeg and the computer's own voice (`say` on a Mac, the Windows speech voices on Windows). No API keys, no accounts, no editor.\n\n## What it makes\n\n| Mode | What you get |\n|---|---|\n| Blackboard lesson | A diagram drawn stroke by stroke while the voice explains it. |\n| Draw-over-UI tutorial | Arrows, circles and numbered steps drawn over your product screenshots. |\n| Real-audio clip | A YouTube video or podcast in, vertical shorts out. The speaker's own voice plays while the board is drawn to their words. It can also cut the speaker out and stand them in front of the board. |\n\nEvery mode renders as chalk on a blackboard or marker on a whiteboard, landscape or vertical. One flag switches between them, and a single beat can flip the board mid-video.\n\n## Why the pen stays in sync\n\nThe voice drives the clock. A scene is a list of beats, and a beat is one spoken clause plus the drawing that happens while it is said. The renderer speaks each beat first, measures it, and fits that beat's d"
-            },
-            "readmeLower": null
-          }
         }
       ]
     }
   },
   "rateLimit": {
     "cost": 1,
-    "remaining": 4982,
-    "resetAt": "2026-12-08T01:50:35Z",
+    "remaining": 4924,
+    "resetAt": "2026-12-10T02:38:35Z",
     "limit": 5000,
-    "used": 18
+    "used": 76
   }
 }

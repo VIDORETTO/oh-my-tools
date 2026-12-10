@@ -1,0 +1,16 @@
+{
+  "area": "specs/001-catalogo-local",
+  "consequence": "Executora pode achar que o rotulo nao e tarefa sua.",
+  "created_at": "2026-12-10T02:03:40+00:00",
+  "dedupe_key": "001-catalogo-local|consistency|stale_text|specs/001-catalogo-local|FR-024",
+  "effort": "001-catalogo-local",
+  "evidence_location": "",
+  "fix_ticket": null,
+  "gap_type": "stale_text",
+  "id": "FD-019",
+  "origin": "consistency",
+  "severity": "note",
+  "source_ref": "FR-024",
+  "state": "open",
+  "summary": "Texto anterior a spec rev 2 ainda atribui os rotulos ao autor: recommendation.reason do TK-007, cabecalho de scripts/golden/draft.ts:3 e do rascunho, plan.md linha 199."
+}

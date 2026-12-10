@@ -1,0 +1,21 @@
+{
+  "area": "packages/core/test/golden.test.ts",
+  "consequence": "Regressao na guarda de privacidade passaria nos testes.",
+  "created_at": "2026-12-10T02:03:40+00:00",
+  "dedupe_key": "001-catalogo-local|standards|weak_oracle|packages/core/test/golden.test.ts|TK-007",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/test/golden.test.ts:132; scripts/golden/draft.ts:158",
+  "fix_ticket": "TK-007",
+  "gap_type": "weak_oracle",
+  "id": "FD-018",
+  "origin": "standards",
+  "severity": "minor",
+  "source_ref": "TK-007",
+  "state": "resolved",
+  "summary": "O efeito proibido (rascunho em pasta versionada) e testado so por string contida no script; assertSafeOut (scripts/golden/draft.ts:158) nao tem teste de recusa/aceite.",
+  "resolved_at": "2026-12-10T02:20:00+00:00",
+  "resolution": "TK-007: assertSafeOut ganhou testes de recusa (raiz, eval/, fixtures/, eval/localx/, o próprio eval/local e escape por ..) e de aceite (subpasta de eval/local/ e fora do repositório), no lugar do teste por string. Mutação verificada: tirar o sufixo sep ou a guarda derruba 1-2 testes. Teste: golden.test.ts, 'golden draft output guard'.",
+  "resolution_evidence": [
+    "EV-099"
+  ]
+}
