@@ -4,19 +4,21 @@ schema_version: 1.0
 id: TK-012
 effort: 001-catalogo-local
 type: spike
-status: in_progress
-ticket_revision: 5
+status: done
+ticket_revision: 7
 requires: ["TK-009"]
 requirement_refs: ["FR-014", "FR-015"]
 acceptance_refs: ["AC-009"]
 spec_revision: 2
 plan_revision: 2
 owned_areas: ["scripts/spikes/s2-extraction.ts", "docs/spikes/S2-extraction.md", "docs/adr/ADR-005-tiers.md", "packages/core/src/extract/segment.ts", "packages/core/src/extract/detectors"]
-verification_status: stale
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "new_session", "reason": "Avaliação independente das heurísticas contra toolkits reais; contexto novo evita confirmar o próprio desenho do TK-009."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
 
 
 

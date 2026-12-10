@@ -4,19 +4,21 @@ schema_version: 1.0
 id: TK-011
 effort: 001-catalogo-local
 type: delivery
-status: in_progress
-ticket_revision: 11
+status: done
+ticket_revision: 13
 requires: ["TK-009"]
 requirement_refs: ["FR-022"]
 acceptance_refs: ["AC-033", "AC-034", "AC-035"]
 spec_revision: 2
 plan_revision: 2
 owned_areas: ["packages/core/src/show.ts", "packages/core/src/extract/usage.ts", "packages/cli/src/commands/show.ts", "packages/core/test/show.test.ts", "packages/cli/test/show.test.ts"]
-verification_status: stale
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Leitura e formatação de cards já extraídos, com saídas literais; o único cálculo novo são comandos de uso derivados de manifestos conhecidos."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
 
 
 

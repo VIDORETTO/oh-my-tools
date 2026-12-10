@@ -1015,3 +1015,289 @@
 - Observations: exit=0; 78.06s
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-079 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `GitHub Actions .github/workflows/ci.yml: npm ci && npm run check on ubuntu-latest/windows-latest x Node 24.x/26.x (FR-029, SC-006)`
+- Execution: `executed`
+- Environment: GitHub Actions run 48449018500 (PR #1, commit 5622888): ubuntu-latest/windows-latest × Node 24.x/26.x
+- Tested revision: `local:ba0541e495d0e55dc253df4c1e8f51484b9f76db87ee924f8aceddb17803e075`
+- Timestamp: `2026-12-10T01:37:53+00:00`
+- Observations: gh run view 48449018500: 4/4 jobs passed (windows 24.x 6m51s, windows 26.x 6m45s, ubuntu 26.x 5m03s, ubuntu 24.x 5m02s); npm ci + npm run check green on clean runners.
+- Evidence refs: `https://github.com/VIDORETTO/oh-my-tools/actions/runs/48449018500`
+- Limitations: none recorded
+
+## EV-080 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`, `AC-002`, `AC-046`
+- Procedure: `npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:3a75cdc9a90fb6df58b348f41210e030a9de1f34c5e2d43531e5674ed828d1e8`
+- Timestamp: `2026-12-10T01:38:14+00:00`
+- Observations: exit=0; 2.31s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-081 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`
+- Procedure: `Manual, authorized by the author: npx tsx packages/cli/src/bin.ts auth status with the real gh session on Windows (one GET /user)`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; real GitHub, author's gh session.
+- Tested revision: `local:031f09a6e7c80a84619c22faa4d272235ddcfbba1208cd426a19da9107aaba82`
+- Timestamp: `2026-12-10T01:38:26+00:00`
+- Observations: Exit 0. Showed the author's account, credential source 'GitHub CLI (gh) session', read-only notice, and write-scope warning listing gist, repo. No token in the output. Re-run at commit 5622888 after spec/plan rev 2.
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-082 — stale
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `python -c "import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)"`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Python 3.14, git; offline (no GitHub calls)
+- Tested revision: `local:1ddad5a5b1cfc86ed694afd50348d47ff55698311fc7593dc9a705466f40262d`
+- Timestamp: `2026-12-10T01:38:28+00:00`
+- Observations: exit=0; 0.12s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-083 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `npx tsx scripts/spikes/s1-github-cost.ts --out docs/spikes/S1-github-sync.md`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; plan asks >=24.15), gh authenticated (keyring), real GitHub account of the author, read-only, authorized by the author
+- Tested revision: `local:9c298dee4353029c15bdbd837c237e9f9c3cc8a22e194b8eadbe9e00faed5955`
+- Timestamp: `2026-12-10T01:40:58+00:00`
+- Observations: exit=0; 148.73s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-084 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `python -c "import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)"`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Python 3.14, git; offline (no GitHub calls)
+- Tested revision: `local:bcc04a30079dfd38b171ec958f6f46e31af59725a369af39a59d2b271ef96e22`
+- Timestamp: `2026-12-10T01:41:09+00:00`
+- Observations: exit=0; 0.12s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-085 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:acad9e58fd16f2a06b1d783b5462fec2edb57e4fcb89b34b73d8e1f0cc9a6c15`
+- Timestamp: `2026-12-10T01:41:53+00:00`
+- Observations: exit=0; 38.46s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-086 — passed
+
+- Ticket: `TK-005`
+- Acceptance: `AC-036`, `AC-037`, `AC-038`
+- Procedure: `npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:3d89584e54c86c70264e3f641b52d3e9b4ed7fe93281fa62a54f37ecfee43c01`
+- Timestamp: `2026-12-10T01:42:32+00:00`
+- Observations: exit=0; 38.43s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-087 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:63ff4e5af319129bb71f7d1d6aead29866075f2e4e1cc2d382121c5bc2ab94bd`
+- Timestamp: `2026-12-10T01:42:35+00:00`
+- Observations: exit=0; 1.55s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-088 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.
+- Tested revision: `local:aa27d71181e88e63725d16412813ccdd9fa90660afe38f2a24ec537d32295460`
+- Timestamp: `2026-12-10T01:42:40+00:00`
+- Observations: exit=0; 1.07s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-089 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:0c2f592d99ed6b0ace8c723b164dea41fb9ec2651dca7675bcd86fcba9184ea9`
+- Timestamp: `2026-12-10T01:43:57+00:00`
+- Observations: exit=0; 76.44s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-090 — passed
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:f6c3deed3b9347a5b984459799d2777c0ba12e75391c0db968c9978cf6035f58`
+- Timestamp: `2026-12-10T01:45:11+00:00`
+- Observations: exit=0; 73.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-091 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:4338eef675ea535e1d4251f58753c39aac1f588dd4de87c6d66cf329e8dcf8bb`
+- Timestamp: `2026-12-10T01:46:27+00:00`
+- Observations: exit=0; 74.62s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-092 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:4f130b6dd11c072d00d2ba9af6a15db6455a6a7e958f440506b273a5fb14cc21`
+- Timestamp: `2026-12-10T01:46:42+00:00`
+- Observations: exit=0; 13.78s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-093 — passed
+
+- Ticket: `TK-012`
+- Acceptance: `AC-009`
+- Procedure: `npx tsx scripts/spikes/s2-extraction.ts --out docs/spikes/S2-extraction.md && npx vitest run packages/core/test/extract`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15), Git Bash. The command analyses offline the cache of the real GitHub reads made earlier in this session with the same script (--fetch: 3 trees REST + 4 GraphQL reads, 4 points; read-only, gh authenticated as the author). The truth for dev-toolkit was derived from the tree by the executor, not confirmed by the author. Ajustes were tuned on the same repositories that measure them.
+- Tested revision: `local:3ef4038f8fb36d5513c67204f5c750a2265ab2850f23d02e6058936ca9238156`
+- Timestamp: `2026-12-10T01:46:51+00:00`
+- Observations: exit=0; 2.58s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-094 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:33654351711f8950a381e3b54684a76db3e4b152b3ef31b7250fe6d96bb38beb`
+- Timestamp: `2026-12-10T01:46:56+00:00`
+- Observations: exit=0; 5.03s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-095 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`
+- Procedure: `Manual, authorized by the author on 2026-12-09: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; real gh CLI session; data dir %APPDATA%\oh-my-tools (existing config.toml and index.db with 478 capabilities), commit 5622888 + spec/plan rev 2.
+- Tested revision: `local:224c7269661a1a416b5efcdb6eafb9c2ab555ca82d954bab8021d2a5b934dd3b`
+- Timestamp: `2026-12-10T01:47:22+00:00`
+- Observations: exit=0; 10 s. Existing setup detected, current choices offered as defaults. gh session reused without asking for a token; screen says oh-my-tools only makes read requests; write scopes (gist, repo) detected and noted. Questions in plain language with recommended defaults (sign-in, sources owned+starred, toolkits none, forks when_ahead); config.toml written and readable; regex scan for ghp_/gho_/ghu_/ghs_/github_pat_ in output and config.toml: 0 hits. Sync after setup: incremental, 1 repository changed (1 own) in 8.0 s; catalog 478 capabilities; GitHub 2 API calls (2 GraphQL points); no AI model used.
+- Evidence refs: none
+- Limitations: Re-run on an already configured data dir, so the sync was incremental (1 repository), not a cold first sync; the cold first sync (193 repositories, 105.4 s) was observed in the previous run of this check. The existing data dir was not wiped to avoid deleting the author's catalog.
+
+## EV-096 — passed
+
+- Ticket: `TK-014`
+- Acceptance: `AC-044`, `AC-045`
+- Procedure: `npx vitest run packages/core/test/source-adapter.test.ts packages/core/test/generality.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network.
+- Tested revision: `local:2e2a7d24d87919acad2077b12b002fd1f65bdbab2f1d717f3492483a4658340e`
+- Timestamp: `2026-12-10T01:47:31+00:00`
+- Observations: exit=0; 1.22s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-097 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Fix FD-018: assertSafeOut refusal/acceptance tests (mutation-checked: dropping the sep suffix or the guard fails 1-2 tests).
+- Tested revision: `local:9326949cd1e64e6563ff6e5b3578293b1ad427855fd945136775b40abbe6ce0b`
+- Timestamp: `2026-12-10T02:09:44+00:00`
+- Observations: exit=0; 1.07s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-098 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx tsx <scratch>/check-golden.ts: loadGolden('eval/local/golden.toml') with the repository parser, then asserts >=60 queries, both pt and en, none share in [0.25, 0.35], no TODO marker. Every expected id was checked against the live catalog (AppData/Roaming/oh-my-tools/index.db, 478 capabilities) before writing.`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1; real catalog synced, no network during the check.
+- Tested revision: `local:3f9a6b6b5587a97d717ddf79c4e63b53a917a7e96056d6783b83eae50daa292a`
+- Timestamp: `2026-12-10T02:09:50+00:00`
+- Observations: {"queries":81,"pt":43,"en":38,"none":24,"noneShare":0.296,"todo":false,"ok":true}. Labels written by the executor (spec rev 2); 57 positive queries rephrased as a user would ask, many with several acceptable ids; covers dev-toolkit (toolkit skills/kits), owned and starred; 3 near-domain none queries.
+- Evidence refs: none
+- Limitations: Relevance labels are the executor's judgement; the author may revise them. The file is git-ignored (eval/local/), so it is not in the commit.
+
+## EV-099 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Fix FD-018: assertSafeOut refusal/acceptance tests (mutation-checked: dropping the sep suffix or the guard fails 1-2 tests). Rerun after LF normalization of the test file.
+- Tested revision: `local:ed1becb4ae175bed40df79663a16e6c0af9042e5eb7f9b2d4d706cf88fbcc410`
+- Timestamp: `2026-12-10T02:11:28+00:00`
+- Observations: exit=0; 1.1s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-100 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1. Rerun after TK-007 FD-018 test change invalidated EV-078.
+- Tested revision: `local:399f88d8be797d671d940e8cc4982167950e5856b8c3528d3dd1ba57a6614262`
+- Timestamp: `2026-12-10T02:12:57+00:00`
+- Observations: exit=0; 78.11s
+- Evidence refs: none
+- Limitations: none recorded

@@ -1,0 +1,29 @@
+{
+  "acceptance_refs": [
+    "AC-001"
+  ],
+  "check_id": "tk003-manual-gh",
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; real GitHub, author's gh session.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-081",
+  "input_fingerprints": {
+    "packages/cli/src/commands/auth.ts": "169d87eb5f4df16be59b794bcf88eab2a650253b597ec1336fca2fe110b24f65",
+    "packages/source-github/src/client.ts": "6a44fe6a9d59bcc08c4886c2b6adf44a88cdbf749d405df0a09ef9080354e0f9",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/cli/src/commands/auth.ts",
+    "packages/source-github/src/client.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "Exit 0. Showed the author's account, credential source 'GitHub CLI (gh) session', read-only notice, and write-scope warning listing gist, repo. No token in the output. Re-run at commit 5622888 after spec/plan rev 2.",
+  "procedure": "Manual, authorized by the author: npx tsx packages/cli/src/bin.ts auth status with the real gh session on Windows (one GET /user)",
+  "result": "passed",
+  "tested_revision": "local:031f09a6e7c80a84619c22faa4d272235ddcfbba1208cd426a19da9107aaba82",
+  "ticket": "TK-003",
+  "timestamp": "2026-12-10T01:38:26+00:00"
+}

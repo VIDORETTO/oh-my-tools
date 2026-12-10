@@ -1,0 +1,16 @@
+{
+  "area": "specs/001-catalogo-local/tickets/TK-015-omt-eval.md",
+  "consequence": "Criterio de aceite pode fechar sem teste da CLI eval.",
+  "created_at": "2026-12-10T02:03:40+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|specs/001-catalogo-local/tickets/TK-015-omt-eval.md|AC-041",
+  "effort": "001-catalogo-local",
+  "evidence_location": "TK-015 acceptance_refs; plan.md linha 107",
+  "fix_ticket": "TK-015",
+  "gap_type": "partial",
+  "id": "FD-017",
+  "origin": "spec",
+  "severity": "major",
+  "source_ref": "AC-041",
+  "state": "open",
+  "summary": "AC-041 exige que 'omt eval' nao calcule metricas parciais com golden malformado; TK-007 cobre so o parser e TK-015 lista apenas AC-039/AC-040, entao a metade do omt eval fica sem dono."
+}
