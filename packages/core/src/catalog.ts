@@ -2,11 +2,13 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { acquireSyncLock } from "./sync/lock.ts";
 import { resolveCatalogPaths, type CatalogOptions, type CatalogPaths } from "./config/config.ts";
+import { DEFAULT_CONFIG, hiddenOrigins, loadConfig, type SourceKey } from "./config/sources.ts";
 import { OmtError } from "./errors.ts";
 import { CatalogRepo } from "./store/catalog-repo.ts";
 import { Store } from "./store/store.ts";
 import { readStatus, type CatalogStatus } from "./status.ts";
 import type { SourceAdapter } from "./sources/adapter.ts";
+import { registeredSources } from "./sources/registry.ts";
 import { DEFAULT_SYNC_CONFIG, SyncEngine, type SyncConfig, type SyncRunOptions } from "./sync/engine.ts";
 import type { SyncReport } from "./sync/report.ts";
 
@@ -29,10 +31,10 @@ export interface Catalog {
 }
 
 export interface CreateCatalogOptions extends CatalogOptions {
-  /** Source adapters (the CLI wires GitHub); the core never imports a source package. */
+  /** Source adapters (the CLI wires GitHub); the core never imports a source package. Absent: the ones in `registerSource`. */
   sources?: readonly SourceAdapter[];
-  /** Sync settings, e.g. `forks.countAsOwned`. The config file loader (TK-013) fills this. */
-  config?: { forks?: Partial<SyncConfig["forks"]>; toolkits?: readonly string[] };
+  /** Settings that override `config.toml` (tests, scripts). Absent fields come from the file, then the defaults. */
+  config?: { forks?: Partial<SyncConfig["forks"]>; toolkits?: readonly string[]; sources?: Partial<Record<SourceKey, boolean>> };
   /** Time source for sync and status; tests move it to cross the daily full reconciliation. */
   clock?: () => Date;
   /** Waits out a rate limit during sync (AC-028); tests pass a fake clock. */
@@ -44,10 +46,14 @@ export const SYNC_LOCK_FILE = "sync.lock";
 
 export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
   const paths = resolveCatalogPaths(options);
+  // `config.toml` written by `omt init` / `omt config` (TK-013); none yet means the recommended defaults.
+  const file = loadConfig(paths.configFile) ?? DEFAULT_CONFIG;
   const syncConfig: SyncConfig = {
-    forks: { ...DEFAULT_SYNC_CONFIG.forks, ...options.config?.forks },
-    toolkits: [...(options.config?.toolkits ?? DEFAULT_SYNC_CONFIG.toolkits)],
+    forks: { ...DEFAULT_SYNC_CONFIG.forks, ...file.forks, ...options.config?.forks },
+    toolkits: [...(options.config?.toolkits ?? file.toolkits)],
   };
+  // A source turned off is hidden from `find`, never deleted (FR-007, AC-004).
+  const hidden = hiddenOrigins({ ...file, sources: { ...file.sources, ...options.config?.sources } });
   const clock = options.clock ?? (() => new Date());
 
   /** Opens the existing catalog for a read; never creates `index.db`. */
@@ -58,7 +64,7 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
   return {
     paths,
     async sync(runOptions) {
-      const sources = options.sources ?? [];
+      const sources = options.sources ?? registeredSources();
       if (sources.length === 0) {
         throw new OmtError("source_missing", "No source is configured to sync from. Sign in to GitHub with `gh auth login` and run `omt sync` again.", {
           hint: "gh auth login",
@@ -81,7 +87,7 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
     async find(query) {
       const store = openForRead();
       try {
-        return search(store.db, query);
+        return search(store.db, query, { hide: hidden });
       } finally {
         store.close();
       }

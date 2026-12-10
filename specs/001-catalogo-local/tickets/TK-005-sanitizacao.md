@@ -4,19 +4,20 @@ schema_version: 1.0
 id: TK-005
 effort: 001-catalogo-local
 type: delivery
-status: done
-ticket_revision: 15
+status: in_progress
+ticket_revision: 16
 requires: ["TK-004"]
 requirement_refs: ["FR-018"]
 acceptance_refs: ["AC-036", "AC-037", "AC-038"]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: ["packages/core/src/extract/sanitize.ts", "packages/core/src/extract/readme.ts", "packages/core/test/extract/sanitize.test.ts", "packages/core/test/fixtures/readmes"]
-verification_status: passed
-review_status: passed
+verification_status: stale
+review_status: pending
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Função pura com entradas e saídas literais em fixtures; o contrato de sanitização está fechado na spec e no MASTER §18.2."}
 last_update: Evidence invalidated after an input changed.
 ---
+
 
 
 

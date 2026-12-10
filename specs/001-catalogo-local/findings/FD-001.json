@@ -11,6 +11,11 @@
   "origin": "spec",
   "severity": "minor",
   "source_ref": "AC-008",
-  "state": "open",
-  "summary": "forks.count_as_owned chega pela opção config de createCatalog; o arquivo config.toml ainda não é lido (carregador é do TK-013)."
+  "state": "resolved",
+  "summary": "forks.count_as_owned chega pela opção config de createCatalog; o arquivo config.toml ainda não é lido (carregador é do TK-013).",
+  "resolved_at": "2026-12-09T22:00:00+00:00",
+  "resolution": "TK-013: createCatalog lê config.toml (loadConfig em packages/core/src/config/sources.ts); forks.count_as_owned e toolkits do arquivo chegam à sync, e a opção config de createCatalog só sobrescreve. omt init e omt config gravam o arquivo.",
+  "resolution_evidence": [
+    "EV-075"
+  ]
 }

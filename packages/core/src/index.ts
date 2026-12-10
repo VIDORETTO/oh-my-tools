@@ -6,11 +6,14 @@ export { FindItemSchema, FindResultSchema } from "./index/search.ts";
 export { OmtError, isOmtError } from "./errors.ts";
 export type { OmtErrorCode, OmtErrorOptions } from "./errors.ts";
 export { resolveCatalogPaths } from "./config/config.ts";
+export { AVAILABLE_SOURCES, DEFAULT_CONFIG, FORK_POLICIES, formatConfig, hiddenOrigins, loadConfig, mergeToolkits, parseRepoName, saveConfig } from "./config/sources.ts";
+export type { OmtConfig, SourceChoice, SourceKey } from "./config/sources.ts";
 export type { CatalogOptions, CatalogPaths } from "./config/config.ts";
 export { resolveDataDir, APP_DIR_NAME } from "./config/paths.ts";
 export type { DataDirInput } from "./config/paths.ts";
 export { Store, KNOWN_SCHEMA_VERSION } from "./store/store.ts";
 export type { StoreOpenOptions } from "./store/store.ts";
+export { registerSource, registeredSources, unregisterSource } from "./sources/registry.ts";
 export type { Credential, CredentialProvider } from "./sources/credentials.ts";
 export type {
   ChangeHint,

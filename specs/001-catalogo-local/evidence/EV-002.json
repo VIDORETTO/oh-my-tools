@@ -17,10 +17,10 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "Remote GitHub repository does not exist yet (author creates it); no push allowed. Workflow written but never observed running.",
+  "limitations": "Remote GitHub repository does not exist yet (author creates it); no push allowed. Workflow written but never observed running. Evidence invalidated because an input changed.",
   "observations": "Local run on Node 25.2.1 only; Node 24.x and 26.x untested locally.",
   "procedure": "GitHub Actions .github/workflows/ci.yml: npm ci && npm run check on ubuntu-latest/windows-latest x Node 24.x/26.x (FR-029, SC-006)",
-  "result": "not_run",
+  "result": "stale",
   "tested_revision": "local:0ed312deb5dbadbfb0e3e8b0f622630efaf389316f6ccf5582fbc40e5212c634",
   "ticket": "TK-001",
   "timestamp": "2026-12-07T23:52:07+00:00"

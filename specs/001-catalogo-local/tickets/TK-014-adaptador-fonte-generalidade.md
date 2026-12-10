@@ -9,8 +9,8 @@ ticket_revision: 1
 requires: [TK-009]
 requirement_refs: [FR-005, FR-028]
 acceptance_refs: [AC-044, AC-045]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: [packages/core/src/sources/registry.ts, packages/core/test/source-adapter.test.ts, packages/core/test/generality.test.ts, docs/extending/source-adapter.md]
 verification_status: not_run
 review_status: pending

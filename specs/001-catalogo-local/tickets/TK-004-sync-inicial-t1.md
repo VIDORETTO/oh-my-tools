@@ -4,19 +4,23 @@ schema_version: 1.0
 id: TK-004
 effort: 001-catalogo-local
 type: delivery
-status: done
-ticket_revision: 24
+status: in_progress
+ticket_revision: 28
 requires: ["TK-002", "TK-003"]
 requirement_refs: ["FR-002", "FR-003", "FR-006", "FR-013", "FR-025", "FR-027"]
 acceptance_refs: ["AC-007", "AC-008", "AC-011"]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: ["packages/core/src/sources/adapter.ts", "packages/core/src/sync/engine.ts", "packages/core/src/sync/reconcile.ts", "packages/core/src/sync/report.ts", "packages/core/src/extract/readme.ts", "packages/core/src/extract/card.ts", "packages/core/src/store/migrations/002_catalog.sql", "packages/core/src/store/catalog-repo.ts", "packages/core/test/sync-initial.test.ts", "packages/source-github/src/source.ts", "packages/source-github/test/fake-github.ts", "packages/source-github/test/fake-matches-recorded.test.ts", "packages/cli/src/commands/sync.ts"]
-verification_status: passed
-review_status: passed
+verification_status: stale
+review_status: pending
 recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Fixa contratos que todo o resto usa (SourceAdapter, esquema do catálogo, GitHub falso) com restrições entre módulos; erro aqui custa retrabalho em vários tickets."}
 last_update: Evidence invalidated after an input changed.
 ---
+
+
+
+
 
 
 

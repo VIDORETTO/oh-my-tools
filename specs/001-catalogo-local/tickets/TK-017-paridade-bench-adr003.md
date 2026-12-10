@@ -9,8 +9,8 @@ ticket_revision: 1
 requires: [TK-010, TK-016]
 requirement_refs: [FR-021, FR-026, FR-027]
 acceptance_refs: [AC-042, AC-043]
-spec_revision: 1
-plan_revision: 1
+spec_revision: 2
+plan_revision: 2
 owned_areas: [packages/cli/test/parity.test.ts, packages/core/test/library-errors.test.ts, scripts/bench.ts, scripts/bench, docs/adr/ADR-003-storage.md]
 verification_status: not_run
 review_status: pending

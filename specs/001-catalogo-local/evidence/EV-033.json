@@ -19,10 +19,10 @@
     "specs/001-catalogo-local/spec.md",
     "specs/001-catalogo-local/plan.md"
   ],
-  "limitations": "",
+  "limitations": "Evidence invalidated because an input changed.",
   "observations": "gh run view 48060124669: 4/4 jobs passed (windows 26.x 2m47s, windows 24.x 2m54s, ubuntu 24.x 2m20s, ubuntu 26.x 2m20s); npm ci + npm run check green on clean runners.",
   "procedure": "GitHub Actions .github/workflows/ci.yml: npm ci && npm run check on ubuntu-latest/windows-latest x Node 24.x/26.x (FR-029, SC-006)",
-  "result": "passed",
+  "result": "stale",
   "tested_revision": "local:0ed312deb5dbadbfb0e3e8b0f622630efaf389316f6ccf5582fbc40e5212c634",
   "ticket": "TK-001",
   "timestamp": "2026-12-09T01:56:12+00:00"

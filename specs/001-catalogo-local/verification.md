@@ -15,7 +15,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-002 — not_run
+## EV-002 — stale
 
 - Ticket: `TK-001`
 - Acceptance: `AC-043`
@@ -26,7 +26,7 @@
 - Timestamp: `2026-12-07T23:52:07+00:00`
 - Observations: Local run on Node 25.2.1 only; Node 24.x and 26.x untested locally.
 - Evidence refs: none
-- Limitations: Remote GitHub repository does not exist yet (author creates it); no push allowed. Workflow written but never observed running.
+- Limitations: Remote GitHub repository does not exist yet (author creates it); no push allowed. Workflow written but never observed running. Evidence invalidated because an input changed.
 
 ## EV-003 — stale
 
@@ -54,7 +54,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-005 — passed
+## EV-005 — stale
 
 - Ticket: `TK-003`
 - Acceptance: `AC-001`
@@ -65,7 +65,7 @@
 - Timestamp: `2026-12-08T00:24:13+00:00`
 - Observations: Exit 0. Showed the author's account, credential source 'GitHub CLI (gh) session', read-only notice, and write-scope warning listing gist, repo. No token in the output.
 - Evidence refs: none
-- Limitations: AC-002 (real OS vault write) not exercised manually; covered with a fake keyring only.
+- Limitations: AC-002 (real OS vault write) not exercised manually; covered with a fake keyring only. Evidence invalidated because an input changed.
 
 ## EV-006 — stale
 
@@ -93,7 +93,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-008 — passed
+## EV-008 — stale
 
 - Ticket: `TK-002`
 - Acceptance: `AC-011`, `AC-020`
@@ -104,9 +104,9 @@
 - Timestamp: `2026-12-08T00:53:13+00:00`
 - Observations: exit=0; 164.07s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-009 — passed
+## EV-009 — stale
 
 - Ticket: `TK-002`
 - Acceptance: `AC-011`, `AC-020`
@@ -117,7 +117,7 @@
 - Timestamp: `2026-12-08T00:54:34+00:00`
 - Observations: exit=0; 0.11s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-010 — stale
 
@@ -327,7 +327,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-026 — not_run
+## EV-026 — stale
 
 - Ticket: `TK-007`
 - Acceptance: `AC-041`
@@ -338,7 +338,7 @@
 - Timestamp: `2026-12-08T02:19:13+00:00`
 - Observations: Draft script validated end to end against the fictional catalog only (21 queries, 6 none, refuses versioned output paths).
 - Evidence refs: none
-- Limitations: Not executed: needs the author's real catalog (no omt sync with the real account authorized in this session) and labels that only the author can decide (FR-024, SC-007).
+- Limitations: Not executed: needs the author's real catalog (no omt sync with the real account authorized in this session) and labels that only the author can decide (FR-024, SC-007). Evidence invalidated because an input changed.
 
 ## EV-027 — stale
 
@@ -418,7 +418,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-033 — passed
+## EV-033 — stale
 
 - Ticket: `TK-001`
 - Acceptance: `AC-043`
@@ -429,7 +429,7 @@
 - Timestamp: `2026-12-09T01:56:12+00:00`
 - Observations: gh run view 48060124669: 4/4 jobs passed (windows 26.x 2m47s, windows 24.x 2m54s, ubuntu 24.x 2m20s, ubuntu 26.x 2m20s); npm ci + npm run check green on clean runners.
 - Evidence refs: `https://github.com/VIDORETTO/oh-my-tools/actions/runs/48060124669`
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-034 — stale
 
@@ -522,7 +522,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-041 — passed
+## EV-041 — stale
 
 - Ticket: `TK-003`
 - Acceptance: `AC-001`, `AC-002`, `AC-046`
@@ -533,7 +533,7 @@
 - Timestamp: `2026-12-09T02:35:59+00:00`
 - Observations: exit=0; 2.32s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-042 — stale
 
@@ -639,7 +639,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-050 — passed
+## EV-050 — stale
 
 - Ticket: `TK-005`
 - Acceptance: `AC-036`, `AC-037`, `AC-038`
@@ -650,7 +650,7 @@
 - Timestamp: `2026-12-09T03:01:55+00:00`
 - Observations: exit=0; 38.38s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-051 — stale
 
@@ -665,7 +665,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-052 — passed
+## EV-052 — stale
 
 - Ticket: `TK-007`
 - Acceptance: `AC-041`
@@ -676,7 +676,7 @@
 - Timestamp: `2026-12-09T03:01:58+00:00`
 - Observations: exit=0; 1.08s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-053 — stale
 
@@ -730,7 +730,7 @@
 - Evidence refs: none
 - Limitations: Evidence invalidated because an input changed.
 
-## EV-057 — passed
+## EV-057 — stale
 
 - Ticket: `TK-001`
 - Acceptance: `AC-043`
@@ -741,9 +741,9 @@
 - Timestamp: `2026-12-09T10:54:42+00:00`
 - Observations: exit=0; 79.08s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-058 — passed
+## EV-058 — stale
 
 - Ticket: `TK-004`
 - Acceptance: `AC-007`, `AC-008`, `AC-011`
@@ -754,9 +754,9 @@
 - Timestamp: `2026-12-09T10:55:25+00:00`
 - Observations: exit=0; 38.42s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-059 — passed
+## EV-059 — stale
 
 - Ticket: `TK-006`
 - Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
@@ -767,9 +767,9 @@
 - Timestamp: `2026-12-09T10:55:27+00:00`
 - Observations: exit=0; 1.5s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-060 — passed
+## EV-060 — stale
 
 - Ticket: `TK-008`
 - Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
@@ -780,9 +780,9 @@
 - Timestamp: `2026-12-09T10:56:46+00:00`
 - Observations: exit=0; 76.37s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-061 — passed
+## EV-061 — stale
 
 - Ticket: `TK-009`
 - Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
@@ -793,9 +793,9 @@
 - Timestamp: `2026-12-09T10:58:01+00:00`
 - Observations: exit=0; 73.44s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-062 — passed
+## EV-062 — stale
 
 - Ticket: `TK-010`
 - Acceptance: `AC-028`, `AC-029`, `AC-030`
@@ -806,9 +806,9 @@
 - Timestamp: `2026-12-09T10:59:16+00:00`
 - Observations: exit=0; 74.48s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-063 — passed
+## EV-063 — stale
 
 - Ticket: `TK-011`
 - Acceptance: `AC-033`, `AC-034`, `AC-035`
@@ -819,9 +819,9 @@
 - Timestamp: `2026-12-09T10:59:30+00:00`
 - Observations: exit=0; 13.78s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-064 — passed
+## EV-064 — stale
 
 - Ticket: `TK-012`
 - Acceptance: `AC-009`
@@ -832,9 +832,9 @@
 - Timestamp: `2026-12-09T10:59:41+00:00`
 - Observations: exit=0; 2.93s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
-## EV-065 — passed
+## EV-065 — stale
 
 - Ticket: `TK-012`
 - Acceptance: `AC-009`
@@ -844,5 +844,174 @@
 - Tested revision: `local:e9675d27e9b81c3ddd4db8fe673d16cdefc6602240957b2c6279b677fa2615d6`
 - Timestamp: `2026-12-09T11:00:16+00:00`
 - Observations: exit=0; 2.67s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-066 — stale
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:9f729a0947976aa4a15345707592ac6b6e361f446b9b8b725b23d11935e54135`
+- Timestamp: `2026-12-10T00:41:14+00:00`
+- Observations: exit=0; 78.03s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-067 — stale
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`, `AC-002`, `AC-046`
+- Procedure: `npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:12a488d8a68a7ef895397f84cf6c5d645a15183e1199eee2ae0e75e3826ef363`
+- Timestamp: `2026-12-10T00:41:16+00:00`
+- Observations: exit=0; 2.25s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-068 — stale
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`
+- Procedure: `Manual, authorized by the author: npx tsx packages/cli/src/bin.ts auth status with the real gh session on Windows (one GET /user)`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; real GitHub, author's gh session.
+- Tested revision: `local:2c3c2a6faae2e736b2a3d1989f1f09433bf14bd447f50838c6bd210c5bc6a079`
+- Timestamp: `2026-12-10T00:54:01+00:00`
+- Observations: Exit 0. Showed the author's account, credential source 'GitHub CLI (gh) session', read-only notice, and write-scope warning listing gist, repo. No token in the output. Re-run after auth.ts only gained export keywords (TK-013).
+- Evidence refs: none
+- Limitations: AC-002 (real OS vault write) not exercised manually; covered with a fake keyring only. Evidence invalidated because an input changed.
+
+## EV-069 — stale
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:568e3a5ee760915b42bd0174ec3917de8dc297c6bfbffa78b78d9f6f469e9d75`
+- Timestamp: `2026-12-10T00:54:42+00:00`
+- Observations: exit=0; 38.48s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-070 — stale
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:24b7f9e42a394ddce95e32c169a624b59658ff6594f9b4f2a183edc128cdc43e`
+- Timestamp: `2026-12-10T00:54:44+00:00`
+- Observations: exit=0; 1.59s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-071 — stale
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:7287703b0abb6df2c664c93cb3a0d0bf4369d0b67588a46ca90c018d8d1b657e`
+- Timestamp: `2026-12-10T00:56:02+00:00`
+- Observations: exit=0; 76.47s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-072 — stale
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:cc1cfdb25c13eb60f52e5891fffce05c071d92c7b46405db469b4af33826ad80`
+- Timestamp: `2026-12-10T00:57:16+00:00`
+- Observations: exit=0; 73.43s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-073 — stale
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:0a0da1aa6d9cf2f15b6dc4d7efb75d5620eb7984017c63ee9c455493e8c3d391`
+- Timestamp: `2026-12-10T00:58:33+00:00`
+- Observations: exit=0; 76.23s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-074 — stale
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:42ca698f688e045d990e634ae31a52c92a7956ae43ceb3239c65fc9c40c578e6`
+- Timestamp: `2026-12-10T00:58:47+00:00`
+- Observations: exit=0; 13.84s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-075 — stale
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network.
+- Tested revision: `local:eea0c6412783048ac0c503b578b61b94f9cc25514de03404b74d28aa9b6d3793`
+- Timestamp: `2026-12-10T00:59:02+00:00`
+- Observations: exit=0; 5.14s
+- Evidence refs: none
+- Limitations: Evidence invalidated because an input changed.
+
+## EV-076 — stale
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`
+- Procedure: `Manual on the author's Windows: npx tsx packages/cli/src/bin.ts init (interactive, real gh session) through the first sync`
+- Execution: `observed_only`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash.
+- Tested revision: `local:2c51e2902e1217706a214ba60dc02d88f9f299c5b99b1e300813256fbb9f648c`
+- Timestamp: `2026-12-10T00:59:10+00:00`
+- Observations: 
+- Evidence refs: none
+- Limitations: Not run: the clack prompts need the author's interactive terminal, and the first real sync (T2_VERSION 3 re-reads trees of own/toolkit repos) needs the author's authorization of its GitHub cost. Evidence invalidated because an input changed.
+
+## EV-077 — stale
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`
+- Procedure: `Manual, authorized by the author on 2026-12-09: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; real gh CLI session; data dir %APPDATA%\oh-my-tools (existing index.db with 188 capabilities).
+- Tested revision: `local:2c51e2902e1217706a214ba60dc02d88f9f299c5b99b1e300813256fbb9f648c`
+- Timestamp: `2026-12-10T01:16:05+00:00`
+- Observations: exit=0; 108 s. gh session reused without asking for a token; screen says oh-my-tools only makes read requests; write scopes (gist, repo) detected and warned, with the read-only token option. Questions shown in plain language with recommended defaults (sign-in, sources owned+starred, toolkits none, forks when_ahead); config.toml written and readable, no token in config.toml or output (regex scan: 0 hits). First sync: 193 repositories (40 own, 154 starred) in 105.4 s; catalog 478 capabilities; GitHub 76 API calls (36 GraphQL points); no AI model used.
+- Evidence refs: none
+- Limitations: Run with --yes (no TTY for the agent): the recommended answers were accepted automatically, so typing in the clack prompts was not exercised here (covered by the Prompter tests in EV-075). The offer to switch to a read-only token was shown but declined by default. Real cost (76 calls) was above the 6-15 estimated to the author before the run. Evidence invalidated because an input changed.
+
+## EV-078 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash.
+- Tested revision: `local:8e9466a8190dcd28324111add14f860fa5ce5f5356bb0f69c36ed57454def9de`
+- Timestamp: `2026-12-10T01:23:32+00:00`
+- Observations: exit=0; 78.06s
 - Evidence refs: none
 - Limitations: none recorded

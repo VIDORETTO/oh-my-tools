@@ -12,16 +12,17 @@ import {
 import type { CliDeps } from "../run.ts";
 import type { CliCommand, CommandContext } from "./registry.ts";
 
-const READ_ONLY_NOTICE = "oh-my-tools only makes read requests to GitHub, whatever the credential allows.";
-const READ_ONLY_TOKEN_HOWTO =
+export const READ_ONLY_NOTICE = "oh-my-tools only makes read requests to GitHub, whatever the credential allows.";
+export const READ_ONLY_TOKEN_HOWTO =
   "create a fine-grained token with read-only access at https://github.com/settings/personal-access-tokens/new and run `omt auth login --with-token < token.txt`";
 
-const SOURCE_LABELS: Record<string, string> = {
+export const SOURCE_LABELS: Record<string, string> = {
   gh: "GitHub CLI (gh) session",
   keyring: "system credential vault",
 };
 
-function github(deps: CliDeps) {
+/** GitHub wiring shared by `auth`, `init` and `sync`: providers in order (gh, then the vault) and a client factory. */
+export function github(deps: CliDeps) {
   const keyring = (): Promise<KeyringStore> => (deps.github?.keyring ? Promise.resolve(deps.github.keyring) : systemKeyring());
   const client = (token: string) =>
     createGitHubClient(deps.github?.fetch === undefined ? { token } : { token, fetch: deps.github.fetch });
