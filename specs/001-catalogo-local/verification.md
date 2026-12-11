@@ -2081,3 +2081,29 @@
 - Observations: exit=0; 176.6s
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-161 — passed
+
+- Ticket: `TK-018`
+- Acceptance: `AC-039`, `AC-040`
+- Procedure: `npx tsx packages/cli/src/bin.ts eval --golden eval/local/golden.toml --min-recall5 0.75 --json`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1; author golden set (git-ignored, 81 queries) over the live catalog (479 capabilities), real model
+- Tested revision: `local:9f4e0352ecab6e902389f34da014493e09a61595c5d6e8289e98f797eac361f7`
+- Timestamp: `2026-12-11T01:55:05+00:00`
+- Observations: exit=0; 1.73s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-162 — passed
+
+- Ticket: `TK-018`
+- Acceptance: `AC-039`, `AC-040`
+- Procedure: `GitHub Actions CI run 48693583454 on PR #1, commit a9aa0d1: npm ci + npm run check on ubuntu-latest and windows-latest, Node 24.x and 26.x`
+- Execution: `executed`
+- Environment: GitHub-hosted runners
+- Tested revision: `local:f4bddbda795954d75f8d3f537790caac098978fe8f19615ef75d6f4d0cabcd4c`
+- Timestamp: `2026-12-11T01:55:05+00:00`
+- Observations: All 4 jobs success (previous run 48690916627 on bbe6efc failed only windows/Node 24 by timeout in sync-ratelimit tests; fixed in a9aa0d1). npm ci without native toolchain on both OSes (SC-006).
+- Evidence refs: none
+- Limitations: none recorded

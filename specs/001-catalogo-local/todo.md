@@ -121,9 +121,9 @@ Execução recomendada — Terra/Sonnet · medium · direct — Paridade e erros
 
 - [x] executar a sequência canônica do ticket
 
-## [ ] TK-018 — TK-018 — Fechamento do F1: critério de saída
-Status: `ready` | Bloqueado por: TK-011, TK-012, TK-013, TK-014, TK-017
+## [x] TK-018 — TK-018 — Fechamento do F1: critério de saída
+Status: `done` | Bloqueado por: TK-011, TK-012, TK-013, TK-014, TK-017
 
 Execução recomendada — Sol/Opus · medium · new_session — Avaliação independente do critério de saída do F1 e da decisão continuar/parar; contexto novo evita viés de quem implementou.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
