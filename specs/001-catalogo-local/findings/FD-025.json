@@ -1,0 +1,16 @@
+{
+  "area": "packages/source-github/src/client.ts",
+  "consequence": "Desprezível frente à latência real da rede em contas comuns; relevante para contas muito grandes no Windows. Opção: limitador e retry próprios sem timer, no lugar do retryLimiter/plugin-retry.",
+  "created_at": "2026-12-11T01:51:25+00:00",
+  "dedupe_key": "001-catalogo-local|standards|performance|packages/source-github/src/client.ts|",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/test/sync-ratelimit.test.ts (comentário de bigAccount); docs/spikes/bench-F1.md",
+  "fix_ticket": null,
+  "gap_type": "performance",
+  "id": "FD-025",
+  "origin": "standards",
+  "severity": "minor",
+  "source_ref": "",
+  "state": "open",
+  "summary": "No Windows cada requisição do cliente GitHub custa ~120 ms mesmo contra o falso em memória: os plugins throttling e retry do Octokit usam Bottleneck, que cede com setTimeout(0) várias vezes por requisição, e o timer do Windows tem resolução de ~15,6 ms. No bench de 2 mil repositórios isso dobra a sync inicial (154 s vs 77 s sem plugins)."
+}
