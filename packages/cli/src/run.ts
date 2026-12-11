@@ -1,5 +1,6 @@
 import { Command, CommanderError } from "commander";
 import { createCatalog, isOmtError, type Catalog } from "@oh-my-tools/core";
+import type { ExecFn as HarnessExecFn, HarnessFs, McpCommand } from "@oh-my-tools/harness";
 import type { ExecFn, KeyringStore } from "@oh-my-tools/source-github/credentials";
 import { commands, type CommandContext } from "./commands/registry.ts";
 import type { SearchModelInstaller } from "./commands/init.ts";
@@ -14,9 +15,22 @@ export interface CliIo {
   stderr: Writable;
 }
 
+/** Wiring for `omt install` / `omt uninstall`. Real home, file system, `claude` process and bin path by default; tests inject all of them (OT-004). */
+export interface HarnessDeps {
+  home?: string;
+  fs?: HarnessFs;
+  exec?: HarnessExecFn;
+  /** How harnesses must launch the omt MCP server. */
+  mcp?: McpCommand;
+  /** Text of the skill to install. */
+  skill?: string;
+}
+
 export interface CliDeps {
   /** Environment for data-dir resolution; defaults to `process.env`. */
   env?: Record<string, string | undefined>;
+  /** Working directory that decides the project (for `find` and `prefs`); defaults to `process.cwd()`. */
+  cwd?: string;
   createCatalog?: typeof createCatalog;
   /** GitHub wiring; real `gh`, OS vault and network by default. */
   github?: { exec?: ExecFn; keyring?: KeyringStore; fetch?: typeof globalThis.fetch };
@@ -26,6 +40,8 @@ export interface CliDeps {
   prompter?: Prompter;
   /** Search model download for `omt init` (OT-012); `@oh-my-tools/embeddings` by default. */
   models?: SearchModelInstaller;
+  /** Harness installation wiring (`omt install`); the real machine by default. */
+  harness?: HarnessDeps;
 }
 
 /** Stable exit codes (FR-020). */

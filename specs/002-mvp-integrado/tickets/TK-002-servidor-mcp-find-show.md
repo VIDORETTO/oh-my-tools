@@ -4,8 +4,8 @@ schema_version: 1.0
 id: TK-002
 effort: 002-mvp-integrado
 type: delivery
-status: in_progress
-ticket_revision: 2
+status: done
+ticket_revision: 4
 requires: ["TK-001"]
 requirement_refs: ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "FR-006"]
 acceptance_refs: ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005"]
@@ -13,10 +13,13 @@ spec_revision: 1
 plan_revision: 1
 owned_areas: ["packages/mcp", "packages/cli/src/commands/mcp.ts", "packages/cli/test/mcp-process.test.ts", "docs/spikes/S6-mcp.md"]
 shared_resources: ["cli-registry", "npm-lock"]
-verification_status: not_run
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Integração com SDK v2 recém-lançado e duas eras do protocolo; exige verificar o .d.ts instalado e um teste de processo real, mas o contrato das ferramentas está fechado."}
+last_update: "Reviewed by coordinator (round 2 integrated: 469 tests, eval 0.86/0.75/0.96)."
 ---
+
+
 
 
 # TK-002 — Servidor MCP: S6, find_capabilities, get_capability, recursos, prompts e omt mcp

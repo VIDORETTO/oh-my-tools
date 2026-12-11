@@ -5,8 +5,8 @@ import type { DatabaseSync } from "node:sqlite";
  * `fts_capabilities` (migration 003) and ranks with bm25 weights per field.
  */
 
-/** bm25 weights, in column order: name, summary, topics, readme (plan, item 8). */
-export const FIELD_WEIGHTS = { name: 10, summary: 5, topics: 3, readme: 1 } as const;
+/** bm25 weights, in column order: name, summary, topics, readme (plan, item 8) and the user's notes (migration 008). */
+export const FIELD_WEIGHTS = { name: 10, summary: 5, topics: 3, readme: 1, notes: 5 } as const;
 export type Field = keyof typeof FIELD_WEIGHTS;
 export const FIELDS = Object.keys(FIELD_WEIGHTS) as Field[];
 
@@ -80,7 +80,7 @@ export function lexicalSearch(db: DatabaseSync, terms: readonly QueryTerm[], max
   const rows = db
     .prepare(
       `SELECT c.id, c.name, c.kind, c.origin, c.flags,
-              s.name AS f_name, s.summary AS f_summary, s.topics AS f_topics, s.readme AS f_readme,
+              s.name AS f_name, s.summary AS f_summary, s.topics AS f_topics, s.readme AS f_readme, s.notes AS f_notes,
               -bm25(fts_capabilities, ${FIELDS.map((field) => FIELD_WEIGHTS[field]).join(", ")}) AS relevance
          FROM fts_capabilities
          JOIN capabilities AS c ON c.rowid = fts_capabilities.rowid
@@ -100,6 +100,7 @@ export function lexicalSearch(db: DatabaseSync, terms: readonly QueryTerm[], max
     f_summary: string;
     f_topics: string;
     f_readme: string;
+    f_notes: string;
     relevance: number;
   }[];
   return rows.map((row) => ({
@@ -109,7 +110,7 @@ export function lexicalSearch(db: DatabaseSync, terms: readonly QueryTerm[], max
     origin: row.origin,
     flags: JSON.parse(row.flags) as string[],
     relevance: row.relevance,
-    fields: { name: row.f_name, summary: row.f_summary, topics: row.f_topics, readme: row.f_readme },
+    fields: { name: row.f_name, summary: row.f_summary, topics: row.f_topics, readme: row.f_readme, notes: row.f_notes },
   }));
 }
 

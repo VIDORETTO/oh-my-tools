@@ -1,0 +1,45 @@
+{
+  "acceptance_refs": [
+    "AC-006",
+    "AC-007",
+    "AC-008",
+    "AC-009",
+    "AC-010",
+    "AC-011"
+  ],
+  "check_id": "f2-tk003",
+  "cwd": ".",
+  "duration_s": 2.59,
+  "environment": "Windows 11 Pro, Node v25.2.1; integrated round 2 (TK-002..TK-005)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-004",
+  "input_fingerprints": {
+    "packages/cli/src/commands/find.ts": "1d645600a75c3cf9d08b594f272560a8a7e16cf951a5eff8e11b4224dae5387f",
+    "packages/cli/src/commands/prefs.ts": "be28c16fe9f0f6c3c85121ab391999403633de80ab3198f5a86ebab4009f4789",
+    "packages/core/src/catalog.ts": "dc2e8aec9d12bb64de37a53868702e5bfc389696e6fb64c9085f68a247cd2ce2",
+    "packages/core/src/preferences": "0bb015e79bbd89fd0fd1ea837190c0d60d478938529a98caf3a164b022de1f02",
+    "packages/core/src/recommend/rerank.ts": "cf171283bfeea8dcb2ff7afb4922113ce6521f753e32fcd44d9516192b1afaae",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/core/src/preferences",
+    "packages/core/src/recommend/rerank.ts",
+    "packages/core/src/catalog.ts",
+    "packages/cli/src/commands/prefs.ts",
+    "packages/cli/src/commands/find.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 2.59s",
+  "output_sha256": "332c556bcee0424fd5db500c0267a9ebcdabf6bf84278438509d25d2c64ac0ae",
+  "procedure": "npx vitest run packages/core/test/preferences.test.ts packages/core/test/rerank.test.ts packages/cli/test/prefs.test.ts packages/core/test/find.test.ts packages/cli/test/parity.test.ts",
+  "result": "passed",
+  "tested_revision": "local:53850e6e2e1d2cd9fa378a6bf07d468611db306f8391936fce738cc456df5714",
+  "ticket": "TK-003",
+  "timestamp": "2026-12-11T02:25:05+00:00"
+}

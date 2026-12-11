@@ -16,7 +16,9 @@ export type OmtErrorCode =
   | "golden_invalid"
   | "rate_limited"
   | "sync_in_progress"
-  | "capability_not_found";
+  | "capability_not_found"
+  | "preference_invalid"
+  | "preference_conflict";
 
 export interface OmtErrorOptions {
   hint?: string;

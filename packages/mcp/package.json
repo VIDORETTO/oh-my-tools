@@ -1,0 +1,25 @@
+{
+  "name": "@oh-my-tools/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "oh-my-tools MCP server (stdio): find_capabilities and get_capability over @oh-my-tools/core.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "@oh-my-tools/core": "0.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0"
+  }
+}

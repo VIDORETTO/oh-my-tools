@@ -4,8 +4,8 @@ schema_version: 1.0
 id: TK-005
 effort: 002-mvp-integrado
 type: delivery
-status: in_progress
-ticket_revision: 2
+status: done
+ticket_revision: 4
 requires: ["TK-001"]
 requirement_refs: ["FR-015", "FR-016"]
 acceptance_refs: ["AC-019", "AC-020", "AC-021", "AC-022", "AC-023"]
@@ -13,10 +13,13 @@ spec_revision: 1
 plan_revision: 1
 owned_areas: ["packages/harness", "packages/cli/src/commands/install.ts", "packages/cli/src/commands/uninstall.ts", "packages/cli/test/install.test.ts"]
 shared_resources: ["cli-registry", "npm-lock"]
-verification_status: not_run
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Escrita em arquivos do usuário com reversibilidade byte a byte e um caminho via CLI do claude; padrões de seams definidos no plano, com R1 detalhando o formato."}
+last_update: "Reviewed by coordinator (round 2 integrated: 469 tests, eval 0.86/0.75/0.96)."
 ---
+
+
 
 
 # TK-005 — Framework de adaptadores, skill universal, adaptador Claude Code e omt install/uninstall

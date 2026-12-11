@@ -12,7 +12,10 @@ import { registeredSources } from "./sources/registry.ts";
 import { DEFAULT_SYNC_CONFIG, SyncEngine, type SyncConfig, type SyncRunOptions } from "./sync/engine.ts";
 import type { SyncReport } from "./sync/report.ts";
 
-import { search, validateFindQuery, type FindQuery, type FindResult } from "./index/search.ts";
+import { FIND_LIMIT_MAX, search, validateFindQuery, type FindQuery, type FindResult } from "./index/search.ts";
+import type { Project } from "./project.ts";
+import { createPreferenceStore, type PreferenceStore } from "./preferences/store.ts";
+import { applyPreferences, loadItemMeta } from "./recommend/rerank.ts";
 import { indexVectors, type Embedder } from "./index/vector.ts";
 import { show, type ShowLevel, type ShownCapability } from "./show.ts";
 
@@ -21,11 +24,18 @@ export type { FindItem, FindQuery, FindResult } from "./index/search.ts";
 export type { CatalogStatus } from "./status.ts";
 export type { ShowLevel, ShownCapability, ShowProvenance } from "./show.ts";
 
+/** Per-call context for `find`. */
+export interface FindContext {
+  /** The working project (`resolveProject`): its preferences apply on top of the global ones. Absent: global only. */
+  project?: Project | null;
+}
+
 /** Public interface of the catalog (ADR-011). The CLI, MCP and extensions only go through it. */
 export interface Catalog {
   readonly paths: CatalogPaths;
   sync(options?: SyncRunOptions): Promise<SyncReport>;
-  find(query: FindQuery): Promise<FindResult>;
+  /** Preferences (block, rule, boost) re-rank the result; without any, it is exactly the plain search (OT-003). */
+  find(query: FindQuery, context?: FindContext): Promise<FindResult>;
   /** One capability by id or alias, at `level` (default `summary`); unknown ids throw `capability_not_found` with suggestions. */
   show(id: string, options?: { level?: ShowLevel }): Promise<ShownCapability>;
   status(): Promise<CatalogStatus>;
@@ -48,6 +58,11 @@ export interface CreateCatalogOptions extends CatalogOptions {
   embedder?: Embedder | null;
   /** Loads the optional embeddings package; tests make it fail (OT-006). */
   loadEmbeddings?: () => Promise<unknown>;
+  /**
+   * Preferences applied by `find`. Absent: `<data_dir>/preferences.toml` (and the project's file) are read on every call.
+   * The MCP server passes its own store, so session preferences apply too.
+   */
+  preferences?: PreferenceStore;
   /** Time source for sync and status; tests move it to cross the daily full reconciliation. */
   clock?: () => Date;
   /** Waits out a rate limit during sync (AC-028); tests pass a fake clock. */
@@ -145,13 +160,22 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
         lock.release();
       }
     },
-    async find(query) {
+    async find(query, context = {}) {
       const store = openForRead();
       try {
-        const { goal } = validateFindQuery(query);
+        const { goal, limit } = validateFindQuery(query);
+        const project = context.project === undefined ? null : context.project;
+        const effective = (options.preferences ?? createPreferenceStore({ dataDir: paths.dataDir, project })).resolveEffective(
+          context.project === undefined ? {} : { project },
+        );
         const model = await resolveEmbedder();
         const vector = model === null ? undefined : await embedGoal(store, model, goal);
-        return search(store.db, query, { hide: hidden, ...(vector === undefined ? {} : { vector }) });
+        const searchOptions = { hide: hidden, ...(vector === undefined ? {} : { vector }) };
+        if (effective.preferences.length === 0) return search(store.db, query, searchOptions);
+        // Filters can remove results, so rank the widest list first and cut to the limit after (FR-008).
+        const wide = search(store.db, { ...query, limit: FIND_LIMIT_MAX }, searchOptions);
+        const meta = loadItemMeta(store.db, wide.items.map((item) => item.id));
+        return { mode: wide.mode, items: applyPreferences(wide.items, effective, meta).slice(0, limit) };
       } finally {
         store.close();
       }

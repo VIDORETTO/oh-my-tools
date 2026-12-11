@@ -1,4 +1,4 @@
-import { formatFindText } from "@oh-my-tools/core";
+import { formatFindText, resolveProject } from "@oh-my-tools/core";
 import type { CliCommand } from "./registry.ts";
 
 interface FindOptions {
@@ -32,7 +32,9 @@ export const findCommand: CliCommand = {
           }
         }
         try {
-          const result = await context.catalog().find(limit === undefined ? { goal } : { goal, limit });
+          // Project preferences apply when run inside a git repository (FR-008).
+          const project = resolveProject(context.deps.cwd ?? process.cwd());
+          const result = await context.catalog().find(limit === undefined ? { goal } : { goal, limit }, { project });
           context.io.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatFindText(result));
         } catch (error) {
           context.fail(error, { json });

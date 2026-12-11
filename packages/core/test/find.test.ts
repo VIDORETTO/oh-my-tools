@@ -137,7 +137,7 @@ describe("rankCandidates — floor and origin weight (AC-018, FR-019)", () => {
     origin,
     flags,
     relevance,
-    fields: { name: "", summary: "", topics: "", readme: "" },
+    fields: { name: "", summary: "", topics: "", readme: "", notes: "" },
   });
 
   it("drops items below the floor before any origin weight, so a boost never lifts them in", () => {
@@ -165,12 +165,12 @@ describe("lexical index upkeep", () => {
     const db = new DatabaseSync(join(dataDir, "index.db"));
     try {
       // Back to the state migration 002 left: no lexical index, schema version 2.
-      db.exec(`DROP TRIGGER capabilities_fts_insert; DROP TRIGGER capabilities_fts_delete;
+      db.exec(`DROP TABLE notes; DROP TABLE events; DROP TRIGGER capabilities_fts_insert; DROP TRIGGER capabilities_fts_delete;
                DROP TRIGGER capabilities_fts_update_old; DROP TRIGGER capabilities_fts_update_new;
                DROP TABLE fts_capabilities; DROP VIEW capability_search;
                DROP TABLE capability_aliases; DROP TABLE vectors; ALTER TABLE sync_state DROP COLUMN hint; ALTER TABLE sync_state DROP COLUMN last_full;
                ALTER TABLE repositories DROP COLUMN t2_version; ALTER TABLE repositories DROP COLUMN t2_oid; ALTER TABLE repositories DROP COLUMN tree_etag;
-               DELETE FROM schema_migrations WHERE name LIKE '003%' OR name LIKE '004%' OR name LIKE '005%' OR name LIKE '006%' OR name LIKE '007%';
+               DELETE FROM schema_migrations WHERE name LIKE '003%' OR name LIKE '004%' OR name LIKE '005%' OR name LIKE '006%' OR name LIKE '007%' OR name LIKE '008%';
                UPDATE meta SET value = '2' WHERE key = 'schema_version';`);
     } finally {
       db.close();

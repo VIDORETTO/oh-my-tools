@@ -1,0 +1,141 @@
+import { homedir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { appendAudit, resolveCatalogPaths } from "@oh-my-tools/core";
+import {
+  adapters,
+  adapterIds,
+  getAdapter,
+  HarnessError,
+  installHarness,
+  loadSkill,
+  nodeExec,
+  nodeFs,
+  type HarnessAdapter,
+  type HarnessContext,
+  type InstallResult,
+} from "@oh-my-tools/harness";
+import type { CliCommand, CommandContext } from "./registry.ts";
+
+/** Absolute path of this package's `bin.ts`: what harness configs launch (OT-006). */
+const BIN_PATH = fileURLToPath(new URL("../bin.ts", import.meta.url));
+
+/**
+ * The only place that resolves the real home, file system and processes. Tests inject all of them
+ * through `deps.harness`, so nothing under test can reach `~/.claude` and friends (OT-004).
+ */
+export function harnessContext(context: CommandContext): HarnessContext {
+  const injected = context.deps.harness ?? {};
+  return {
+    home: injected.home ?? homedir(),
+    dataDir: resolveCatalogPaths({ env: context.deps.env ?? process.env }).dataDir,
+    fs: injected.fs ?? nodeFs,
+    exec: injected.exec ?? nodeExec,
+    mcp: injected.mcp ?? { command: process.execPath, args: [BIN_PATH, "mcp"] },
+    skill: injected.skill ?? loadSkill(),
+  };
+}
+
+/** Resolves `<harness>` or `--all` into adapters; reports usage problems itself and returns `undefined`. */
+export function selectAdapters(context: CommandContext, name: string | undefined, all: boolean | undefined): readonly HarnessAdapter[] | undefined {
+  if (all === true) return adapters;
+  if (name === undefined) {
+    context.usageError(`say which harness to use, or --all (harnesses: ${adapterIds.join(", ")})`);
+    return undefined;
+  }
+  const adapter = getAdapter(name);
+  if (adapter === undefined) {
+    context.usageError(`unknown harness "${name}" (harnesses: ${adapterIds.join(", ")})`);
+    return undefined;
+  }
+  return [adapter];
+}
+
+function report(adapter: HarnessAdapter, result: InstallResult, out: string[], err: string[]): "ok" | "failed" | "absent" {
+  const label = adapter.label;
+  const changes = (result.plan?.changes ?? []).filter((c) => c.action !== "unchanged");
+  switch (result.status) {
+    case "absent":
+      err.push(`${label} was not found on this computer. ${result.detection.detail} Nothing was changed.`);
+      return "absent";
+    case "blocked":
+      err.push(`${label}: ${result.plan?.blocked ?? "install blocked."}`);
+      return "failed";
+    case "unchanged":
+      out.push(`${label}: already installed, nothing to change.`);
+      return "ok";
+    case "planned":
+      out.push(`${label}: dry run, nothing was changed. This is what \`omt install ${adapter.id}\` would do:`);
+      for (const c of changes) out.push(`  - ${c.summary}\n    ${c.target}`);
+      return "ok";
+    case "installed":
+      out.push(`${label}: installed.`);
+      for (const c of changes) out.push(`  - ${c.summary}\n    ${c.target}`);
+      for (const check of result.verify?.checks ?? []) if (!check.ok) out.push(`  Warning: ${check.detail}`);
+      out.push(`  To undo it: \`omt uninstall ${adapter.id}\`.`);
+      return "ok";
+  }
+}
+
+async function install(context: CommandContext, name: string | undefined, flags: { all?: boolean; dryRun?: boolean; force?: boolean }): Promise<void> {
+  const selected = selectAdapters(context, name, flags.all);
+  if (selected === undefined) return;
+  const ctx = harnessContext(context);
+  const out: string[] = [];
+  const err: string[] = [];
+  let failed = false;
+  let present = 0;
+  const absent: string[] = [];
+  for (const adapter of selected) {
+    let result: InstallResult;
+    try {
+      result = await installHarness(adapter, ctx, { dryRun: flags.dryRun === true, force: flags.force === true });
+    } catch (error) {
+      if (!(error instanceof HarnessError)) throw error;
+      err.push(`${adapter.label}: ${error.message}`);
+      failed = true;
+      continue;
+    }
+    if (result.status === "absent" && flags.all === true) {
+      absent.push(adapter.label);
+      continue;
+    }
+    present += result.status === "absent" ? 0 : 1;
+    const outcome = report(adapter, result, out, err);
+    if (outcome !== "ok") failed = true;
+    if (result.status === "installed") {
+      appendAudit(ctx.dataDir, {
+        action: "install",
+        summary: `Installed omt into ${adapter.id}`,
+        details: { harness: adapter.id, files: result.entry?.files.map((f) => f.path) ?? [], mcpVia: result.entry?.mcp?.via ?? null },
+      });
+    }
+  }
+  if (flags.all === true) {
+    if (absent.length > 0) out.push(`Not found on this computer (skipped): ${absent.join(", ")}.`);
+    if (present === 0) {
+      err.push("No supported harness was found on this computer. Nothing was changed.");
+      failed = true;
+    }
+  }
+  if (out.length > 0) context.io.stdout.write(`${out.join("\n")}\n`);
+  if (err.length > 0) context.io.stderr.write(err.map((line) => `error: ${line}`).join("\n") + "\n");
+  if (failed) context.setExitCode(1);
+}
+
+export const installCommand: CliCommand = {
+  register(program, context) {
+    program
+      .command("install [harness]")
+      .description(`Connect omt to a coding agent (${adapterIds.join(", ")}): adds its MCP server and skill. Every change can be undone with \`omt uninstall\`.`)
+      .option("--all", "install into every supported harness found on this computer")
+      .option("--dry-run", "show what would change without changing anything")
+      .option("--force", "replace an existing \"omt\" entry that omt did not install")
+      .action(async (name: string | undefined, flags: { all?: boolean; dryRun?: boolean; force?: boolean }) => {
+        try {
+          await install(context, name, flags);
+        } catch (error) {
+          context.fail(error, { json: false });
+        }
+      });
+  },
+};

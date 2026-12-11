@@ -4,8 +4,8 @@ schema_version: 1.0
 id: TK-003
 effort: 002-mvp-integrado
 type: delivery
-status: in_progress
-ticket_revision: 2
+status: done
+ticket_revision: 4
 requires: ["TK-001"]
 requirement_refs: ["FR-007", "FR-008", "FR-009"]
 acceptance_refs: ["AC-006", "AC-007", "AC-008", "AC-009", "AC-010", "AC-011"]
@@ -13,10 +13,13 @@ spec_revision: 1
 plan_revision: 1
 owned_areas: ["packages/core/src/preferences", "packages/core/src/recommend/rerank.ts", "packages/core/src/catalog.ts", "packages/cli/src/commands/prefs.ts", "packages/core/test/preferences.test.ts", "packages/core/test/rerank.test.ts", "packages/cli/test/prefs.test.ts"]
 shared_resources: ["cli-registry", "core-exports"]
-verification_status: not_run
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Muitas regras interagindo (tipos, escopos, precedência, conflitos, filtros e boost) com exemplos literais na spec; o risco é mudar o ranking sem preferências."}
+last_update: "Reviewed by coordinator (round 2 integrated: 469 tests, eval 0.86/0.75/0.96)."
 ---
+
+
 
 
 # TK-003 — Preferências, re-ranking e omt prefs

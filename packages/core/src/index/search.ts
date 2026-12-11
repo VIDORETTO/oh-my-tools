@@ -43,7 +43,7 @@ export const HYBRID_COVERAGE = 0.6;
  * the author's golden set with vectors off (docs/spikes/S3-embeddings.md).
  */
 export const LEXICAL_COVERAGE = 0.25;
-const STRONG_FIELDS = ["name", "summary", "topics"] as const;
+const STRONG_FIELDS = ["name", "summary", "topics", "notes"] as const;
 
 /** Minimum cosine for a capability to enter by meaning. */
 export const VECTOR_FLOOR = 0.35;
@@ -114,7 +114,7 @@ export function coverage(fields: Candidate["fields"], terms: readonly QueryTerm[
   return new Set(Object.values(matchedTerms(fields, terms)).flat()).size / terms.length;
 }
 
-/** Share of the goal's IDF weight matched in the name, summary or topics. */
+/** Share of the goal's IDF weight matched in the name, summary, topics or the user's notes. */
 export function weightedCoverage(fields: Candidate["fields"], terms: readonly QueryTerm[], idf: readonly number[]): number {
   const total = idf.reduce((sum, value) => sum + value, 0);
   if (total === 0) return 0;
