@@ -4,18 +4,21 @@ schema_version: 1.0
 id: TK-018
 effort: 001-catalogo-local
 type: verification
-status: in_progress
-ticket_revision: 2
+status: done
+ticket_revision: 4
 requires: ["TK-011", "TK-012", "TK-013", "TK-014", "TK-017"]
 requirement_refs: ["FR-024", "FR-029"]
 acceptance_refs: ["AC-039", "AC-040"]
 spec_revision: 2
 plan_revision: 2
 owned_areas: ["MASTER.md", "docs/spikes/F1-exit.md"]
-verification_status: not_run
-review_status: pending
+verification_status: passed
+review_status: passed
 recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "new_session", "reason": "Avaliação independente do critério de saída do F1 e da decisão continuar/parar; contexto novo evita viés de quem implementou."}
+last_update: "F1 exit: SC-001..SC-007 met with numbers in docs/spikes/F1-exit.md; recommendation continue; SC-008 (2-week dogfooding) pending post-delivery; CI green on a9aa0d1. Reviewed by coordinator."
 ---
+
+
 
 
 # TK-018 — Fechamento do F1: critério de saída
