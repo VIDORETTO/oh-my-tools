@@ -21,12 +21,12 @@ export const PASSAGE_CHARS = 1000;
 const EMBED_BATCH = 64;
 
 /**
- * The text embedded for one capability: name, summary and topics. The README is left
+ * The text embedded for one capability: name, summary, topics and the user's notes. The README is left
  * out: averaged in, it pulled every card toward the same generic words (spike S3).
  */
-export function capabilityText(fields: Pick<Record<Field, string>, "name" | "summary" | "topics">): string {
+export function capabilityText(fields: Pick<Record<Field, string>, "name" | "summary" | "topics"> & Partial<Pick<Record<Field, string>, "notes">>): string {
   const topics = fields.topics.replace(/[[\]"]/g, " ").replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim();
-  const parts = [fields.name, fields.summary, topics].map((part) => part.replace(/\s+/g, " ").trim()).filter((part) => part !== "");
+  const parts = [fields.name, fields.summary, topics, fields.notes ?? ""].map((part) => part.replace(/\s+/g, " ").trim()).filter((part) => part !== "");
   return parts.join(". ").slice(0, PASSAGE_CHARS);
 }
 
@@ -76,12 +76,12 @@ export async function indexVectors(db: DatabaseSync, embedder: Embedder): Promis
 
   const rows = db
     .prepare(
-      `SELECT c.repo_node_id, c.path, s.name, s.summary, s.topics, v.text_sha
+      `SELECT c.repo_node_id, c.path, s.name, s.summary, s.topics, s.notes, v.text_sha
          FROM capabilities AS c
          JOIN capability_search AS s ON s.rid = c.rowid
          LEFT JOIN vectors AS v ON v.repo_node_id = c.repo_node_id AND v.path = c.path AND v.model = ?`,
     )
-    .all(embedder.model) as { repo_node_id: string; path: string; name: string; summary: string; topics: string; text_sha: string | null }[];
+    .all(embedder.model) as { repo_node_id: string; path: string; name: string; summary: string; topics: string; notes: string; text_sha: string | null }[];
 
   const pending = rows
     .map((row) => {
@@ -151,12 +151,12 @@ export function capabilitiesByRowid(db: DatabaseSync, rids: readonly number[]): 
   const rows = db
     .prepare(
       `SELECT c.rowid AS rid, c.id, c.name, c.kind, c.origin, c.flags,
-              s.name AS f_name, s.summary AS f_summary, s.topics AS f_topics, s.readme AS f_readme
+              s.name AS f_name, s.summary AS f_summary, s.topics AS f_topics, s.readme AS f_readme, s.notes AS f_notes
          FROM capabilities AS c
          JOIN capability_search AS s ON s.rid = c.rowid
         WHERE c.rowid IN (${rids.map(() => "?").join(", ")})`,
     )
-    .all(...rids) as { rid: number; id: string; name: string; kind: string; origin: string; flags: string; f_name: string; f_summary: string; f_topics: string; f_readme: string }[];
+    .all(...rids) as { rid: number; id: string; name: string; kind: string; origin: string; flags: string; f_name: string; f_summary: string; f_topics: string; f_readme: string; f_notes: string }[];
   for (const row of rows) {
     out.set(row.rid, {
       id: row.id,
@@ -165,7 +165,7 @@ export function capabilitiesByRowid(db: DatabaseSync, rids: readonly number[]): 
       origin: row.origin,
       flags: JSON.parse(row.flags) as string[],
       relevance: 0,
-      fields: { name: row.f_name, summary: row.f_summary, topics: row.f_topics, readme: row.f_readme },
+      fields: { name: row.f_name, summary: row.f_summary, topics: row.f_topics, readme: row.f_readme, notes: row.f_notes },
     });
   }
   return out;

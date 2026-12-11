@@ -51,3 +51,27 @@ export { appendAudit } from "./audit/audit.ts";
 export type { AuditEntry, AuditOptions } from "./audit/audit.ts";
 export { normalizeRemote, resolveProject } from "./project.ts";
 export type { Project } from "./project.ts";
+export { EVENT_TYPES, FEEDBACK_TEXT_MAX, createFeedback } from "./feedback/index.ts";
+export type { EventType, Feedback, FeedbackEvent, FeedbackOptions, ListEventsFilter, Note, RecordEventInput } from "./feedback/index.ts";
+export { createPreferenceStore, globalPreferencesPath, projectPreferencesPath, PREFERENCES_FILE, PROJECT_DIR } from "./preferences/store.ts";
+export type { AddResult, PreferenceStore, PreferenceStoreOptions } from "./preferences/store.ts";
+export {
+  BOOST_MAX,
+  BOOST_MIN,
+  DEFAULT_BOOST_WEIGHT,
+  DEFAULT_PROACTIVITY,
+  NewPreferenceSchema,
+  PREFERENCE_KINDS,
+  PREFERENCE_ORIGINS,
+  PreferenceSchema,
+  PROACTIVITY_LEVELS,
+  describePreference,
+  describeTarget,
+} from "./preferences/schema.ts";
+export type { NewPreference, Preference, PreferenceKind, ProactivityLevel, Target } from "./preferences/schema.ts";
+export { resolvePreferences, scopeKind } from "./preferences/precedence.ts";
+export type { EffectivePreferences, PreferenceExplanation, ScopeKind } from "./preferences/precedence.ts";
+export { formatPreferences } from "./preferences/toml.ts";
+export { applyPreferences, matchesTarget } from "./recommend/rerank.ts";
+export type { ItemMeta } from "./recommend/rerank.ts";
+export type { FindContext } from "./catalog.ts";

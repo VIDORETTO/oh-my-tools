@@ -5,7 +5,7 @@ id: TK-001
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 4
+ticket_revision: 6
 requires: []
 requirement_refs: ["FR-012"]
 acceptance_refs: ["AC-018"]
@@ -16,8 +16,10 @@ shared_resources: ["core-exports"]
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Três módulos pequenos e puros com contrato fechado no plano; o cuidado é manter a saída do omt find idêntica ao F1."}
-last_update: Reviewed by coordinator.
+last_update: Re-verified after round 2.
 ---
+
+
 
 
 

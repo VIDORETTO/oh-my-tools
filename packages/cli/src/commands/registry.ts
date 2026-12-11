@@ -6,9 +6,14 @@ import { configCommand } from "./config.ts";
 import { evalCommand } from "./eval.ts";
 import { findCommand } from "./find.ts";
 import { initCommand } from "./init.ts";
+import { installCommand } from "./install.ts";
+import { mcpCommand } from "./mcp.ts";
+import { noteCommand } from "./note.ts";
+import { prefsCommand } from "./prefs.ts";
 import { showCommand } from "./show.ts";
 import { statusCommand } from "./status.ts";
 import { syncCommand } from "./sync.ts";
+import { uninstallCommand } from "./uninstall.ts";
 
 export interface CommandContext {
   io: CliIo;
@@ -28,4 +33,4 @@ export interface CliCommand {
 }
 
 /** One command per file in `commands/`; register new ones here. */
-export const commands: readonly CliCommand[] = [initCommand, configCommand, findCommand, showCommand, authCommand, syncCommand, statusCommand, evalCommand];
+export const commands: readonly CliCommand[] = [initCommand, configCommand, findCommand, showCommand, authCommand, syncCommand, statusCommand, evalCommand, noteCommand, mcpCommand, installCommand, uninstallCommand, prefsCommand];
