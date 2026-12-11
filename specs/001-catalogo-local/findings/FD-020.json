@@ -1,0 +1,22 @@
+{
+  "area": "packages/source-github/src/client.ts",
+  "consequence": "Planejadora decide: menos chamadas GraphQL por sync (páginas maiores, mais repos por ReadFiles), configurar o plugin, ou revisar a meta. Liga-se a FD-003/FD-013.",
+  "created_at": "2026-12-11T00:56:00+00:00",
+  "dedupe_key": "001-catalogo-local|spec|target-missed|packages/source-github/src/client.ts|SC-003",
+  "effort": "001-catalogo-local",
+  "evidence_location": "docs/spikes/bench-F1.md; docs/adr/ADR-003-storage.md",
+  "fix_ticket": "TK-017",
+  "gap_type": "target-missed",
+  "id": "FD-020",
+  "origin": "spec",
+  "severity": "major",
+  "source_ref": "SC-003",
+  "state": "resolved",
+  "summary": "Bench: com o cliente do produto (plugin de throttling do Octokit ligado), a sync inicial de 2 mil repositórios levou 642,2 s, acima da meta de 10 min do SC-003; sem o plugin, 77,5 s. As 643 chamadas GraphQL a ~1 s explicam o tempo.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "Causa: plugin-throttling põe todo POST (GraphQL de leitura incluído) no grupo write com minTime 1 s. Grupos seriais sem espaçamento: sync inicial do bench 2k repos caiu de 642,2 s para ~154 s (< 10 min). docs/spikes/bench-F1.md, ADR-003.",
+  "resolution_evidence": [
+    "EV-160",
+    "EV-140"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "acceptance_refs": [
+    "AC-042",
+    "AC-043"
+  ],
+  "changed_during_execution": [
+    "docs/spikes/bench-F1.md"
+  ],
+  "check_id": "tk017-bench",
+  "cwd": ".",
+  "duration_s": 175.31,
+  "environment": "AMD Ryzen 7 7800X3D, 31 GiB, Windows 11 Pro, Node v25.2.1; synthetic 2k repos / 5k capabilities, shipped client (throttling fix FD-020)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-157",
+  "input_fingerprints": {
+    "docs/adr/ADR-003-storage.md": "b9d77a48930ae4aeda21afa0ba99fc18f15a78302342b9ed55b9e6fb8c2d89fb",
+    "docs/spikes/bench-F1.md": "1c8d22aab0e50e6a61b83c47565c94eda8ef398a238314e72da2bcf69cdc9543",
+    "packages/core/src/index": "6bf995dd8721e3967a1c17a8779ca863ff5595661d39080a8050ad91882dfdcd",
+    "packages/core/src/sync": "ca29863b0e5d7ac69dbf7ba423bd5152fc8e8383917aa7051a117569801f0ac3",
+    "packages/source-github/src/client.ts": "bbd81f52feade522c2ca12d3394868d33b99670079066896fcb2921a4df0395a",
+    "scripts/bench": "dd1062280a5d7c6a85fb7290731419e63765a2049fa03e5a39428ca7963932ec",
+    "scripts/bench.ts": "8866ec4c3dd0ca1a80845e2f468b0a19d15c43e9ef6b7aa75e1985a04006bdb8",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "scripts/bench.ts",
+    "scripts/bench",
+    "packages/source-github/src/client.ts",
+    "packages/core/src/index",
+    "packages/core/src/sync",
+    "docs/spikes/bench-F1.md",
+    "docs/adr/ADR-003-storage.md",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Observed inputs changed during execution; rerun against stable inputs",
+  "observations": "exit=0; 175.31s",
+  "output_sha256": "b33e94d6a07a1f310df6d78ae0fc0e4a4fa2a95099a0e466aa755eb84a25bee2",
+  "procedure": "npm run bench",
+  "result": "partial",
+  "tested_revision": "local:86eac5ce6308f9c82e81cb173ab44581df011c96250871dc87739c36c36f147c",
+  "ticket": "TK-017",
+  "timestamp": "2026-12-11T01:25:02+00:00"
+}

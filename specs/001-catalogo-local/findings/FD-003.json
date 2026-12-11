@@ -11,6 +11,15 @@
   "origin": "standards",
   "severity": "note",
   "source_ref": "",
-  "state": "open",
-  "summary": "O plugin de throttling espaça GraphQL em 1 s também contra o GitHub falso; os testes de sync levam ~1 s por chamada (timeout elevado para 30 s)."
+  "state": "resolved",
+  "summary": "O plugin de throttling espaça GraphQL em 1 s também contra o GitHub falso; os testes de sync levam ~1 s por chamada (timeout elevado para 30 s).",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "client.ts passa ao plugin de throttling grupos global/write seriais sem espaçamento (GraphQL de leitura não espera 1 s; o cliente recusa escritas). Testes de sync ~0,4-1,4 s; timeouts reduzidos para 15 s. Teste: source-github/test/throttling.test.ts. S1 remedido na conta real (tk002-s1-script).",
+  "resolution_evidence": [
+    "EV-142",
+    "EV-145",
+    "EV-146",
+    "EV-147",
+    "EV-160"
+  ]
 }

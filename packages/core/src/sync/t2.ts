@@ -17,8 +17,8 @@ import type { CapabilityWrite, CatalogRepo, T2Pending } from "../store/catalog-r
  * read and rebuilt, the others keep their card and `card_sha` (AC-025).
  */
 
-/** Bumped when detectors or the card change, so every T2 card is rebuilt once (2: `usage`, TK-011; 3: SKILL.md markers and nested-skills kits, TK-012). Stored per repository (FD-014). */
-export const T2_VERSION = 3;
+/** Bumped when detectors or the card change, so every T2 card is rebuilt once (2: `usage`, TK-011; 3: SKILL.md markers and nested-skills kits, TK-012; 4: README summary skips navigation-only paragraphs). Stored per repository (FD-014). */
+export const T2_VERSION = 4;
 /** Flag of capabilities extracted from a tree the API truncated. */
 export const T2_PARTIAL = "t2_partial";
 /** Manifests above this size are not read (plan, "Tamanhos"); READMEs are truncated by sections instead. */

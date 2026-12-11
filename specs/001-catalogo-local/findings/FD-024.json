@@ -1,0 +1,22 @@
+{
+  "area": "packages/cli/src/commands/config.ts",
+  "consequence": "",
+  "created_at": "2026-12-11T00:56:00+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/cli/src/commands/config.ts|FR-017",
+  "effort": "001-catalogo-local",
+  "evidence_location": "",
+  "fix_ticket": null,
+  "gap_type": "partial",
+  "id": "FD-024",
+  "origin": "spec",
+  "severity": "note",
+  "source_ref": "FR-017",
+  "state": "resolved",
+  "summary": "Não há opção no omt config para ligar/desligar index.vectors nem para baixar o modelo depois de recusar no omt init (omt init --yes nunca baixa); hoje só editando config.toml à mão.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "omt config search --on/--off/--download (+ --yes) com o mesmo texto de consentimento do init (helper askAndDownloadModel em packages/cli/src/search-model.ts). Testes em config.test.ts com download falso.",
+  "resolution_evidence": [
+    "EV-151",
+    "EV-153"
+  ]
+}

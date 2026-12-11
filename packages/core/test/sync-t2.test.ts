@@ -7,10 +7,10 @@ import { createCatalog, type Catalog, type SourceAdapter } from "@oh-my-tools/co
 import { createGitHubClient } from "@oh-my-tools/source-github/client";
 import { createGitHubSource } from "@oh-my-tools/source-github/source";
 import { FakeGitHub } from "../../source-github/test/fake-github.ts";
+import { T2_VERSION } from "../src/sync/t2.ts";
 import { agentToolkit, detectorCases, fictionalCollections } from "./fixtures/toolkits/toolkits.ts";
 
-// The throttling plugin spaces GraphQL calls at least 1 s apart, the fake included (FD-003).
-vi.setConfig({ testTimeout: 60_000 });
+vi.setConfig({ testTimeout: 15_000 });
 
 let dataDir: string;
 
@@ -156,7 +156,7 @@ describe("T2 extraction in sync (FR-004, FR-010, FR-014, FR-015)", () => {
     const before = capabilities();
     const db = new DatabaseSync(join(dataDir, "index.db"));
     try {
-      expect(db.prepare("SELECT t2_version FROM repositories WHERE full_name = 'ana/kit-box'").get()).toEqual({ t2_version: 3 });
+      expect(db.prepare("SELECT t2_version FROM repositories WHERE full_name = 'ana/kit-box'").get()).toEqual({ t2_version: T2_VERSION });
       db.prepare("UPDATE repositories SET t2_version = 2").run();
       // What a v2 extractor stored: its fingerprints embed the old version.
       db.prepare("UPDATE capabilities SET card = json_set(card, '$.provenance.filesKey', 'v2') WHERE path <> ''").run();
@@ -171,7 +171,7 @@ describe("T2 extraction in sync (FR-004, FR-010, FR-014, FR-015)", () => {
     expect(spy.reads.length).toBeGreaterThan(0);
     expect(capabilities()).toEqual(before);
     const after = rows<{ t2_version: number }>("SELECT t2_version FROM repositories WHERE full_name = 'ana/kit-box'");
-    expect(after).toEqual([{ t2_version: 3 }]);
+    expect(after).toEqual([{ t2_version: T2_VERSION }]);
     spy.trees = 0;
     await catalog.sync();
     expect(spy.trees).toBe(0);

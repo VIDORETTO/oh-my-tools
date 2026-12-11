@@ -1,0 +1,43 @@
+{
+  "acceptance_refs": [
+    "AC-041"
+  ],
+  "check_id": "tk007-golden",
+  "cwd": ".",
+  "duration_s": 1.04,
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Fix FD-018: assertSafeOut refusal/acceptance tests (mutation-checked: dropping the sep suffix or the guard fails 1-2 tests). Rerun after LF normalization of the test file.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-101",
+  "input_fingerprints": {
+    "packages/core/package.json": "7be27e004c248232c74a678161e6c1725d3a923319f0338b104fa4bd823a133b",
+    "packages/core/src/errors.ts": "23f70bf46e6908e5674ac42877ca518ecded46d76e899f2667d9a0d5cfb9e934",
+    "packages/core/src/eval": "8ccbc07fb4a88c648b5de79c1402a96c11de8093e38f1c416e03b2a85a71c550",
+    "packages/core/test/fixtures/catalog-fictional": "998f879fd9460c9a464f954fb0ef3410a6dcdffa4a90bdc46d9614bb5e188069",
+    "packages/core/test/golden.test.ts": "638e782dd4c1287dcf8166a632279839efdefacd963133c7e41e9dd3f2f2a736",
+    "scripts/golden/draft.ts": "94bba205bfd4d35713ff0a1f6145752b95151f8070d785c8e744ecbcb0f794ae",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/core/src/eval",
+    "packages/core/src/errors.ts",
+    "packages/core/package.json",
+    "packages/core/test/golden.test.ts",
+    "packages/core/test/fixtures/catalog-fictional",
+    "scripts/golden/draft.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 1.04s",
+  "output_sha256": "af6e69425ec95113c46c6a61ac99b7e11251fd772e5de43f8fa382385da9d2e7",
+  "procedure": "npx vitest run packages/core/test/golden.test.ts",
+  "result": "passed",
+  "tested_revision": "local:54229309f51cf4a9fedad773190bba32137046f0069969b9a6d380e9c0de2ef7",
+  "ticket": "TK-007",
+  "timestamp": "2026-12-10T23:01:53+00:00"
+}

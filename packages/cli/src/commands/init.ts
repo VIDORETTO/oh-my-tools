@@ -2,6 +2,7 @@ import {
   AVAILABLE_SOURCES,
   DEFAULT_CONFIG,
   loadConfig,
+  MODELS_DIR,
   mergeToolkits,
   parseRepoName,
   resolveCatalogPaths,
@@ -10,14 +11,66 @@ import {
   type OmtConfig,
   type SourceKey,
 } from "@oh-my-tools/core";
+import { join } from "node:path";
 import { inspectCredential } from "@oh-my-tools/source-github/client";
 import { resolveCredential } from "@oh-my-tools/source-github/credentials";
 import { clackPrompter, defaultsPrompter, type PromptOption, type Prompter } from "../prompter.ts";
+import { askAndDownloadModel, megabytes, WORDS_ONLY } from "../search-model.ts";
 import { github, READ_ONLY_NOTICE, READ_ONLY_TOKEN_HOWTO, SOURCE_LABELS } from "./auth.ts";
 import type { CliCommand, CommandContext } from "./registry.ts";
 import { sync } from "./sync.ts";
 
 const RECOMMENDED = "recommended";
+
+/** The search model as `omt init` sees it; null when the optional embeddings package is not installed. */
+export interface SearchModelInfo {
+  name: string;
+  origin: string;
+  license: string;
+  bytes: number;
+  installed: boolean;
+}
+
+/** Wraps `@oh-my-tools/embeddings` for `omt init`; tests inject a fake so nothing is downloaded. */
+export interface SearchModelInstaller {
+  info(): Promise<SearchModelInfo | null>;
+  download(onProgress?: (received: number, total: number) => void): Promise<void>;
+}
+
+const EMBEDDINGS_PACKAGE = "@oh-my-tools/embeddings";
+
+interface EmbeddingsPackage {
+  DEFAULT_MODEL: string;
+  modelInfo(name: string): { name: string; origin: string; license: string };
+  modelBytes(name: string): number;
+  isModelInstalled(modelsDir: string, name: string): boolean;
+  downloadModel(name: string, options: { modelsDir: string; onProgress?: (received: number, total: number) => void }): Promise<void>;
+}
+
+/** The real installer: the optional package, loaded dynamically, with the model in `<data_dir>/models`. */
+export function embeddingsInstaller(dataDir: string): SearchModelInstaller {
+  const modelsDir = join(dataDir, MODELS_DIR);
+  const load = async (): Promise<EmbeddingsPackage | null> => {
+    try {
+      return (await import(EMBEDDINGS_PACKAGE)) as EmbeddingsPackage;
+    } catch {
+      return null;
+    }
+  };
+  return {
+    async info() {
+      const pkg = await load();
+      if (pkg === null) return null;
+      const info = pkg.modelInfo(pkg.DEFAULT_MODEL);
+      return { ...info, bytes: pkg.modelBytes(info.name), installed: pkg.isModelInstalled(modelsDir, info.name) };
+    },
+    async download(onProgress) {
+      const pkg = await load();
+      if (pkg === null) throw new Error("the embeddings package is not installed");
+      await pkg.downloadModel(pkg.DEFAULT_MODEL, { modelsDir, ...(onProgress === undefined ? {} : { onProgress }) });
+    },
+  };
+}
 
 export const FORK_CHOICES: readonly PromptOption<ForkPolicy>[] = [
   { value: "when_ahead", label: "Only when it has changes of my own", hint: RECOMMENDED },
@@ -92,12 +145,30 @@ async function askChoices(prompter: Prompter, base: OmtConfig): Promise<OmtConfi
     sources: Object.fromEntries(AVAILABLE_SOURCES.map((s) => [s.key, chosen.has(s.key)])) as Record<SourceKey, boolean>,
     toolkits: toolkits.names,
     forks: { countAsOwned },
+    // Not asked here: kept as it was (`[index] vectors` in config.toml).
+    ...(base.index === undefined ? {} : { index: base.index }),
   };
+}
+
+/**
+ * Offers the search model (OT-012): asks first, showing size and origin; declining, or a
+ * failed download, leaves search by words (AC-017). `--yes` never downloads: that is a
+ * third-party download, so it waits for a person to agree.
+ */
+async function offerSearchModel(prompter: Prompter, installer: SearchModelInstaller, config: OmtConfig, options: { yes: boolean }): Promise<void> {
+  if (config.index?.vectors === false) return;
+  const model = await installer.info().catch(() => null);
+  if (model === null || model.installed) return;
+  if (options.yes) {
+    prompter.note(`Skipped the search model download (${megabytes(model.bytes)}): it needs your agreement. Run \`omt init\` to get it. ${WORDS_ONLY}`);
+    return;
+  }
+  await askAndDownloadModel(prompter, installer, model, "`omt init`");
 }
 
 async function init(context: CommandContext, options: { yes: boolean }): Promise<void> {
   const prompter = context.deps.prompter ?? (options.yes ? defaultsPrompter(context.io.stdout) : clackPrompter());
-  const { configFile } = resolveCatalogPaths({ env: context.deps.env ?? process.env });
+  const { configFile, dataDir } = resolveCatalogPaths({ env: context.deps.env ?? process.env });
   const current = loadConfig(configFile);
 
   prompter.note(
@@ -114,6 +185,8 @@ async function init(context: CommandContext, options: { yes: boolean }): Promise
     prompter.note("Every source is turned off, so `omt find` will show nothing. Turn one back on with `omt config sources --enable owned`.");
   }
 
+  await offerSearchModel(prompter, context.deps.models ?? embeddingsInstaller(dataDir), config, options);
+
   if (signedIn) {
     const now = await prompter.confirm({
       message: "Read your repositories now? This first sync only reads from GitHub and can take a few minutes. (recommended: yes)",
@@ -129,7 +202,7 @@ export const initCommand: CliCommand = {
   register(program, context) {
     program
       .command("init")
-      .description("Set up oh-my-tools: GitHub sign-in, sources, toolkits and the first sync")
+      .description("Set up oh-my-tools: GitHub sign-in, sources, toolkits, the search model and the first sync")
       .option("--yes", "accept every recommended answer without asking (for scripts and CI)")
       .action(async (flags: { yes?: boolean }) => {
         try {

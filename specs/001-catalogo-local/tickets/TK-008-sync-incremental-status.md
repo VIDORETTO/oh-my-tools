@@ -5,7 +5,7 @@ id: TK-008
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 21
+ticket_revision: 31
 requires: ["TK-004"]
 requirement_refs: ["FR-008", "FR-009", "FR-011", "FR-025"]
 acceptance_refs: ["AC-020", "AC-021", "AC-022", "AC-023", "AC-024", "AC-026", "AC-027", "AC-031", "AC-032"]
@@ -15,8 +15,18 @@ owned_areas: ["packages/core/src/sync/detect.ts", "packages/core/src/sync/increm
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Muitos eventos com aceites literais e o GitHub falso pronto; a dificuldade é a combinação de casos (contagem divergente, renomeação, transferência), não o desenho."}
-last_update: Evidence invalidated after an input changed.
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
 
 
 

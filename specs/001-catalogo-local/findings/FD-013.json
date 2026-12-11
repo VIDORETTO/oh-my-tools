@@ -11,6 +11,12 @@
   "origin": "spec",
   "severity": "minor",
   "source_ref": "AC-028",
-  "state": "open",
-  "summary": "Quando a cota primária acaba (x-ratelimit-remaining 0 ou GraphQL RATE_LIMITED) ou vem um limite secundário com o texto 'secondary rate', o plugin de throttling do Octokit (onRateLimit/onSecondaryRateLimit em client.ts) espera uma vez, em tempo real, até o reset indicado (até ~1 h), antes de o erro chegar ao núcleo. O limite de espera de 60 s e a parada com pendências do TK-010 (budget.ts) só valem para o que o Octokit não trata (403/429 com retry-after sem esse texto) e para a segunda ocorrência."
+  "state": "resolved",
+  "summary": "Quando a cota primária acaba (x-ratelimit-remaining 0 ou GraphQL RATE_LIMITED) ou vem um limite secundário com o texto 'secondary rate', o plugin de throttling do Octokit (onRateLimit/onSecondaryRateLimit em client.ts) espera uma vez, em tempo real, até o reset indicado (até ~1 h), antes de o erro chegar ao núcleo. O limite de espera de 60 s e a parada com pendências do TK-010 (budget.ts) só valem para o que o Octokit não trata (403/429 com retry-after sem esse texto) e para a segunda ocorrência.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "onRateLimit/onSecondaryRateLimit só repetem uma vez quando retryAfter <= 60 s (MAX_THROTTLE_RETRY_S); esperas maiores chegam ao núcleo como rate_limited e a sync para com pendências (budget.ts). source.ts lê também data.errors do RATE_LIMITED. Teste: throttling.test.ts.",
+  "resolution_evidence": [
+    "EV-147",
+    "EV-138"
+  ]
 }

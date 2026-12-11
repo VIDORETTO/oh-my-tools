@@ -5,7 +5,7 @@ id: TK-013
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 7
+ticket_revision: 16
 requires: ["TK-003", "TK-006", "TK-009"]
 requirement_refs: ["FR-004", "FR-007"]
 acceptance_refs: ["AC-001", "AC-003", "AC-004", "AC-005", "AC-006"]
@@ -15,8 +15,17 @@ owned_areas: ["packages/cli/src/commands/init.ts", "packages/cli/src/commands/co
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Fluxo interativo com Prompter testável, reversibilidade de fontes e reaproveitamento das credenciais; a qualidade do texto em linguagem leiga pede atenção."}
-last_update: Evidence invalidated after an input changed.
+last_update: Re-verified after FD-024 (omt config search) helper extraction; reviewed by coordinator.
 ---
+
+
+
+
+
+
+
+
+
 
 
 

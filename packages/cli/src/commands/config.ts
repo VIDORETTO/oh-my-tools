@@ -11,7 +11,9 @@ import {
   type OmtConfig,
   type SourceKey,
 } from "@oh-my-tools/core";
-import { FORK_CHOICES } from "./init.ts";
+import { clackPrompter, defaultsPrompter } from "../prompter.ts";
+import { askAndDownloadModel, megabytes, WORDS_ONLY } from "../search-model.ts";
+import { embeddingsInstaller, FORK_CHOICES } from "./init.ts";
 import type { CliCommand, CommandContext } from "./registry.ts";
 
 const SOURCE_KEYS = AVAILABLE_SOURCES.map((s) => s.key) as readonly string[];
@@ -35,6 +37,7 @@ export function describeConfig(config: OmtConfig, path: string): string {
     ...AVAILABLE_SOURCES.map((s) => `  ${config.sources[s.key] ? "on " : "off"}  ${s.label} (${s.key})`),
     `Toolkits: ${config.toolkits.length === 0 ? "none" : config.toolkits.join(", ")}`,
     `Forks in your account count as yours: ${fork} (${config.forks.countAsOwned})`,
+    `Search by meaning: ${config.index?.vectors === false ? "off" : "on"} (needs the search model; change with \`omt config search\`)`,
     `File: ${path}`,
   ].join("\n");
 }
@@ -101,6 +104,58 @@ function forks(context: CommandContext, policy: string): void {
   context.io.stdout.write(`Forks in your account count as yours: ${policy}. The change applies from the next \`omt sync\`.\n`);
 }
 
+async function search(context: CommandContext, flags: { on?: boolean; off?: boolean; download?: boolean; yes?: boolean }): Promise<void> {
+  if (flags.on === true && flags.off === true) {
+    context.usageError("choose either --on or --off, not both");
+    return;
+  }
+  const { dataDir } = resolveCatalogPaths({ env: context.deps.env ?? process.env });
+  const config = read(context);
+  const lines: string[] = [];
+  if (flags.on === true || flags.off === true) {
+    config.index = { vectors: flags.on === true };
+    saveConfig(configFile(context), config);
+    lines.push(
+      flags.on === true
+        ? "Search by meaning: on. `omt find` uses it whenever the search model is on this computer; otherwise it searches by words."
+        : "Search by meaning: off. `omt find` searches by words only. The model, if downloaded, stays on this computer.",
+    );
+  }
+  const installer = context.deps.models ?? embeddingsInstaller(dataDir);
+  const model = await installer.info().catch(() => null);
+  if (flags.download !== true) {
+    const state = config.index?.vectors === false ? "off" : "on";
+    if (lines.length === 0) {
+      lines.push(`Search by meaning: ${state}.`);
+      lines.push(
+        model === null
+          ? "The search model is not available in this installation, so `omt find` searches by words only."
+          : model.installed
+            ? `The search model is on this computer (${model.name}).`
+            : `The search model is not downloaded yet (${megabytes(model.bytes)}). Run \`omt config search --download\` to get it. ${WORDS_ONLY}`,
+      );
+    }
+    context.io.stdout.write(`${lines.join("\n")}\n`);
+    return;
+  }
+  const prompter = context.deps.prompter ?? (flags.yes === true ? defaultsPrompter(context.io.stdout) : clackPrompter());
+  if (lines.length > 0) prompter.note(lines.join("\n"));
+  if (model === null) {
+    prompter.note("The search model is not available in this installation, so `omt find` searches by words only.");
+    context.setExitCode(1);
+    return;
+  }
+  if (model.installed) {
+    prompter.note(`The search model is already on this computer (${model.name}).`);
+    return;
+  }
+  const result = await askAndDownloadModel(prompter, installer, model, "`omt config search --download`");
+  if (result === "failed") context.setExitCode(1);
+  if (result === "downloaded" && config.index?.vectors === false) {
+    prompter.note("Search by meaning is still off. Turn it on with `omt config search --on`.");
+  }
+}
+
 export const configCommand: CliCommand = {
   register(program, context) {
     const config = program
@@ -147,6 +202,21 @@ export const configCommand: CliCommand = {
       .action((policy: string) => {
         try {
           forks(context, policy);
+        } catch (error) {
+          context.fail(error, { json: false });
+        }
+      });
+
+    config
+      .command("search")
+      .description("Turn search by meaning on or off, or download the search model (asks first)")
+      .option("--on", "use the search model when it is on this computer")
+      .option("--off", "search by words only")
+      .option("--download", "download the search model now (shows size and origin, asks first)")
+      .option("--yes", "with --download: agree without asking")
+      .action(async (flags: { on?: boolean; off?: boolean; download?: boolean; yes?: boolean }) => {
+        try {
+          await search(context, flags);
         } catch (error) {
           context.fail(error, { json: false });
         }

@@ -12,7 +12,8 @@ import { registeredSources } from "./sources/registry.ts";
 import { DEFAULT_SYNC_CONFIG, SyncEngine, type SyncConfig, type SyncRunOptions } from "./sync/engine.ts";
 import type { SyncReport } from "./sync/report.ts";
 
-import { search, type FindQuery, type FindResult } from "./index/search.ts";
+import { search, validateFindQuery, type FindQuery, type FindResult } from "./index/search.ts";
+import { indexVectors, type Embedder } from "./index/vector.ts";
 import { show, type ShowLevel, type ShownCapability } from "./show.ts";
 
 export type CapabilityOrigin = "toolkit" | "owned" | "starred" | "external";
@@ -34,11 +35,62 @@ export interface CreateCatalogOptions extends CatalogOptions {
   /** Source adapters (the CLI wires GitHub); the core never imports a source package. Absent: the ones in `registerSource`. */
   sources?: readonly SourceAdapter[];
   /** Settings that override `config.toml` (tests, scripts). Absent fields come from the file, then the defaults. */
-  config?: { forks?: Partial<SyncConfig["forks"]>; toolkits?: readonly string[]; sources?: Partial<Record<SourceKey, boolean>> };
+  config?: {
+    forks?: Partial<SyncConfig["forks"]>;
+    toolkits?: readonly string[];
+    sources?: Partial<Record<SourceKey, boolean>>;
+    index?: { vectors?: boolean };
+  };
+  /**
+   * Embedder for hybrid `find` (tests, scripts). Absent: `@oh-my-tools/embeddings` with the model in
+   * `<data_dir>/models`, when both are there. `null`: lexical only.
+   */
+  embedder?: Embedder | null;
+  /** Loads the optional embeddings package; tests make it fail (OT-006). */
+  loadEmbeddings?: () => Promise<unknown>;
   /** Time source for sync and status; tests move it to cross the daily full reconciliation. */
   clock?: () => Date;
   /** Waits out a rate limit during sync (AC-028); tests pass a fake clock. */
   sleep?: (ms: number) => Promise<void>;
+}
+
+/** Folder in the data dir where `omt init` puts the embeddings model (OT-012). */
+export const MODELS_DIR = "models";
+
+const EMBEDDINGS_PACKAGE = "@oh-my-tools/embeddings";
+
+/** Dynamic import of the optional package (OT-006); a variable keeps it out of the core's static graph. */
+function importEmbeddings(): Promise<unknown> {
+  return import(EMBEDDINGS_PACKAGE);
+}
+
+interface EmbeddingsModule {
+  createEmbedder(name: undefined, options: { modelsDir: string }): Promise<Embedder | null>;
+}
+
+function isEmbeddingsModule(value: unknown): value is EmbeddingsModule {
+  return typeof value === "object" && value !== null && typeof (value as { createEmbedder?: unknown }).createEmbedder === "function";
+}
+
+/** The package's default model, or null when the package or the model is missing or fails to load. */
+async function loadDefaultEmbedder(load: () => Promise<unknown>, modelsDir: string): Promise<Embedder | null> {
+  try {
+    const module = await load();
+    return isEmbeddingsModule(module) ? await module.createEmbedder(undefined, { modelsDir }) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Brings the vectors up to date and embeds the goal; undefined (lexical) if the embedder fails. */
+async function embedGoal(store: Store, embedder: Embedder, goal: string): Promise<{ model: string; vector: Float32Array } | undefined> {
+  try {
+    await indexVectors(store.db, embedder);
+    const [vector] = await embedder.embed([goal], "query");
+    return vector === undefined ? undefined : { model: embedder.model, vector };
+  } catch {
+    return undefined;
+  }
 }
 
 /** Lock file in the data dir that keeps a second `sync` out (plan: PID and start time, stale after 30 min). */
@@ -55,6 +107,15 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
   // A source turned off is hidden from `find`, never deleted (FR-007, AC-004).
   const hidden = hiddenOrigins({ ...file, sources: { ...file.sources, ...options.config?.sources } });
   const clock = options.clock ?? (() => new Date());
+  // Vectors are on unless turned off; without the package or the model, `find` stays lexical (AC-017).
+  const vectors = options.config?.index?.vectors ?? file.index?.vectors ?? true;
+  let embedder: Promise<Embedder | null> | undefined;
+  function resolveEmbedder(): Promise<Embedder | null> {
+    if (!vectors) return Promise.resolve(null);
+    if (options.embedder !== undefined) return Promise.resolve(options.embedder);
+    embedder ??= loadDefaultEmbedder(options.loadEmbeddings ?? importEmbeddings, join(paths.dataDir, MODELS_DIR));
+    return embedder;
+  }
 
   /** Opens the existing catalog for a read; never creates `index.db`. */
   function openForRead(): Store {
@@ -87,7 +148,10 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
     async find(query) {
       const store = openForRead();
       try {
-        return search(store.db, query, { hide: hidden });
+        const { goal } = validateFindQuery(query);
+        const model = await resolveEmbedder();
+        const vector = model === null ? undefined : await embedGoal(store, model, goal);
+        return search(store.db, query, { hide: hidden, ...(vector === undefined ? {} : { vector }) });
       } finally {
         store.close();
       }

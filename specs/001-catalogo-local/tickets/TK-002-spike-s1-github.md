@@ -5,7 +5,7 @@ id: TK-002
 effort: 001-catalogo-local
 type: spike
 status: done
-ticket_revision: 10
+ticket_revision: 13
 requires: ["TK-001", "TK-003"]
 requirement_refs: ["FR-008", "FR-009"]
 acceptance_refs: ["AC-011", "AC-020"]
@@ -15,8 +15,11 @@ owned_areas: ["scripts/spikes/s1-github-cost.ts", "packages/source-github/src/qu
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Integração com a API real do GitHub e medição de custo por pontos exigem diagnóstico de formatos e limites ainda não observados."}
-last_update: Evidence invalidated after an input changed.
+last_update: S1 re-measured on real account after FD-020 client change; addendum kept; reviewed by coordinator.
 ---
+
+
+
 
 
 

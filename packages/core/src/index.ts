@@ -3,6 +3,7 @@ export type { Catalog, CapabilityOrigin, CatalogStatus, CreateCatalogOptions, Fi
 export { SHOW_LEVELS } from "./show.ts";
 export type { CapabilityUsage, UsageCommand } from "./extract/usage.ts";
 export { FindItemSchema, FindResultSchema } from "./index/search.ts";
+export type { Embedder } from "./index/vector.ts";
 export { OmtError, isOmtError } from "./errors.ts";
 export type { OmtErrorCode, OmtErrorOptions } from "./errors.ts";
 export { resolveCatalogPaths } from "./config/config.ts";
@@ -28,7 +29,7 @@ export type {
   TreeEntry,
   TreeResult,
 } from "./sources/adapter.ts";
-export { SYNC_LOCK_FILE } from "./catalog.ts";
+export { MODELS_DIR, SYNC_LOCK_FILE } from "./catalog.ts";
 export { DEFAULT_SYNC_CONFIG, SyncEngine } from "./sync/engine.ts";
 export type { SyncConfig, SyncEngineOptions, SyncRunOptions } from "./sync/engine.ts";
 export { DEFAULT_SYNC_BUDGET, MAX_RATE_WAIT_MS } from "./sync/budget.ts";
@@ -38,3 +39,9 @@ export type { LockInfo, LockOptions, SyncLock } from "./sync/lock.ts";
 export type { ForkPolicy } from "./sync/reconcile.ts";
 export type { SyncMode, SyncReport, SyncStopInfo } from "./sync/report.ts";
 export type { PendingWork } from "./status.ts";
+export { loadGolden, parseGolden } from "./eval/golden.ts";
+export type { GoldenLang, GoldenQuery, GoldenSet } from "./eval/golden.ts";
+export { computeMetrics, RECALL_K } from "./eval/metrics.ts";
+export type { EvalCase, EvalFailure, EvalMetrics } from "./eval/metrics.ts";
+export { EVAL_LIMIT, runEval } from "./eval/run.ts";
+export type { EvalBreach, EvalMetricName, EvalResult, EvalTarget, EvalThresholds } from "./eval/run.ts";

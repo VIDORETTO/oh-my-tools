@@ -112,3 +112,16 @@ export function lexicalSearch(db: DatabaseSync, terms: readonly QueryTerm[], max
     fields: { name: row.f_name, summary: row.f_summary, topics: row.f_topics, readme: row.f_readme },
   }));
 }
+
+/**
+ * Inverse document frequency of each term over the catalog, as bm25 computes it
+ * (ln((N - n + 0.5) / (n + 0.5) + 1)). A word found in no capability gets the highest weight.
+ */
+export function termIdf(db: DatabaseSync, terms: readonly QueryTerm[]): number[] {
+  const total = (db.prepare("SELECT count(*) AS n FROM capabilities").get() as { n: number }).n;
+  const count = db.prepare("SELECT count(*) AS n FROM fts_capabilities WHERE fts_capabilities MATCH ?");
+  return terms.map((term) => {
+    const n = (count.get(ftsQuery([term])) as { n: number }).n;
+    return Math.log((total - n + 0.5) / (n + 0.5) + 1);
+  });
+}
