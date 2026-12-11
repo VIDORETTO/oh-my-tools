@@ -2,7 +2,7 @@
 
 - **Status:** Decidido (2026-12-08, spike S1 / TK-002)
 - **Rastreia:** FR-008, FR-009; AC-011, AC-020; plano, "Chosen approach" item 5
-- **Dados:** [`docs/spikes/S1-github-sync.md`](../spikes/S1-github-sync.md) (medição real, só leituras, conta do autor: 39 próprios, 149 estrelas)
+- **Dados:** [`docs/spikes/S1-github-sync.md`](../spikes/S1-github-sync.md) (medição real, só leituras, conta do autor). O ADR foi escrito sobre a execução de 2026-12-08 (39 próprios, 149 estrelas); o S1 foi regenerado em 2026-12-10 e hoje mostra 40 próprios e 153 estrelas. A decisão não muda.
 - **Consultas:** `packages/source-github/src/queries/` (`DetectChanges`, `ReconcileStarred`, `ReconcileOwned`, `ReadFiles`; rotas REST `TREE_ROUTE`, `COMPARE_ROUTE`)
 
 ## Contexto

@@ -1,21 +1,22 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-018
 effort: 001-catalogo-local
 type: verification
-status: ready
-ticket_revision: 1
-requires: [TK-011, TK-012, TK-013, TK-014, TK-017]
-requirement_refs: [FR-024, FR-029]
-acceptance_refs: [AC-039, AC-040]
+status: in_progress
+ticket_revision: 2
+requires: ["TK-011", "TK-012", "TK-013", "TK-014", "TK-017"]
+requirement_refs: ["FR-024", "FR-029"]
+acceptance_refs: ["AC-039", "AC-040"]
 spec_revision: 2
 plan_revision: 2
-owned_areas: [MASTER.md, docs/spikes/F1-exit.md]
+owned_areas: ["MASTER.md", "docs/spikes/F1-exit.md"]
 verification_status: not_run
 review_status: pending
-recommendation: {"model_pair":"Sol/Opus","reasoning_effort":"medium","execution_mode":"new_session","reason":"Avaliação independente do critério de saída do F1 e da decisão continuar/parar; contexto novo evita viés de quem implementou."}
+recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "new_session", "reason": "Avaliação independente do critério de saída do F1 e da decisão continuar/parar; contexto novo evita viés de quem implementou."}
 ---
+
 
 # TK-018 — Fechamento do F1: critério de saída
 

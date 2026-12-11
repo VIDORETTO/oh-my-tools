@@ -1,8 +1,8 @@
 # oh-my-tools — Documento Master
 
-> **Status:** v0.3, planejamento Hybrid do F0+F1 registrado · **Data:** 2026-12-07
-> **Origem:** objetivo do autor + conversa com o GPT ("Sistemas Open Source para IA", 2026-12-07) + análise crítica, verificação de referências e melhorias + respostas do autor às decisões (§22).
-> **Próximo passo:** executar o effort `specs/001-catalogo-local` (F0+F1) a partir do TK-001; fases seguintes em `roadmap.md`. Única pendência: nome definitivo, a decidir antes do lançamento público (F3).
+> **Status:** v0.4, F0+F1 executado e avaliado (`docs/spikes/F1-exit.md`) · **Data:** 2026-12-10
+> **Origem:** objetivo do autor + conversa com o GPT ("Sistemas Open Source para IA", 2026-12-07) + análise crítica, verificação de referências e melhorias + respostas do autor às decisões (§22) + dados dos spikes S1–S3 e do fechamento do F1.
+> **Próximo passo:** o autor decide a promoção do CAND-002 (F2) a partir de `docs/spikes/F1-exit.md` (recomendação: continuar, com a CI verde e as duas semanas de uso do SC-008 começando já). Pendências: nome definitivo, a decidir antes do lançamento público (F3); ticket corretivo para o timeout da CI no Windows.
 
 ---
 
@@ -818,6 +818,8 @@ score = relevância × boost_origem × boost_preferências
 | Cooldown | Item rejeitado sai das sugestões neste projeto por N dias; "não sugira mais" vira bloqueio |
 | Fail-open | Qualquer erro ou timeout resulta em silêncio |
 
+> **Revisão de 2026-12-10 (Q-17):** o padrão deixa de ser `contextual`. Sugestão só quando o usuário pede; os níveis `contextual` e `proactive` (hooks e gating) passam a ser opt-in. A tabela acima vale para quem ligar a proatividade. Detalhar no planejamento do F2.
+
 ### 13.4 Formatos de resposta
 
 **Injeção do hook** (≤ 150 tokens, só acima do limiar):
@@ -1160,6 +1162,7 @@ Estimativas indicativas para 1 pessoa com assistência de IA; recalibrar após o
 4. **Pi e oh-my-pi** (skill + CLI + extensão TS, sem MCP)
 
 **Corte de escopo, se o F2 estourar:** Pi e oh-my-pi passam para o F3 sem bloquear o dogfooding.
+**Entradas do F1 (2026-12-10):** (1) decisão do autor Q-17: sugestões só quando o usuário pede; a proatividade (hooks e gating, H-004/H-005) vira opt-in, não o padrão. O caminho padrão do F2 passa a ser a consulta explícita (MCP, skill, CLI); hooks e gating continuam no escopo, mas desligados até a pessoa ligar. O critério de saída "precisão proativa ≥ 0,5" vale só para quem ligar a proatividade e deve ser revisto no planejamento do F2. (2) Resultado do F1 e ressalvas em `docs/spikes/F1-exit.md`: Recall@5 0,86 no golden do autor, com pisos calibrados nesse mesmo golden; silêncio do modo lexical (sem modelo) 0,75, abaixo da H-006; o hook vai querer um processo que mantenha o modelo de embeddings carregado (ADR-015).
 **Critério de saída:** NFR-15 atingido; 2 semanas de dogfooding pelo autor com precisão proativa ≥ 0,5; zero bloqueios de prompt causados pelo oh-my-tools; os 4 adaptadores passando nos testes de contrato.
 
 ### F3. Lançamento público (~2–3 semanas)
@@ -1254,24 +1257,25 @@ Respostas registradas em 2026-12-07. "Autor" indica resposta direta; "Conta" ind
 | Q-10 | Listas de estrelas como sinal | Usar só quando houver API oficial | Padrão | Fora do MVP |
 | Q-11 | Fontes além do GitHub | **Perguntadas a cada usuário no setup, em linguagem simples, e alteráveis a qualquer momento** por conversa ou CLI. Adaptadores além do GitHub no F6 | Autor | FR-SRC-09, ADR-012, J1 |
 | Q-12 | Idioma | Código, docs e skill **em inglês**; README também **em PT-BR**; a IA fala no idioma do usuário | Autor | F3 (documentação) |
-| Q-13 | Proatividade padrão | **Contextual**, trocável a qualquer momento por conversa ou CLI, global ou por projeto | Autor | §13.3 |
+| Q-13 | Proatividade padrão | **Contextual**, trocável a qualquer momento por conversa ou CLI, global ou por projeto. **Revista em 2026-12-10 pela Q-17** | Autor | §13.3 |
 | Q-14 | Público do MVP | **O autor primeiro** (dogfooding no F2); **lançamento público logo depois**, na nova fase F3 | Autor | §20: F3 criada, fases seguintes renumeradas |
 | Q-15 | Forks | Contam como próprios quando têm commits do usuário à frente do upstream; senão, como terceiros | Padrão | FR-SRC-08 (a conta do autor tem 3 forks ativos) |
 | Q-16 | Pi | **Suportar Pi e oh-my-pi**, compartilhando a extensão quando possível | Autor | S7, R-14 |
+| Q-17 | Sugestões proativas (2026-12-10) | **Sugestões só quando o usuário pede.** Sugestões proativas (hooks e gating, H-004/H-005) viram opt-in, não o padrão. Substitui o padrão `contextual` da Q-13 | Autor | Entrada para o F2 (CAND-002): §13.3, §20 (F2), ADR-007; reduz a dependência de R-01 e R-02 no caminho padrão |
 
 ---
 
 ## 23. Registro de decisões (ADRs)
 
-**Decidido** = confirmado pelo autor. **Proposto** = recomendação técnica que vira Decidido no fim do F0, com os dados dos spikes.
+**Decidido** = confirmado pelo autor ou, quando o autor delegou a decisão técnica, decidido com os dados dos spikes e registrado em `docs/adr/`. **Proposto** = recomendação técnica que vira Decidido no fim do F0, com os dados dos spikes. ADR-003, ADR-004, ADR-005 e ADR-015 foram decididos no effort `001-catalogo-local` (2026-12-08 a 2026-12-10) e conferidos no fechamento do F1 (`docs/spikes/F1-exit.md`).
 
 | ID | Status | Decisão | Alternativas consideradas | Justificativa |
 |---|---|---|---|---|
 | ADR-001 | Decidido | **O agente host é o cérebro**; o oh-my-tools é determinístico por padrão (memória, índice, política) | LLM interna; sampling MCP | Custo zero (Q-07), sem conflito com o harness; sampling foi depreciado na spec 2026-07-28 |
 | ADR-002 | Decidido | **TypeScript / Node.js LTS** | Rust, Go, Python | Ecossistema MCP, `npx`, velocidade, contribuidores; extensões de OpenCode e Pi também são TS |
-| ADR-003 | Proposto | **SQLite único** (FTS5 + sqlite-vec + eventos) | Qdrant, LanceDB, Postgres | Local-first, um arquivo, offline, portátil |
-| ADR-004 | Proposto | **Polling condicional + diff por OID/SHA**; feed de eventos só como dica; sem webhooks no MVP | Webhooks, GitHub App | Não existe webhook para as estrelas do próprio usuário; funciona sem servidor |
-| ADR-005 | Proposto | **Indexação em tiers (T1/T2/T3)** com promoção automática | Indexar tudo a fundo | Custo controlado; profundidade onde importa |
+| ADR-003 | Decidido (2026-12-10, TK-017) | **SQLite único pelo `node:sqlite` embutido** (FTS5 + vetores como BLOB Float32 com cosseno exato em JS + estado de sync); sem `better-sqlite3` nem `sqlite-vec`. [docs/adr/ADR-003-storage.md](docs/adr/ADR-003-storage.md) | Qdrant, LanceDB, Postgres; `better-sqlite3`; `sqlite-vec`; vetores em arquivo à parte | Local-first, um arquivo, offline, sem binário nativo. Bench com 5.000 capacidades: `find` p95 10 ms lexical e 48 ms híbrido (meta 150 ms) |
+| ADR-004 | Decidido (2026-12-08, S1 / TK-002) | **Polling condicional em níveis + diff por OID/SHA**: L0 `DetectChanges` (1 chamada, 1 ponto), L1 em páginas de 50 que caem para 25 em erro, L2 árvore com ETag (304 não consome cota), L3 leitura em lote; orçamento de 300 pontos e 200 chamadas REST; feed de eventos só como dica; sem webhooks no MVP. [docs/adr/ADR-004-sync-incremental.md](docs/adr/ADR-004-sync-incremental.md) | Webhooks, GitHub App | Não existe webhook para as estrelas do próprio usuário; funciona sem servidor. Conta do autor: sync sem mudanças em 0,6 s e 1 ponto; reconciliação completa em 32 s e 6 pontos |
+| ADR-005 | Decidido (2026-12-09, S2 / TK-012) | **Indexação em tiers**: T1 para todos, T2 para o toolkit configurado e os repositórios próprios, T3 só sob demanda (fora do F1); T2 versionado por repositório. Promoção no F1 só por configuração; **promoção automática por consulta adiada para o F2**, quando houver dado de uso. [docs/adr/ADR-005-tiers.md](docs/adr/ADR-005-tiers.md) | Indexar tudo a fundo | Custo controlado; profundidade onde importa. S2: segmentação por estrutura com 100% de precisão e cobertura nos 3 repositórios lidos, depois de 2 ajustes feitos nos mesmos repositórios |
 | ADR-006 | Proposto | **No máximo 7 ferramentas MCP** com divulgação progressiva | Uma ferramenta por capacidade; 10+ metaferramentas | Orçamento de contexto |
 | ADR-007 | Proposto | **Proatividade em 3 camadas**: injeção determinística (hook, plugin ou extensão), skill Agent Skills e instruções do servidor | Só skill (proposta do GPT) | Instruções são ignoráveis; injeção é confiável onde existe |
 | ADR-008 | Proposto | **Preferências em TOML legível, editadas via conversa** | Só banco; só arquivo manual | Auditoria, portabilidade e UX conversacional |
@@ -1281,6 +1285,7 @@ Respostas registradas em 2026-12-07. "Autor" indica resposta direta; "Conta" ind
 | ADR-012 | Decidido | **Configuração em linguagem simples e sempre reversível**: o setup pergunta em termos leigos, com padrão recomendado; tudo muda depois por conversa ou `omt config`; nada específico do autor no código | Só arquivo de config; setup técnico | Pedido explícito do autor (Q-11); público open source amplo |
 | ADR-013 | Decidido | **Pontos de extensão estáveis e documentados**: adaptadores de fonte, detectores de capacidade, adaptadores de harness, pesos de ranking | Código monolítico | Outras pessoas devem poder modificar o que quiserem (Q-02) |
 | ADR-014 | Decidido | **Apache-2.0, público desde o F0** | MIT; privado primeiro | Proteção de patentes; mesma licença do ARD (Q-02) |
+| ADR-015 | Decidido (2026-12-10, S3 / TK-016) | **Embeddings estáticos Model2Vec `blink-multilingual-64M-int8` em JS puro** (72 MB, baixado só com consentimento) sobre nome, resumo e tópicos; **busca híbrida** RRF (k = 60) entre lexical e vetor, com pisos de cobertura e cosseno; vetores desligáveis, com retorno ao lexical. [docs/adr/ADR-015-embeddings.md](docs/adr/ADR-015-embeddings.md) | `multilingual-e5-small` via transformers.js; `potion-multilingual-128M`; só lexical | Golden do autor: Recall@5 0,86, MRR 0,75, silêncio 0,96 (só lexical: 0,77 / 0,73 / 0,75); sem código nativo. Pisos calibrados no mesmo golden (validação em 2 partes: 0,86 / 0,77 / 0,96) |
 
 ---
 
@@ -1470,3 +1475,4 @@ evidence:
 | 0.1 | 2026-12-07 | Primeira versão: consolida o objetivo, a análise crítica da conversa com o GPT, a verificação de referências e a proposta de arquitetura, requisitos, roadmap e decisões em aberto |
 | 0.2 | 2026-12-07 | Decisões do autor registradas (§22): TypeScript, Apache-2.0, open source para terceiros, harnesses do MVP (Claude Code, Codex CLI, ChatGPT desktop, OpenCode, Pi, oh-my-pi), setup em linguagem simples. Nova fase F3 (lançamento público) e renumeração das seguintes; ADR-011..014; FR-SRC-08/09, FR-INT-08; NFR-16..18; S7; R-14..17; segmentação de toolkit por estrutura com base no `dev-toolkit` |
 | 0.3 | 2026-12-07 | Planejamento com o kit Hybrid: `docs/project/vision.md`, `roadmap.md` (CAND-001..007), effort `specs/001-catalogo-local` (spec rev 1 com 29 FR e 46 AC, plan rev 1, 18 tickets). Acréscimos: comando `omt status` (§16.2), golden set em TOML fora do repositório público (§19.1), cliente GitHub que recusa escrita mesmo com credencial ampla do `gh`, `node:sqlite` embutido e vetores em BLOB como proposta do ADR-003, ADR-015 (modelo de embeddings) a decidir no S3. Observado: o nome `oh-my-tools` já existe no npm (Q-01) |
+| 0.4 | 2026-12-10 | Fechamento do F1 (TK-018, `docs/spikes/F1-exit.md`): SC-001 a SC-007 medidos e atingidos (Recall@5 0,860 e MRR 0,748 no golden do autor; sync sem mudanças em 0,6 s e 1 ponto na conta real, 0,1 s no bench de 2 mil repositórios; sync inicial em 154 s no bench; `npm ci` limpo em Windows e Linux), SC-008 pendente; recomendação **continuar**, com CI verde (job windows/Node 24 falhou por timeout de teste) e duas semanas de uso real antes de implementar o F2. §23: ADR-003, ADR-004 e ADR-005 passam a Decidido com as decisões dos spikes; ADR-015 (embeddings e busca híbrida) acrescentado. §22: Q-17, decisão do autor de que sugestões só aparecem a pedido e a proatividade vira opt-in, registrada como entrada do F2 (§13.3, §20) |

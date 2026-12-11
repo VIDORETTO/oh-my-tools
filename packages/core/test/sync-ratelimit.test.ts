@@ -8,7 +8,10 @@ import { createGitHubClient } from "@oh-my-tools/source-github/client";
 import { createGitHubSource, RECONCILE_PAGE_SIZE, RECONCILE_SMALL_PAGE_SIZE, rateLimitWaitMs } from "@oh-my-tools/source-github/source";
 import { FakeGitHub } from "../../source-github/test/fake-github.ts";
 
-vi.setConfig({ testTimeout: 15_000 });
+// Each GitHub request costs ~120 ms of timers on Windows even against the in-memory fake: the Bottleneck limiters inside
+// the Octokit plugins yield with setTimeout(0), which is ~15.6 ms there (1 ms on Linux). Tests that sync a few hundred
+// repositories therefore use the smallest account that shows the behaviour, and this timeout is only a safety margin.
+vi.setConfig({ testTimeout: 30_000 });
 
 let dataDir: string;
 
@@ -17,7 +20,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  rmSync(dataDir, { recursive: true, force: true });
+  // Windows keeps index.db locked for a moment after the last statement; retry instead of failing the test (EPERM).
+  rmSync(dataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 /** Fake clock for rate-limit waits: records each wait and returns at once. */
@@ -54,11 +58,14 @@ function count(sql: string): number {
   }
 }
 
-/** 100 own repositories (2 pages of 50) and 150 stars (3 pages). */
-function bigAccount(): FakeGitHub {
+/**
+ * The smallest account that pages: 51 own repositories (pages of 50 and 1) and 101 stars (50, 50 and 1).
+ * Every own repository costs a T2 tree call, so more repositories only make the test slower on Windows.
+ */
+function bigAccount(owned = 51, starred = 101): FakeGitHub {
   const fake = new FakeGitHub("ana");
-  for (let i = 0; i < 100; i++) fake.addRepo(`ana/tool-${String(i).padStart(3, "0")}`, { description: `Own tool number ${i}.` });
-  for (let i = 0; i < 150; i++) fake.star(`dev${i}/lib-${String(i).padStart(3, "0")}`, { description: `Starred library number ${i}.` });
+  for (let i = 0; i < owned; i++) fake.addRepo(`ana/tool-${String(i).padStart(3, "0")}`, { description: `Own tool number ${i}.` });
+  for (let i = 0; i < starred; i++) fake.star(`dev${i}/lib-${String(i).padStart(3, "0")}`, { description: `Starred library number ${i}.` });
   return fake;
 }
 
@@ -108,15 +115,15 @@ describe("sync under rate limits and budget (AC-028)", () => {
 
     const first = await catalog.sync({ budget });
 
-    // detect, 2 owned pages, 2 starred pages; the 3rd starred page would be the 6th call.
+    // detect, 2 owned pages (50 + 1), 2 starred pages (50 + 50); the 3rd starred page would be the 6th call.
     expect(fake.apiCalls).toBe(5);
     expect(first.apiCalls).toBe(5);
     expect(first.complete).toBe(false);
     expect(first.stopped).toMatchObject({ reason: "budget" });
     expect(first.stopped!.message).toContain("5 API calls");
-    expect(first.pending).toEqual(["resume full reconciliation of starred repositories", "initial sync", "T2 extraction of 100 repositories"]);
-    expect(first.repositories).toBe(200);
-    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'active'")).toBe(200);
+    expect(first.pending).toEqual(["resume full reconciliation of starred repositories", "initial sync", "T2 extraction of 51 repositories"]);
+    expect(first.repositories).toBe(151);
+    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'active'")).toBe(151);
     // Every stored repository has its T1 card: no repository half-written.
     expect(count("SELECT COUNT(*) AS n FROM repositories r WHERE NOT EXISTS (SELECT 1 FROM capabilities c WHERE c.repo_node_id = r.node_id AND c.path = '')")).toBe(0);
 
@@ -133,9 +140,9 @@ describe("sync under rate limits and budget (AC-028)", () => {
     expect(second.complete).toBe(true);
     expect(second.mode).toBe("full");
     expect(second.pending).toEqual([]);
-    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'active'")).toBe(250);
+    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'active'")).toBe(152);
     expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'gone'")).toBe(0);
-    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE is_starred = 1")).toBe(150);
+    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE is_starred = 1")).toBe(101);
     expect((await catalog.status()).pending).toEqual([]);
   });
 
@@ -188,10 +195,10 @@ describe("adaptive L1 page (ADR-004 decision 4, FD-002)", () => {
     expect(owned[0]).toMatchObject({ first: RECONCILE_PAGE_SIZE, after: null });
     expect(owned[1]).toMatchObject({ first: RECONCILE_SMALL_PAGE_SIZE, after: null });
     expect(owned.slice(1).every((q) => q.first === RECONCILE_SMALL_PAGE_SIZE)).toBe(true);
-    expect(owned).toHaveLength(1 + 4);
+    expect(owned).toHaveLength(1 + 3);
     expect(fake.calls.filter((c) => c.status === 502)).toHaveLength(1);
     expect(report.complete).toBe(true);
-    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'active'")).toBe(250);
+    expect(count("SELECT COUNT(*) AS n FROM repositories WHERE status = 'active'")).toBe(152);
   });
 
   it("a page that fails again at 25 fails the run with source_failed and keeps the progress for the next run", async () => {
