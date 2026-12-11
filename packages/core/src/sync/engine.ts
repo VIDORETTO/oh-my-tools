@@ -1,3 +1,4 @@
+import { appendAudit } from "../audit/audit.ts";
 import { isOmtError } from "../errors.ts";
 import type { ChangeHint, RepoRelation, SourceAdapter } from "../sources/adapter.ts";
 import { CatalogRepo, type RateSnapshot, type ReconcileProgress, type StoredSyncState } from "../store/catalog-repo.ts";
@@ -30,6 +31,8 @@ export interface SyncEngineOptions {
   clock?: () => Date;
   /** Waits out a rate limit; tests pass a fake clock. */
   sleep?: (ms: number) => Promise<void>;
+  /** Where logs/audit.jsonl lives; no audit line is written without it. */
+  dataDir?: string;
 }
 
 interface SourceOutcome {
@@ -121,7 +124,24 @@ export class SyncEngine {
       report.addWaits(source.waits);
       if (stop !== null) report.stop({ sourceId: source.id, reason: stop.reason, message: stop.message, resumeAfter: stop.resumeAfter });
     }
-    return report.finish(catalog.countCapabilities(), pendingWork(catalog, this.clock()));
+    const finished = report.finish(catalog.countCapabilities(), pendingWork(catalog, this.clock()));
+    this.audit(finished);
+    return finished;
+  }
+
+  /** One audit line per sync (FR-012); a log that cannot be written never fails the sync. */
+  private audit(report: SyncReport): void {
+    if (this.options.dataDir === undefined) return;
+    const outcome = report.stopped === null ? (report.complete ? "complete" : "incomplete") : "stopped";
+    try {
+      appendAudit(
+        this.options.dataDir,
+        { action: "sync", summary: `sync ${outcome}: ${report.repositories} repositories, ${report.capabilities} capabilities`, details: { mode: report.mode, repositories: report.repositories, gone: report.gone, capabilities: report.capabilities, apiCalls: report.apiCalls, durationMs: report.durationMs, ...(report.stopped === null ? {} : { stopReason: report.stopped.reason }) } },
+        { clock: this.clock },
+      );
+    } catch {
+      // best effort
+    }
   }
 
   /** L1: resumes a stopped pass, or picks nothing, incremental or full from L0 (ADR-004). */

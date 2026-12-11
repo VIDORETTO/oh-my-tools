@@ -137,7 +137,7 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
       try {
         const store = Store.open(paths.indexFile, { create: true });
         try {
-          return await new SyncEngine(store, sources, { config: syncConfig, clock, ...(options.sleep === undefined ? {} : { sleep: options.sleep }) }).run(runOptions);
+          return await new SyncEngine(store, sources, { config: syncConfig, clock, dataDir: paths.dataDir, ...(options.sleep === undefined ? {} : { sleep: options.sleep }) }).run(runOptions);
         } finally {
           store.close();
         }

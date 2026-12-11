@@ -1,4 +1,4 @@
-import type { FindResult } from "@oh-my-tools/core";
+import { formatFindText } from "@oh-my-tools/core";
 import type { CliCommand } from "./registry.ts";
 
 interface FindOptions {
@@ -33,22 +33,10 @@ export const findCommand: CliCommand = {
         }
         try {
           const result = await context.catalog().find(limit === undefined ? { goal } : { goal, limit });
-          context.io.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatText(result));
+          context.io.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatFindText(result));
         } catch (error) {
           context.fail(error, { json });
         }
       });
   },
 };
-
-/** Compact text: one block per item with origin, flags and why (MASTER §13.4). */
-function formatText(result: FindResult): string {
-  if (result.items.length === 0) return "Nothing relevant found.\n";
-  return result.items
-    .map((item, index) => {
-      const tags = [item.origin, ...item.flags].join(", ");
-      const summary = item.summary === "" ? "" : `   ${item.summary}\n`;
-      return `${index + 1}. ${item.name}  [${tags}]  ${item.id}  (score ${item.score})\n${summary}   why: ${item.why.join("; ")}\n`;
-    })
-    .join("");
-}
