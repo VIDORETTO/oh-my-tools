@@ -125,9 +125,11 @@ function headerOf(headers: Headers | undefined, name: string): string | undefine
  * (`x-ratelimit-remaining: 0` or a GraphQL `RATE_LIMITED` error). `null` otherwise.
  */
 export function rateLimitWaitMs(error: unknown, now: number = Date.now()): number | null {
-  const e = error as { status?: unknown; response?: { headers?: Headers }; headers?: Headers; errors?: { type?: string }[] };
+  const e = error as { status?: unknown; response?: { headers?: Headers }; headers?: Headers; errors?: { type?: string }[]; data?: { errors?: { type?: string }[] } };
   const headers = e.response?.headers ?? e.headers;
-  const graphqlLimited = Array.isArray(e.errors) && e.errors.some((item) => item.type === "RATE_LIMITED");
+  // The throttling plugin throws a plain `GraphQL Rate Limit Exceeded` error (errors under `data`) when it does not retry.
+  const graphqlErrors = Array.isArray(e.errors) ? e.errors : Array.isArray(e.data?.errors) ? e.data.errors : [];
+  const graphqlLimited = graphqlErrors.some((item) => item.type === "RATE_LIMITED");
   if (!graphqlLimited && e.status !== 403 && e.status !== 429) return null;
   const retryAfter = Number(headerOf(headers, "retry-after"));
   if (Number.isFinite(retryAfter) && retryAfter >= 0 && headerOf(headers, "retry-after") !== undefined) return retryAfter * 1000;

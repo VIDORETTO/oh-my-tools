@@ -5,7 +5,7 @@ id: TK-009
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 18
+ticket_revision: 24
 requires: ["TK-008"]
 requirement_refs: ["FR-004", "FR-010", "FR-014", "FR-015"]
 acceptance_refs: ["AC-009", "AC-010", "AC-025", "AC-044"]
@@ -15,8 +15,14 @@ owned_areas: ["packages/core/src/extract/detectors", "packages/core/src/extract/
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Detectores e segmentação têm tabela de verdade explícita, mas a re-extração seletiva por blob SHA cruza sync, árvore e store."}
-last_update: Evidence invalidated after an input changed.
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
 
 
 

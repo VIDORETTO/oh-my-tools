@@ -1,21 +1,31 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-015
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-006, TK-007]
-requirement_refs: [FR-023]
-acceptance_refs: [AC-039, AC-040]
+status: done
+ticket_revision: 10
+requires: ["TK-006", "TK-007"]
+requirement_refs: ["FR-023"]
+acceptance_refs: ["AC-039", "AC-040"]
 spec_revision: 2
 plan_revision: 2
-owned_areas: [packages/core/src/eval/metrics.ts, packages/core/src/eval/run.ts, packages/cli/src/commands/eval.ts, eval/golden.example.toml, packages/core/test/eval.test.ts, packages/cli/test/eval.test.ts, packages/core/test/fixtures/eval-catalog]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Luna/Haiku","reasoning_effort":"medium","execution_mode":"direct","reason":"Métricas padrão (Recall@5, MRR, precisão de silêncio) com valores calculáveis à mão sobre um golden set fictício pequeno."}
+owned_areas: ["packages/core/src/eval/metrics.ts", "packages/core/src/eval/run.ts", "packages/cli/src/commands/eval.ts", "eval/golden.example.toml", "packages/core/test/eval.test.ts", "packages/cli/test/eval.test.ts", "packages/core/test/fixtures/eval-catalog"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Métricas padrão (Recall@5, MRR, precisão de silêncio) com valores calculáveis à mão sobre um golden set fictício pequeno."}
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
 
 # TK-015 — `omt eval` e golden set de exemplo
 

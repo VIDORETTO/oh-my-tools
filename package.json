@@ -12,7 +12,9 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.base.json",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run test"
+    "check": "npm run typecheck && npm run test",
+    "eval:local": "tsx packages/cli/src/bin.ts eval --golden eval/local/golden.toml --min-recall5 0.75",
+    "bench": "tsx scripts/bench.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.4",

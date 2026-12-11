@@ -1,6 +1,7 @@
 /**
  * Drafts a golden set from the local catalog (TK-007). The draft only proposes:
- * every query is marked `# TODO: confirmar` and the author decides the labels.
+ * every query is marked `# TODO: confirmar`; the executor (not the author) labels the golden set
+ * (spec rev 2, FR-024), confirming each `expect` before it is saved.
  *
  *   npx tsx scripts/golden/draft.ts [--out eval/local/golden.draft.toml] [--data-dir <dir>] [--size 80]
  *
@@ -141,8 +142,8 @@ export function buildDraft(sources: DraftSource[], options: DraftOptions = {}): 
   const out = [
     "# Golden set DRAFT, generated from the local catalog. Not labelled yet.",
     `# Generated: ${options.generatedAt ?? new Date().toISOString().slice(0, 10)}. ${positives.length} catalog queries, ${nones.length} none candidates.`,
-    "# For each query: rewrite the text the way you would really ask, fix `expect`",
-    "# (add every capability that should match, or [] for none), then delete its TODO line.",
+    "# The executor labels this set (FR-024): for each query, rewrite the text the way a user would ask,",
+    "# fix `expect` (every capability that should match, or [] for none), then delete its TODO line.",
     "# Save the confirmed set as eval/local/golden.toml (git-ignored).",
     "version = 1",
     "",

@@ -1,7 +1,7 @@
 import { createCatalog, OmtError, type SyncReport } from "@oh-my-tools/core";
-import { createGitHubClient } from "@oh-my-tools/source-github/client";
-import { ghCredentialProvider, keyringCredentialProvider, resolveCredential, systemKeyring, type KeyringStore } from "@oh-my-tools/source-github/credentials";
+import { resolveCredential } from "@oh-my-tools/source-github/credentials";
 import { createGitHubSource } from "@oh-my-tools/source-github/source";
+import { github } from "./auth.ts";
 import type { CliCommand, CommandContext } from "./registry.ts";
 
 function seconds(ms: number): string {
@@ -43,17 +43,14 @@ export function formatSyncReport(report: SyncReport): string {
 /** Runs one sync and prints its report; `omt init` reuses it for the first sync. */
 export async function sync(context: CommandContext, options: { json: boolean; full: boolean }): Promise<void> {
   const { deps } = context;
-  const keyring = (): Promise<KeyringStore> => (deps.github?.keyring ? Promise.resolve(deps.github.keyring) : systemKeyring());
-  const credential = await resolveCredential([
-    ghCredentialProvider(deps.github?.exec === undefined ? {} : { exec: deps.github.exec }),
-    keyringCredentialProvider(keyring),
-  ]);
+  const gh = github(deps);
+  const credential = await resolveCredential(gh.providers);
   if (!credential) {
     throw new OmtError("auth_missing", "You are not signed in to GitHub. Run `gh auth login` (oh-my-tools reuses that session) and then `omt sync` again.", {
       hint: "gh auth login",
     });
   }
-  const client = createGitHubClient(deps.github?.fetch === undefined ? { token: credential.token } : { token: credential.token, fetch: deps.github.fetch });
+  const client = gh.client(credential.token);
   const catalog = (deps.createCatalog ?? createCatalog)({ env: deps.env ?? process.env, sources: [createGitHubSource(client)] });
   const report = await catalog.sync({ full: options.full });
   context.io.stdout.write(options.json ? `${JSON.stringify(report, null, 2)}\n` : `${formatSyncReport(report)}\n`);

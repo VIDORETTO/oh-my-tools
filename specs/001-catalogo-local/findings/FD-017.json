@@ -11,6 +11,11 @@
   "origin": "spec",
   "severity": "major",
   "source_ref": "AC-041",
-  "state": "open",
-  "summary": "AC-041 exige que 'omt eval' nao calcule metricas parciais com golden malformado; TK-007 cobre so o parser e TK-015 lista apenas AC-039/AC-040, entao a metade do omt eval fica sem dono."
+  "state": "resolved",
+  "summary": "AC-041 exige que 'omt eval' nao calcule metricas parciais com golden malformado; TK-007 cobre so o parser e TK-015 lista apenas AC-039/AC-040, entao a metade do omt eval fica sem dono.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "packages/cli/test/eval.test.ts, AC-041: golden malformado -> golden_invalid, exit 1, arquivo:linha e campo, nenhuma métrica em texto nem JSON.",
+  "resolution_evidence": [
+    "EV-152"
+  ]
 }

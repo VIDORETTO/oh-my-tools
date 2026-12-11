@@ -1,0 +1,41 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-check",
+  "cwd": ".",
+  "duration_s": 77.99,
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-102",
+  "input_fingerprints": {
+    "package.json": "4f5dd20c721266ff1b092459c7a33f5932fe4ba73bc05d72ca67ca62ca58d259",
+    "packages/cli": "4a1e6b821526c81f1c0b95f039a2cf79e3ff87ba11f9ed9cf6cfaa37d0ae9496",
+    "packages/core": "fb28a82e51945266389c5aa7d72bbee2133bf6ef69492fb66d25abd0512e71cb",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c",
+    "tsconfig.base.json": "e9babccdca7c490f9185e3f96cbb1aa34181f53e74d5a6f7ba09750a68a91d8c",
+    "vitest.config.ts": "a0bbdb9adb4323658a4be9ae857bb9bcf039be76a1d16e0902656b94f0fcda2a"
+  },
+  "input_paths": [
+    "package.json",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "packages/core",
+    "packages/cli",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 77.99s",
+  "output_sha256": "38609f117fe2729dd2101c125755671d9db3c52162b69fbd447544a1d3faf135",
+  "procedure": "npm install && npm run check",
+  "result": "passed",
+  "tested_revision": "local:b76d51c0d20a1e85eb81f202ddf3e7f342ffa608b97e6cc687aee07769a4dffc",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-10T23:03:28+00:00"
+}

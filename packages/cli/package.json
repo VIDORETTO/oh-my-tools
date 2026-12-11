@@ -20,6 +20,7 @@
   "dependencies": {
     "@clack/prompts": "1.9.0",
     "@oh-my-tools/core": "0.0.0",
+    "@oh-my-tools/embeddings": "0.0.0",
     "@oh-my-tools/source-github": "0.0.0",
     "commander": "15.1.0"
   }

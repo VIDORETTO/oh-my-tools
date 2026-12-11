@@ -8,8 +8,7 @@ import { createGitHubClient } from "@oh-my-tools/source-github/client";
 import { createGitHubSource } from "@oh-my-tools/source-github/source";
 import { FakeGitHub } from "../../source-github/test/fake-github.ts";
 
-// The throttling plugin spaces GraphQL calls at least 1 s apart, the fake included.
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 15_000 });
 
 let dataDir: string;
 

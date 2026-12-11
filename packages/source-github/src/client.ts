@@ -16,6 +16,35 @@ export interface GitHubClientOptions {
   baseUrl?: string;
 }
 
+/** Longest wait, in seconds, the client sleeps through by itself; beyond it the rate-limit error goes up to the sync (FD-013). */
+export const MAX_THROTTLE_RETRY_S = 60;
+
+/** What the throttling plugin needs of a Bottleneck group: `key(id).schedule(options, fn, ...args)`. */
+interface LimiterGroup {
+  key(id: string): { schedule<T>(options: object, fn: (...args: never[]) => Promise<T> | T, ...args: never[]): Promise<T> };
+}
+
+/**
+ * A group that runs one job at a time, in order, without spacing (a Bottleneck group with `maxConcurrent: 1`
+ * and `minTime: 0`, in a few lines so the client needs no direct dependency on Bottleneck).
+ */
+export function serialLimiter(): LimiterGroup {
+  let tail: Promise<unknown> = Promise.resolve();
+  const limiter = {
+    schedule<T>(_options: object, fn: (...args: never[]) => Promise<T> | T, ...args: never[]): Promise<T> {
+      const run = tail.then(() => fn(...args));
+      tail = run.catch(() => undefined);
+      return run;
+    },
+  };
+  return { key: () => limiter };
+}
+
+/** The plugin's `global` and `write` groups, which its types leave out (the code reads them from the same options). */
+function serialGroups(): { global: LimiterGroup; write: LimiterGroup } {
+  return { global: serialLimiter(), write: serialLimiter() };
+}
+
 const silentLog = { debug() {}, info() {}, warn() {}, error() {} };
 
 /**
@@ -30,8 +59,14 @@ export function createGitHubClient(options: GitHubClientOptions): GitHubClient {
     ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }),
     ...(options.fetch === undefined ? {} : { request: { fetch: options.fetch } }),
     throttle: {
-      onRateLimit: (_retryAfter: number, _options: object, _octokit: unknown, retryCount: number) => retryCount < 1,
-      onSecondaryRateLimit: (_retryAfter: number, _options: object, _octokit: unknown, retryCount: number) => retryCount < 1,
+      // The plugin puts every POST, read-only GraphQL queries included, in a `write` group spaced 1 s apart (meant for
+      // mutations). This client refuses anything that is not a read, so the spacing only slowed the sync (FD-003, FD-020).
+      // GitHub asks for serial requests; both groups below run one request at a time, with no spacing.
+      ...(serialGroups() as object),
+      // A limit that asks for a short wait is waited out once; a longer one reaches the core, which stops the run
+      // with pending work and a message instead of sleeping up to an hour (FD-013, AC-028).
+      onRateLimit: (retryAfter: number, _options: object, _octokit: unknown, retryCount: number) => retryCount < 1 && retryAfter <= MAX_THROTTLE_RETRY_S,
+      onSecondaryRateLimit: (retryAfter: number, _options: object, _octokit: unknown, retryCount: number) => retryCount < 1 && retryAfter <= MAX_THROTTLE_RETRY_S,
     },
   });
   installReadOnlyGuard(client);

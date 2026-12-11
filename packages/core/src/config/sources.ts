@@ -42,6 +42,8 @@ export interface OmtConfig {
   /** `owner/repo` of the repositories designated as toolkit (FR-004); empty is a normal setup. */
   toolkits: string[];
   forks: { countAsOwned: ForkPolicy };
+  /** Search settings; absent means the defaults (vectors on when the model is installed). */
+  index?: { vectors: boolean };
 }
 
 export const DEFAULT_CONFIG: OmtConfig = {
@@ -132,6 +134,15 @@ export function loadConfig(path: string): OmtConfig | null {
       config.forks.countAsOwned = policy as ForkPolicy;
     }
   }
+  const index = data["index"];
+  if (index !== undefined) {
+    if (!isRecord(index)) throw invalid(path, "index", "must be a table");
+    const vectors = index["vectors"];
+    if (vectors !== undefined) {
+      if (typeof vectors !== "boolean") throw invalid(path, "index.vectors", "must be true or false");
+      config.index = { vectors };
+    }
+  }
   return config;
 }
 
@@ -153,6 +164,14 @@ export function formatConfig(config: OmtConfig): string {
     "# When a fork in your account counts as your own code: when_ahead (it has your commits), always or never.",
     `count_as_owned = ${JSON.stringify(config.forks.countAsOwned)}`,
     "",
+    ...(config.index === undefined
+      ? []
+      : [
+          "[index]",
+          "# Search by meaning with the local model (true), or by words only (false).",
+          `vectors = ${String(config.index.vectors)}`,
+          "",
+        ]),
   ].join("\n");
 }
 

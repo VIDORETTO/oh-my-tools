@@ -1,0 +1,30 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-003"
+  ],
+  "check_id": "tk013-manual-init",
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1, real GitHub (gh session)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-122",
+  "input_fingerprints": {
+    "packages/cli/src/commands/init.ts": "c62c8b4103a7859c0e9651533d41192bb4e025396e8928f06c912e3fb71c7007",
+    "packages/cli/src/prompter.ts": "d667e168e1ddece7465a3cd08e2c4a08cf7c87ae3f1b619e2b66db51dbec1bff",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/cli/src/commands/init.ts",
+    "packages/cli/src/prompter.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 87 s. Existing setup detected, current choices offered as defaults. gh session reused without asking for a token; screen says oh-my-tools only makes read requests; write scopes (gist, repo) noted. Plain-language questions with recommended defaults; config.toml written. Regex scan for ghp_/gho_/ghu_/ghs_/ghr_/github_pat_ in output and config.toml: 0 hits. Sync: 193 repositories (40 own, 153 starred) in 85.1 s; catalog 479 capabilities; 23 API calls (15 GraphQL points); no AI model used. Embeddings model already installed, so --yes asked nothing about the download.",
+  "procedure": "Manual, authorized by the author on 2026-12-10: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync",
+  "result": "passed",
+  "tested_revision": "local:568918e9836017410c4b62253b1ad671a5d75bb40087f30d85c4a5a2036c6aef",
+  "ticket": "TK-013",
+  "timestamp": "2026-12-11T00:48:55+00:00"
+}

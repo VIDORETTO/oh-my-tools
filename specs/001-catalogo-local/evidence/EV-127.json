@@ -1,0 +1,34 @@
+{
+  "acceptance_refs": [
+    "AC-041"
+  ],
+  "check_id": "tk007-golden-v0",
+  "cwd": ".",
+  "duration_s": 0.83,
+  "environment": "Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-127",
+  "input_fingerprints": {
+    "eval/local/golden.toml": "25a2cc0f81e8c35f87b22f496d64c436f06f7e980be589bf0bc58eeb1523c66b",
+    "packages/core/src/eval": "8ccbc07fb4a88c648b5de79c1402a96c11de8093e38f1c416e03b2a85a71c550",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "eval/local/golden.toml",
+    "packages/core/src/eval",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 0.83s",
+  "output_sha256": "721ae0f16b2eba427941f447f2e89b8e0580a30ebb9b652006bd281b6b9ef293",
+  "procedure": "npx tsx C:/Users/gabri/AppData/Local/Temp/claude/s/123475896884/scratchpad/check-golden.ts",
+  "result": "passed",
+  "tested_revision": "local:83ecade9e980dde35f2fdd092d8ac3d2df81c3ecb424d149f1f2e7a8554a79c3",
+  "ticket": "TK-007",
+  "timestamp": "2026-12-11T00:51:14+00:00"
+}

@@ -11,6 +11,13 @@
   "origin": "standards",
   "severity": "note",
   "source_ref": "",
-  "state": "open",
-  "summary": "sync.ts repete a montagem de credenciais (gh → keyring) que auth.ts já faz no helper privado github()."
+  "state": "resolved",
+  "summary": "sync.ts repete a montagem de credenciais (gh → keyring) que auth.ts já faz no helper privado github().",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "sync.ts usa o helper github(deps) exportado por auth.ts; a montagem de credenciais (gh -> keyring) fica num só lugar.",
+  "resolution_evidence": [
+    "EV-138",
+    "EV-151",
+    "EV-147"
+  ]
 }

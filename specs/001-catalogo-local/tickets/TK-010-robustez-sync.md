@@ -5,7 +5,7 @@ id: TK-010
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 16
+ticket_revision: 22
 requires: ["TK-008"]
 requirement_refs: ["FR-012"]
 acceptance_refs: ["AC-028", "AC-029", "AC-030"]
@@ -15,8 +15,14 @@ owned_areas: ["packages/core/src/sync/lock.ts", "packages/core/src/sync/budget.t
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Concorrência entre processos, WAL, transações e retomada após morte do processo exigem raciocínio cuidadoso e testes com processos reais."}
-last_update: Evidence invalidated after an input changed.
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
 
 
 

@@ -2,6 +2,7 @@ import { Command, CommanderError } from "commander";
 import { createCatalog, isOmtError, type Catalog } from "@oh-my-tools/core";
 import type { ExecFn, KeyringStore } from "@oh-my-tools/source-github/credentials";
 import { commands, type CommandContext } from "./commands/registry.ts";
+import type { SearchModelInstaller } from "./commands/init.ts";
 import type { Prompter } from "./prompter.ts";
 
 export interface Writable {
@@ -23,6 +24,8 @@ export interface CliDeps {
   readSecret?: () => Promise<string>;
   /** Answers the `omt init` questions; the terminal (`@clack/prompts`) by default. */
   prompter?: Prompter;
+  /** Search model download for `omt init` (OT-012); `@oh-my-tools/embeddings` by default. */
+  models?: SearchModelInstaller;
 }
 
 /** Stable exit codes (FR-020). */
@@ -38,6 +41,9 @@ export async function run(argv: readonly string[], io: CliIo, deps: CliDeps = {}
     io,
     deps,
     catalog: () => (catalog ??= factory({ env: deps.env ?? process.env })),
+    setExitCode(code) {
+      exitCode = code;
+    },
     usageError(message) {
       io.stderr.write(`error: ${message}\n`);
       exitCode = EXIT.usage;

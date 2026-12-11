@@ -1003,7 +1003,7 @@
 - Evidence refs: none
 - Limitations: Run with --yes (no TTY for the agent): the recommended answers were accepted automatically, so typing in the clack prompts was not exercised here (covered by the Prompter tests in EV-075). The offer to switch to a read-only token was shown but declined by default. Real cost (76 calls) was above the 6-15 estimated to the author before the run. Evidence invalidated because an input changed.
 
-## EV-078 — passed
+## EV-078 — stale
 
 - Ticket: `TK-001`
 - Acceptance: `AC-043`
@@ -1014,7 +1014,7 @@
 - Timestamp: `2026-12-10T01:23:32+00:00`
 - Observations: exit=0; 78.06s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-079 — passed
 
@@ -1133,7 +1133,7 @@
 - Evidence refs: none
 - Limitations: none recorded
 
-## EV-088 — passed
+## EV-088 — stale
 
 - Ticket: `TK-007`
 - Acceptance: `AC-041`
@@ -1144,7 +1144,7 @@
 - Timestamp: `2026-12-10T01:42:40+00:00`
 - Observations: exit=0; 1.07s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-089 — passed
 
@@ -1250,7 +1250,7 @@
 - Evidence refs: none
 - Limitations: none recorded
 
-## EV-097 — passed
+## EV-097 — stale
 
 - Ticket: `TK-007`
 - Acceptance: `AC-041`
@@ -1261,7 +1261,7 @@
 - Timestamp: `2026-12-10T02:09:44+00:00`
 - Observations: exit=0; 1.07s
 - Evidence refs: none
-- Limitations: none recorded
+- Limitations: Evidence invalidated because an input changed.
 
 ## EV-098 — passed
 
@@ -1299,5 +1299,785 @@
 - Tested revision: `local:399f88d8be797d671d940e8cc4982167950e5856b8c3528d3dd1ba57a6614262`
 - Timestamp: `2026-12-10T02:12:57+00:00`
 - Observations: exit=0; 78.11s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-101 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Fix FD-018: assertSafeOut refusal/acceptance tests (mutation-checked: dropping the sep suffix or the guard fails 1-2 tests). Rerun after LF normalization of the test file.
+- Tested revision: `local:54229309f51cf4a9fedad773190bba32137046f0069969b9a6d380e9c0de2ef7`
+- Timestamp: `2026-12-10T23:01:53+00:00`
+- Observations: exit=0; 1.04s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-102 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:b76d51c0d20a1e85eb81f202ddf3e7f342ffa608b97e6cc687aee07769a4dffc`
+- Timestamp: `2026-12-10T23:03:28+00:00`
+- Observations: exit=0; 77.99s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-103 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:6b0bf7556944a8ed0e7b3c1ed5a803db170406ccb56f8c64876206901cea4580`
+- Timestamp: `2026-12-10T23:03:31+00:00`
+- Observations: exit=0; 1.48s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-104 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx tsx C:/Users/gabri/AppData/Local/Temp/claude/s/123475896884/scratchpad/check-golden.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:83ecade9e980dde35f2fdd092d8ac3d2df81c3ecb424d149f1f2e7a8554a79c3`
+- Timestamp: `2026-12-10T23:03:33+00:00`
+- Observations: exit=0; 0.85s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-105 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:6d51329b2bd4e48773608dba0a8707cf0d537f0273ecfc2db1bfb96ff49cfc75`
+- Timestamp: `2026-12-10T23:04:50+00:00`
+- Observations: exit=0; 76.34s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-106 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:eb2121ff8206da05da587a9096e6f0335973e63e05274fc72ca2ac304e9d141a`
+- Timestamp: `2026-12-10T23:05:05+00:00`
+- Observations: exit=0; 13.75s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-107 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:09409464ca728724ac4f2c314edb4595f6fe49148e362b592015bc0595a05ebe`
+- Timestamp: `2026-12-10T23:05:11+00:00`
+- Observations: exit=0; 5.0s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-108 — passed
+
+- Ticket: `TK-015`
+- Acceptance: `AC-039`, `AC-040`
+- Procedure: `npx vitest run packages/core/test/eval.test.ts packages/cli/test/eval.test.ts`
+- Execution: `executed`
+- Environment: OS=Windows-11-10.0.26300-SP0; Python=3.14.2
+- Tested revision: `local:2990aba92136dda28baeae481ecf96780343fd920518621021e8f1043c3c87a5`
+- Timestamp: `2026-12-10T23:05:18+00:00`
+- Observations: exit=0; 1.29s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-109 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:6d51329b2bd4e48773608dba0a8707cf0d537f0273ecfc2db1bfb96ff49cfc75`
+- Timestamp: `2026-12-10T23:05:52+00:00`
+- Observations: exit=0; 76.39s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-110 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:eb2121ff8206da05da587a9096e6f0335973e63e05274fc72ca2ac304e9d141a`
+- Timestamp: `2026-12-10T23:06:07+00:00`
+- Observations: exit=0; 13.76s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-111 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; no network. Re-run after TK-015 touched shared files (core index exports, CLI registry/run, eval dir).
+- Tested revision: `local:09409464ca728724ac4f2c314edb4595f6fe49148e362b592015bc0595a05ebe`
+- Timestamp: `2026-12-10T23:06:13+00:00`
+- Observations: exit=0; 4.96s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-112 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:0d1a45f7d5cd78e98ba37ed626a0be1c7db5248f3f1eb3da0ea4f036db517f2f`
+- Timestamp: `2026-12-10T23:49:01+00:00`
+- Observations: exit=0; 78.02s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-113 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:ab8b0fb56e7f4c5b39ae32085e066f4d42b3ecce33927c96eff168fe24348a7c`
+- Timestamp: `2026-12-10T23:49:40+00:00`
+- Observations: exit=0; 38.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-114 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:f4548d330b83878a5d25c4f0b67885835bc72343f1deaa02db5daa16b7e47798`
+- Timestamp: `2026-12-10T23:50:02+00:00`
+- Observations: exit=0; 1.54s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-115 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:639278a9e2c4150366edeca0d218d2ad1a5fabb8600e907b49daca9ca20950e0`
+- Timestamp: `2026-12-10T23:50:04+00:00`
+- Observations: exit=0; 1.03s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-116 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:337944592d18fb7970a5cbb4451635940f9850fac558e0151da1798300c40e53`
+- Timestamp: `2026-12-10T23:51:21+00:00`
+- Observations: exit=0; 76.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-117 — passed
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:7aafb644dcab0078fac41f7e5995b5b55417827833def8cc8f84e60688d7354a`
+- Timestamp: `2026-12-10T23:52:36+00:00`
+- Observations: exit=0; 73.4s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-118 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:7d3a13eab18f58f8bff14364e23bfa03799682571e103b8f25ed4722fe07c1c3`
+- Timestamp: `2026-12-10T23:53:51+00:00`
+- Observations: exit=0; 74.74s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-119 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:d0af065d7d698a903f05661c5471656f335807d227303e32f917186462bedff9`
+- Timestamp: `2026-12-10T23:54:06+00:00`
+- Observations: exit=0; 13.86s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-120 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:b761c3a664f80a6d8f66388053f416396f610127812e3be8d8680a23a5efd6bc`
+- Timestamp: `2026-12-10T23:54:14+00:00`
+- Observations: exit=0; 6.17s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-121 — passed
+
+- Ticket: `TK-015`
+- Acceptance: `AC-039`, `AC-040`
+- Procedure: `npx vitest run packages/core/test/eval.test.ts packages/cli/test/eval.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:0050603566ffdea2806fe8a81f82ab559b43a41fcb3c8d3d48f487a9373e0390`
+- Timestamp: `2026-12-10T23:54:16+00:00`
+- Observations: exit=0; 1.46s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-122 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`
+- Procedure: `Manual, authorized by the author on 2026-12-10: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Node v25.2.1, real GitHub (gh session)
+- Tested revision: `local:568918e9836017410c4b62253b1ad671a5d75bb40087f30d85c4a5a2036c6aef`
+- Timestamp: `2026-12-11T00:48:55+00:00`
+- Observations: exit=0; 87 s. Existing setup detected, current choices offered as defaults. gh session reused without asking for a token; screen says oh-my-tools only makes read requests; write scopes (gist, repo) noted. Plain-language questions with recommended defaults; config.toml written. Regex scan for ghp_/gho_/ghu_/ghs_/ghr_/github_pat_ in output and config.toml: 0 hits. Sync: 193 repositories (40 own, 153 starred) in 85.1 s; catalog 479 capabilities; 23 API calls (15 GraphQL points); no AI model used. Embeddings model already installed, so --yes asked nothing about the download.
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-123 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:69f71b5ab09eba336739dee80d22fbe95c93410ff3027e5ea1b5230c5db22777`
+- Timestamp: `2026-12-11T00:50:28+00:00`
+- Observations: exit=0; 78.06s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-124 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:ab8b0fb56e7f4c5b39ae32085e066f4d42b3ecce33927c96eff168fe24348a7c`
+- Timestamp: `2026-12-11T00:51:07+00:00`
+- Observations: exit=0; 38.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-125 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:75fe53590367a49c8250fff8cd7350250fb82c6804bad5cd3bc3e66ed0e50d98`
+- Timestamp: `2026-12-11T00:51:10+00:00`
+- Observations: exit=0; 1.58s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-126 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:639278a9e2c4150366edeca0d218d2ad1a5fabb8600e907b49daca9ca20950e0`
+- Timestamp: `2026-12-11T00:51:12+00:00`
+- Observations: exit=0; 1.05s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-127 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx tsx C:/Users/gabri/AppData/Local/Temp/claude/s/123475896884/scratchpad/check-golden.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:83ecade9e980dde35f2fdd092d8ac3d2df81c3ecb424d149f1f2e7a8554a79c3`
+- Timestamp: `2026-12-11T00:51:14+00:00`
+- Observations: exit=0; 0.83s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-128 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:337944592d18fb7970a5cbb4451635940f9850fac558e0151da1798300c40e53`
+- Timestamp: `2026-12-11T00:52:31+00:00`
+- Observations: exit=0; 76.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-129 — passed
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:7aafb644dcab0078fac41f7e5995b5b55417827833def8cc8f84e60688d7354a`
+- Timestamp: `2026-12-11T00:53:46+00:00`
+- Observations: exit=0; 73.43s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-130 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:7d3a13eab18f58f8bff14364e23bfa03799682571e103b8f25ed4722fe07c1c3`
+- Timestamp: `2026-12-11T00:55:01+00:00`
+- Observations: exit=0; 74.64s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-131 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:d0af065d7d698a903f05661c5471656f335807d227303e32f917186462bedff9`
+- Timestamp: `2026-12-11T00:55:16+00:00`
+- Observations: exit=0; 13.79s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-132 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:b761c3a664f80a6d8f66388053f416396f610127812e3be8d8680a23a5efd6bc`
+- Timestamp: `2026-12-11T00:55:23+00:00`
+- Observations: exit=0; 6.05s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-133 — passed
+
+- Ticket: `TK-015`
+- Acceptance: `AC-039`, `AC-040`
+- Procedure: `npx vitest run packages/core/test/eval.test.ts packages/cli/test/eval.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:0050603566ffdea2806fe8a81f82ab559b43a41fcb3c8d3d48f487a9373e0390`
+- Timestamp: `2026-12-11T00:55:26+00:00`
+- Observations: exit=0; 1.39s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-134 — passed
+
+- Ticket: `TK-016`
+- Acceptance: `AC-012`, `AC-013`, `AC-017`
+- Procedure: `npx vitest run packages/core/test/find-hybrid.test.ts packages/core/test/find.test.ts packages/cli/test/init.test.ts`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Node v25.2.1, local; no network in tests.
+- Tested revision: `local:19f3d31eb3b9ce7a534d60b92af1ce73841ad0a9227087e27cba560f368b8728`
+- Timestamp: `2026-12-11T00:55:41+00:00`
+- Observations: exit=0; 6.11s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-135 — passed
+
+- Ticket: `TK-016`
+- Acceptance: `AC-013`
+- Procedure: `npm run eval:local`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1; author golden set (git-ignored, 81 queries) over the real catalog, real blink-multilingual-64M-int8 model
+- Tested revision: `local:f96b458771c154f257315c7dd67f6a93cf0bfefaaf665b01145516f8ea855046`
+- Timestamp: `2026-12-11T00:55:43+00:00`
+- Observations: exit=0; 1.32s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-136 — passed
+
+- Ticket: `TK-017`
+- Acceptance: `AC-042`, `AC-043`
+- Procedure: `npx vitest run packages/cli/test/parity.test.ts packages/core/test/library-errors.test.ts`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Node v25.2.1, local; no network in tests.
+- Tested revision: `local:686812f95350efaeb0867745dfb09102b58be14256ac4ce0703aa6c7175fd982`
+- Timestamp: `2026-12-11T00:55:46+00:00`
+- Observations: exit=0; 1.48s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-137 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:018ff19bf888d50bd8074c574c7c61ef814527ea43309e86c4578bdbb47b83ba`
+- Timestamp: `2026-12-11T01:16:13+00:00`
+- Observations: exit=0; 44.63s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-138 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`, `AC-002`, `AC-046`
+- Procedure: `npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Node v25.2.1; re-run after the client throttling fix (FD-020).
+- Tested revision: `local:c74ac5ddf4f4a12f7ad3aea202d50cf4c8d48de995d42088e973031bc4921ea2`
+- Timestamp: `2026-12-11T01:16:42+00:00`
+- Observations: exit=0; 1.98s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-139 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`
+- Procedure: `Manual, authorized by the author (2026-12-10): npx tsx packages/cli/src/bin.ts auth status with the real gh session on Windows (one GET /user)`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1, real GitHub
+- Tested revision: `local:5022d19d3dd8bfaecd0ad73298e9c59f2cd28afd1064b3f1ae521676bdf45808`
+- Timestamp: `2026-12-11T01:16:49+00:00`
+- Observations: exit=0. Account VIDORETTO via gh session; read-only statement shown; write scopes (gist, repo) warned with read-only token instructions. Token regex scan of output: 0 hits.
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-140 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `npx tsx scripts/spikes/s1-github-cost.ts --out docs/spikes/S1-github-sync.md`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1, real GitHub API (author account, read-only), authorized; re-run after client throttling fix FD-020/FD-013
+- Tested revision: `local:ee58dc9bbdd558939f740a44f491a31e8b59ee5310f0d348be3340017e8d7f66`
+- Timestamp: `2026-12-11T01:19:19+00:00`
+- Observations: exit=0; 143.76s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-141 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `python -c "import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)"`
+- Execution: `executed`
+- Environment: Windows 11 Pro; re-run after S1 re-measurement 2026-12-10
+- Tested revision: `local:6f0ced0db43a8eaec7404e6ddb6239f0c7abc0b987010e1b50465b1c4941f406`
+- Timestamp: `2026-12-11T01:19:31+00:00`
+- Observations: exit=0; 0.13s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-142 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:5f958f44f5828e95177e052a69fb84218e8187d5c460c2734283eaac7e624c3d`
+- Timestamp: `2026-12-11T01:19:41+00:00`
+- Observations: exit=0; 8.9s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-143 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx vitest run packages/core/test/golden.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:a7dcc873a40fd9da61b683595f20cde129fb70d6c76f1817fec658bbff928e46`
+- Timestamp: `2026-12-11T01:19:43+00:00`
+- Observations: exit=0; 1.13s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-144 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-041`
+- Procedure: `npx tsx C:/Users/gabri/AppData/Local/Temp/claude/s/123475896884/scratchpad/check-golden.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:72ab05ca0a4b0f8666a23b5bd5ca20624b9ffffe3b78b129e7a9829ef452e42d`
+- Timestamp: `2026-12-11T01:19:45+00:00`
+- Observations: exit=0; 0.83s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-145 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-020`, `AC-021`, `AC-022`, `AC-023`, `AC-024`, `AC-026`, `AC-027`, `AC-031`, `AC-032`
+- Procedure: `npx vitest run packages/core/test/sync-incremental.test.ts packages/cli/test/status.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:e442c09e1ad1709d0572b71ba429a01e780b41aeada64deb17a744bd3cfd7bc5`
+- Timestamp: `2026-12-11T01:20:01+00:00`
+- Observations: exit=0; 14.12s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-146 — passed
+
+- Ticket: `TK-009`
+- Acceptance: `AC-009`, `AC-010`, `AC-025`, `AC-044`
+- Procedure: `npx vitest run packages/core/test/extract packages/core/test/sync-t2.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:bbd1af2521e8b4abe4f4a3b9e21fd2c6c91d0672069f5d403ac7fe6cb625f00e`
+- Timestamp: `2026-12-11T01:20:14+00:00`
+- Observations: exit=0; 12.55s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-147 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-028`, `AC-029`, `AC-030`
+- Procedure: `npx vitest run packages/core/test/sync-ratelimit.test.ts packages/cli/test/sync-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:cacd50d857a0887e68b2d10e65d43fe81bc65398dd8ccf79e350d3079e0a0141`
+- Timestamp: `2026-12-11T01:20:58+00:00`
+- Observations: exit=0; 42.89s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-148 — passed
+
+- Ticket: `TK-011`
+- Acceptance: `AC-033`, `AC-034`, `AC-035`
+- Procedure: `npx vitest run packages/core/test/show.test.ts packages/cli/test/show.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:deb8a809489a307b7c488097db4fdd483ef0d5be260889913c802cd5735f1a34`
+- Timestamp: `2026-12-11T01:21:03+00:00`
+- Observations: exit=0; 3.32s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-149 — passed
+
+- Ticket: `TK-005`
+- Acceptance: `AC-036`, `AC-037`, `AC-038`
+- Procedure: `npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:48eccfbd8381fff1dad4a4165524168e6f0d526a7b7a36b25f0e9d2b2723206c`
+- Timestamp: `2026-12-11T01:21:23+00:00`
+- Observations: exit=0; 8.91s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-150 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-012`, `AC-014`, `AC-015`, `AC-016`, `AC-018`, `AC-019`, `AC-037`
+- Procedure: `npx vitest run packages/core/test/find.test.ts packages/cli/test/find.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:173cd1ded31cd9468895e781f7543825e40c553421507b19021b8752ddad7b1d`
+- Timestamp: `2026-12-11T01:21:26+00:00`
+- Observations: exit=0; 1.63s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-151 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`, `AC-004`, `AC-005`, `AC-006`
+- Procedure: `npx vitest run packages/cli/test/init.test.ts packages/cli/test/config.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:ac360f0d7c97248f74b9cb48cb373d04376cb768bc0c2bd530950ffae0b1e11e`
+- Timestamp: `2026-12-11T01:21:31+00:00`
+- Observations: exit=0; 3.4s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-152 — passed
+
+- Ticket: `TK-015`
+- Acceptance: `AC-039`, `AC-040`
+- Procedure: `npx vitest run packages/core/test/eval.test.ts packages/cli/test/eval.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:0050603566ffdea2806fe8a81f82ab559b43a41fcb3c8d3d48f487a9373e0390`
+- Timestamp: `2026-12-11T01:21:33+00:00`
+- Observations: exit=0; 1.42s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-153 — passed
+
+- Ticket: `TK-013`
+- Acceptance: `AC-001`, `AC-003`
+- Procedure: `Manual, authorized by the author on 2026-12-10: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync (re-run after FD-024 helper extraction)`
+- Execution: `executed`
+- Environment: Windows 11 Pro 10.0.26300, Node v25.2.1, real GitHub (gh session)
+- Tested revision: `local:b283ce6d0b4b7a28b6273c002ec5ffe2b78be5425072a568fecbfa21a9edc8b7`
+- Timestamp: `2026-12-11T01:21:49+00:00`
+- Observations: exit=0; 2 s. Existing setup detected, defaults offered; gh session reused without asking for a token; read-only statement and write-scope note shown; plain-language questions with recommended defaults; config.toml written. Token regex scan of output and config.toml: 0 hits. Sync: nothing changed (0.6 s), 479 capabilities, 1 API call (1 GraphQL point), no AI model. Model already installed: --yes asked nothing about the download.
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-154 — passed
+
+- Ticket: `TK-016`
+- Acceptance: `AC-012`, `AC-013`, `AC-017`
+- Procedure: `npx vitest run packages/core/test/find-hybrid.test.ts packages/core/test/find.test.ts packages/cli/test/init.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:98df1e40e034315f9967f5d5ff5ce124036455a7c744d012513ddffbe0bfd2bf`
+- Timestamp: `2026-12-11T01:21:54+00:00`
+- Observations: exit=0; 3.43s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-155 — passed
+
+- Ticket: `TK-016`
+- Acceptance: `AC-013`
+- Procedure: `npm run eval:local`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:d4ca901b2c8d616ff27bdb503c1be25bfa448ff8298735ecb8b4eedbc4616c51`
+- Timestamp: `2026-12-11T01:21:56+00:00`
+- Observations: exit=0; 1.36s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-156 — passed
+
+- Ticket: `TK-017`
+- Acceptance: `AC-042`, `AC-043`
+- Procedure: `npx vitest run packages/cli/test/parity.test.ts packages/core/test/library-errors.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:686812f95350efaeb0867745dfb09102b58be14256ac4ce0703aa6c7175fd982`
+- Timestamp: `2026-12-11T01:21:59+00:00`
+- Observations: exit=0; 1.51s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-157 — partial
+
+- Ticket: `TK-017`
+- Acceptance: `AC-042`, `AC-043`
+- Procedure: `npm run bench`
+- Execution: `executed`
+- Environment: AMD Ryzen 7 7800X3D, 31 GiB, Windows 11 Pro, Node v25.2.1; synthetic 2k repos / 5k capabilities, shipped client (throttling fix FD-020)
+- Tested revision: `local:86eac5ce6308f9c82e81cb173ab44581df011c96250871dc87739c36c36f147c`
+- Timestamp: `2026-12-11T01:25:02+00:00`
+- Observations: exit=0; 175.31s
+- Evidence refs: none
+- Limitations: Observed inputs changed during execution; rerun against stable inputs
+
+## EV-158 — passed
+
+- Ticket: `TK-017`
+- Acceptance: `AC-042`, `AC-043`
+- Procedure: `npm run bench`
+- Execution: `executed`
+- Environment: AMD Ryzen 7 7800X3D, 31 GiB, Windows 11 Pro, Node v25.2.1; synthetic 2k repos / 5k capabilities, shipped client (throttling fix FD-020). Report regenerated at docs/spikes/bench-F1.md.
+- Tested revision: `local:92f85591c21980c49fbabb83253abb2029264da12a40e47c6232cccf8ef53f5d`
+- Timestamp: `2026-12-11T01:28:06+00:00`
+- Observations: exit=0; 176.38s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-159 — passed
+
+- Ticket: `TK-017`
+- Acceptance: `AC-042`, `AC-043`
+- Procedure: `npx vitest run packages/cli/test/parity.test.ts packages/core/test/library-errors.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:686812f95350efaeb0867745dfb09102b58be14256ac4ce0703aa6c7175fd982`
+- Timestamp: `2026-12-11T01:28:09+00:00`
+- Observations: exit=0; 1.6s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-160 — passed
+
+- Ticket: `TK-017`
+- Acceptance: `AC-042`, `AC-043`
+- Procedure: `npm run bench`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:92f85591c21980c49fbabb83253abb2029264da12a40e47c6232cccf8ef53f5d`
+- Timestamp: `2026-12-11T01:31:07+00:00`
+- Observations: exit=0; 176.6s
 - Evidence refs: none
 - Limitations: none recorded

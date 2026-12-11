@@ -2,12 +2,12 @@
 
 <!-- GENERATED: hybrid tickets are the canonical source. Edit the ticket, then render again. -->
 
-## [ ] TK-001 — TK-001 — Esqueleto do monorepo e catálogo vazio
-Status: `verified` | Bloqueado por: nenhum
+## [x] TK-001 — TK-001 — Esqueleto do monorepo e catálogo vazio
+Status: `done` | Bloqueado por: nenhum
 
 Execução recomendada — Luna/Haiku · medium · direct — Esqueleto com padrões conhecidos (npm workspaces, TS, vitest) e um aceite observável simples; as decisões de stack já estão no plano.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
 ## [x] TK-003 — TK-003 — Credenciais e cliente GitHub somente leitura
 Status: `done` | Bloqueado por: TK-001
@@ -72,12 +72,12 @@ Execução recomendada — Sol/Opus · medium · direct — Concorrência entre 
 
 - [x] executar a sequência canônica do ticket
 
-## [ ] TK-015 — TK-015 — `omt eval` e golden set de exemplo
-Status: `ready` | Bloqueado por: TK-006, TK-007
+## [x] TK-015 — TK-015 — `omt eval` e golden set de exemplo
+Status: `done` | Bloqueado por: TK-006, TK-007
 
 Execução recomendada — Luna/Haiku · medium · direct — Métricas padrão (Recall@5, MRR, precisão de silêncio) com valores calculáveis à mão sobre um golden set fictício pequeno.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
 ## [x] TK-011 — TK-011 — `omt show` em três níveis com evidência
 Status: `done` | Bloqueado por: TK-009
@@ -107,19 +107,19 @@ Execução recomendada — Luna/Haiku · medium · direct — A Interface Source
 
 - [x] executar a sequência canônica do ticket
 
-## [ ] TK-016 — TK-016 — Spike S3, índice vetorial multilíngue e busca híbrida
-Status: `ready` | Bloqueado por: TK-007, TK-013, TK-015
+## [x] TK-016 — TK-016 — Spike S3, índice vetorial multilíngue e busca híbrida
+Status: `done` | Bloqueado por: TK-007, TK-013, TK-015
 
 Execução recomendada — Sol/Opus · high · new_session — Decisão com várias alternativas credíveis (estático, ONNX, só lexical) e retrabalho caro; precisa comparar medições e reconciliar latência, tamanho e Recall antes de implementar.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
-## [ ] TK-017 — TK-017 — Paridade biblioteca × CLI, erros tipados e bench de escala
-Status: `ready` | Bloqueado por: TK-010, TK-016
+## [x] TK-017 — TK-017 — Paridade biblioteca × CLI, erros tipados e bench de escala
+Status: `done` | Bloqueado por: TK-010, TK-016
 
 Execução recomendada — Terra/Sonnet · medium · direct — Paridade e erros são testes diretos; o bench exige gerar 2 mil repositórios sintéticos e medir com cuidado para decidir o ADR-003.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
 
 ## [ ] TK-018 — TK-018 — Fechamento do F1: critério de saída
 Status: `ready` | Bloqueado por: TK-011, TK-012, TK-013, TK-014, TK-017

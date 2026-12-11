@@ -51,15 +51,28 @@ describe("catalog.find — relevance (US-003)", () => {
     expect(result.items).toEqual([]);
   });
 
+  it("FD-021: a goal whose rare words match nothing stays silent, even if one common word matches", async () => {
+    const result = await catalog.find({ goal: "receita de bolo de cenoura em json" });
+    expect(result).toEqual({ mode: "lexical", items: [] });
+  });
+
+  it("FD-021: one common word out of three is not enough", async () => {
+    // "asciinema" and "player" appear in no card; "terminal" is in three summaries.
+    const result = await catalog.find({ goal: "asciinema player terminal" });
+    expect(result.items).toEqual([]);
+  });
+
   it("a goal made only of stopwords finds nothing instead of everything", async () => {
     expect((await catalog.find({ goal: "the of and de para" })).items).toEqual([]);
   });
 
   it("AC-018: a highly relevant star ranks above a barely relevant toolkit item", async () => {
-    const result = await catalog.find({ goal: "merge pdf files" });
+    // FD-021: the toolkit's notes-hub, which mentions merging PDFs only in its README, is now
+    // below the coverage floor; pdf-extract ("pdf" in its name, x1.4) is the barely relevant toolkit item.
+    const result = await catalog.find({ goal: "pdf merge" });
     const order = ids(result.items);
     const star = order.indexOf("gh:paper/pdf-merge#");
-    const toolkit = order.indexOf("gh:ana/toolkit#tools/notes-hub");
+    const toolkit = order.indexOf("gh:ana/toolkit#tools/pdf-extract");
     expect(star).toBe(0);
     expect(toolkit).toBeGreaterThan(star);
   });
@@ -155,9 +168,9 @@ describe("lexical index upkeep", () => {
       db.exec(`DROP TRIGGER capabilities_fts_insert; DROP TRIGGER capabilities_fts_delete;
                DROP TRIGGER capabilities_fts_update_old; DROP TRIGGER capabilities_fts_update_new;
                DROP TABLE fts_capabilities; DROP VIEW capability_search;
-               DROP TABLE capability_aliases; ALTER TABLE sync_state DROP COLUMN hint; ALTER TABLE sync_state DROP COLUMN last_full;
+               DROP TABLE capability_aliases; DROP TABLE vectors; ALTER TABLE sync_state DROP COLUMN hint; ALTER TABLE sync_state DROP COLUMN last_full;
                ALTER TABLE repositories DROP COLUMN t2_version; ALTER TABLE repositories DROP COLUMN t2_oid; ALTER TABLE repositories DROP COLUMN tree_etag;
-               DELETE FROM schema_migrations WHERE name LIKE '003%' OR name LIKE '004%' OR name LIKE '005%' OR name LIKE '006%';
+               DELETE FROM schema_migrations WHERE name LIKE '003%' OR name LIKE '004%' OR name LIKE '005%' OR name LIKE '006%' OR name LIKE '007%';
                UPDATE meta SET value = '2' WHERE key = 'schema_version';`);
     } finally {
       db.close();

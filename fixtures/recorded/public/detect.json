@@ -2,7 +2,7 @@
   "viewer": {
     "login": "fixture-user",
     "starredRepositories": {
-      "totalCount": 154,
+      "totalCount": 153,
       "edges": [
         {
           "starredAt": "2026-12-09T14:51:47Z",
@@ -23,9 +23,9 @@
   },
   "rateLimit": {
     "cost": 1,
-    "remaining": 4998,
-    "resetAt": "2026-12-10T02:38:35Z",
+    "remaining": 4966,
+    "resetAt": "2026-12-11T02:11:07Z",
     "limit": 5000,
-    "used": 2
+    "used": 34
   }
 }

@@ -41,6 +41,24 @@ function isProse(block: string): boolean {
   return /[A-Za-zÀ-ÿ]{3}/.test(line);
 }
 
+/** Words that only point somewhere ("back to the catalog", "index", "next"); they carry no description. */
+const NAVIGATION_WORDS = /\b(voltar|volta|back|home|início|inicio|índice|indice|index|catálogo|catalogo|catalog|anterior|próximo|proximo|previous|next|up|top|topo|to|the|ao|à|ao|da|de|do|para|área|area|readme|menu|docs?|documentação|documentation)\b/gi;
+
+/**
+ * True for a paragraph that is only links, images, badges or navigation: once link and image
+ * markup, bare URLs, HTML tags, arrows and punctuation (and navigation words) are removed,
+ * no word is left. Such a paragraph is not a description of the capability.
+ */
+export function isNavigationOnly(block: string): boolean {
+  const rest = block
+    .replace(/!?\[[^\]]*\]\([^)]*\)/g, " ") // images and inline links
+    .replace(/!?\[[^\]]*\]\[[^\]]*\]/g, " ") // reference links
+    .replace(/<[^>]*>/g, " ") // HTML (badges as <img>, <a>)
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(NAVIGATION_WORDS, " ");
+  return !/[\p{L}]{2}/u.test(rest);
+}
+
 export function summarizeReadme(text: string): ReadmeSummary {
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
   let title: string | null = null;
@@ -54,7 +72,7 @@ export function summarizeReadme(text: string): ReadmeSummary {
   const flushParagraph = () => {
     if (firstParagraph === null && current === null && paragraph.length > 0) {
       const block = paragraph.join(" ");
-      if (isProse(block)) firstParagraph = clip(block, PARAGRAPH_MAX);
+      if (isProse(block) && !isNavigationOnly(block)) firstParagraph = clip(block, PARAGRAPH_MAX);
     }
     paragraph = [];
   };

@@ -1,0 +1,40 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-046"
+  ],
+  "check_id": "tk003-tests",
+  "cwd": ".",
+  "duration_s": 1.98,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1; re-run after the client throttling fix (FD-020).",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-138",
+  "input_fingerprints": {
+    "packages/cli/src/commands/auth.ts": "169d87eb5f4df16be59b794bcf88eab2a650253b597ec1336fca2fe110b24f65",
+    "packages/cli/test/auth.test.ts": "5aa922f60ca356e5292896c1271dd462f4cc62729cc21f24047c0357a22a71ff",
+    "packages/core/src/sources/credentials.ts": "e044da3dde0d3da92036a0dcdd8672b6f9689a9e3657a2ea42388d6e82559d70",
+    "packages/source-github": "6d1f5c1bbb845d786f0b47c2a6199b8f22ee68df45550043ba79d91133a4735e",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/core/src/sources/credentials.ts",
+    "packages/source-github",
+    "packages/cli/src/commands/auth.ts",
+    "packages/cli/test/auth.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 1.98s",
+  "output_sha256": "438e1565666ba7a7592b5d7ee10b3465eea41bc4f2e60094c43d5b5f4dbf1f5e",
+  "procedure": "npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts",
+  "result": "passed",
+  "tested_revision": "local:c74ac5ddf4f4a12f7ad3aea202d50cf4c8d48de995d42088e973031bc4921ea2",
+  "ticket": "TK-003",
+  "timestamp": "2026-12-11T01:16:42+00:00"
+}

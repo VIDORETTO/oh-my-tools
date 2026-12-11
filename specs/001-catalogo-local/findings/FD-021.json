@@ -1,0 +1,23 @@
+{
+  "area": "packages/core/src/index/search.ts",
+  "consequence": "Quem recusa o download recebe resultados para perguntas sem resposta. Precisa de um piso independente do tamanho (ex.: cobertura de termos, como no híbrido) decidido pela planejadora.",
+  "created_at": "2026-12-11T00:56:00+00:00",
+  "dedupe_key": "001-catalogo-local|spec|calibration|packages/core/src/index/search.ts|FR-019",
+  "effort": "001-catalogo-local",
+  "evidence_location": "docs/spikes/S3-embeddings.md",
+  "fix_ticket": null,
+  "gap_type": "calibration",
+  "id": "FD-021",
+  "origin": "spec",
+  "severity": "major",
+  "source_ref": "FR-019",
+  "state": "resolved",
+  "summary": "Modo só lexical (sem modelo de embeddings, ou recusado no omt init) tem precisão de silêncio 0,167 no golden do autor: o piso bm25 = 1 deixa passar quase tudo. Piso 10 daria 0,792, mas bm25 varia com o tamanho do catálogo e quebra 14 testes no catálogo fictício.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "Modo lexical usa piso de cobertura ponderada por IDF (LEXICAL_COVERAGE 0,25) em nome/resumo/tópicos, independente do tamanho do catálogo: silêncio 0,167 -> 0,750 com Recall@5 mantido (0,772 na cópia S3). H-006 (0,90) só no híbrido (0,958); lexical documentado como modo reduzido no ADR-015.",
+  "resolution_evidence": [
+    "EV-150",
+    "EV-154",
+    "EV-155"
+  ]
+}

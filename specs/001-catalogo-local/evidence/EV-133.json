@@ -1,0 +1,41 @@
+{
+  "acceptance_refs": [
+    "AC-039",
+    "AC-040"
+  ],
+  "check_id": "tk015-eval",
+  "cwd": ".",
+  "duration_s": 1.39,
+  "environment": "Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-133",
+  "input_fingerprints": {
+    "eval/golden.example.toml": "83e2f3ca9991433d49fb703c8d6425814bfd1696820b4a1d4586962f86bee7e3",
+    "packages/cli/src/commands/eval.ts": "33b00fe3dc349a47d3aa4fe96975692b48e7669e1c7bcf92a43207384f40f195",
+    "packages/cli/test/eval.test.ts": "b7d4e080e77f63237111a3f1f73d690351d0799cd2e9198c1cabcb53f7c59c9e",
+    "packages/core/src/eval": "8ccbc07fb4a88c648b5de79c1402a96c11de8093e38f1c416e03b2a85a71c550",
+    "packages/core/test/eval.test.ts": "32f9cd0dc8c18f4f8da714af98e335d4219b40911589dcc764ab35384771cc77",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/core/src/eval",
+    "packages/cli/src/commands/eval.ts",
+    "eval/golden.example.toml",
+    "packages/core/test/eval.test.ts",
+    "packages/cli/test/eval.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 1.39s",
+  "output_sha256": "ed288d53d0e1e8ccca976ffce10c216faf50e10a3fe29bd2f80996796fa4959d",
+  "procedure": "npx vitest run packages/core/test/eval.test.ts packages/cli/test/eval.test.ts",
+  "result": "passed",
+  "tested_revision": "local:0050603566ffdea2806fe8a81f82ab559b43a41fcb3c8d3d48f487a9373e0390",
+  "ticket": "TK-015",
+  "timestamp": "2026-12-11T00:55:26+00:00"
+}

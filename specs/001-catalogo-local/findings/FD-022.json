@@ -1,0 +1,21 @@
+{
+  "area": "packages/core/package.json",
+  "consequence": "Ao publicar no npm, a busca híbrida nunca ligaria.",
+  "created_at": "2026-12-11T00:56:00+00:00",
+  "dedupe_key": "001-catalogo-local|standards|packaging|packages/core/package.json|",
+  "effort": "001-catalogo-local",
+  "evidence_location": "",
+  "fix_ticket": null,
+  "gap_type": "packaging",
+  "id": "FD-022",
+  "origin": "standards",
+  "severity": "minor",
+  "source_ref": "",
+  "state": "resolved",
+  "summary": "O núcleo importa @oh-my-tools/embeddings dinamicamente, mas não o declara como optionalDependency/peerDependency; funciona no workspace, não num pacote publicado.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "core declara @oh-my-tools/embeddings como peerDependency opcional; a CLI depende dele, então a instalação normal tem a busca híbrida (o download do modelo segue com consentimento).",
+  "resolution_evidence": [
+    "EV-137"
+  ]
+}

@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -38,14 +38,33 @@ async function omt(argv: string[], deps: Partial<CliDeps>) {
   let out = "";
   let err = "";
   const io = { stdout: { write: (c: string) => ((out += c), true) }, stderr: { write: (c: string) => ((err += c), true) } };
-  const code = await run(argv, io, { env: { OMT_DATA_DIR: dataDir }, ...deps });
+  // The search model counts as installed unless a test says otherwise: nothing is ever downloaded here.
+  const code = await run(argv, io, { env: { OMT_DATA_DIR: dataDir }, models: fakeModels({ installed: true }), ...deps });
   return { code, out, err };
 }
 
-async function init(answers: readonly ScriptedAnswer[], github: CliDeps["github"]) {
+async function init(answers: readonly ScriptedAnswer[], github: CliDeps["github"], extra: Partial<CliDeps> = {}) {
   const prompter = scriptedPrompter(answers);
-  const result = await omt(["init"], { prompter, github: { keyring: memoryKeyring(), ...github } });
+  const result = await omt(["init"], { prompter, github: { keyring: memoryKeyring(), ...github }, ...extra });
   return { ...result, prompter };
+}
+
+/** Stand-in for the optional embeddings package: reports the model and records downloads. */
+function fakeModels(state: { installed: boolean; fail?: boolean }) {
+  return {
+    info: vi.fn(async () => ({
+      name: "blink-multilingual-64M-int8",
+      origin: "https://huggingface.co/minishlab/blink-multilingual-64M-int8",
+      license: "MIT",
+      bytes: 75_647_974,
+      installed: state.installed,
+    })),
+    download: vi.fn(async (onProgress?: (received: number, total: number) => void) => {
+      if (state.fail) throw new Error("connection reset");
+      onProgress?.(75_647_974, 75_647_974);
+      state.installed = true;
+    }),
+  };
 }
 
 /** Every file in the data dir, as text. */
@@ -156,5 +175,69 @@ describe("omt init (US-001)", () => {
     expect(out).toContain("gh auth login");
     expect(out).not.toContain("Read your repositories now?");
     expect(loadConfig(join(dataDir, "config.toml"))).toEqual({ sources: { owned: true, starred: true }, toolkits: [], forks: { countAsOwned: "when_ahead" } });
+  });
+});
+
+describe("omt init — search model download (OT-012, FR-017)", () => {
+  // read-only sign-in: sources, toolkits, forks, [search model], first sync.
+  const signedIn = { exec: ghWithToken, fetch: userFetch("read:org") };
+
+  it("asks before downloading, showing size and origin, recommends yes; yes downloads once", async () => {
+    const models = fakeModels({ installed: false });
+    const { code, prompter } = await init([DEFAULT, DEFAULT, DEFAULT, DEFAULT, false], signedIn, { models });
+    expect(code).toBe(0);
+    const question = prompter.questions[3]!;
+    expect(question.kind).toBe("confirm");
+    expect(question.initial).toBe(true);
+    expect(question.message).toContain("76 MB");
+    expect(question.message).toContain("https://huggingface.co/minishlab/blink-multilingual-64M-int8");
+    expect(question.message).toMatch(/recommended/);
+    expect(models.download).toHaveBeenCalledTimes(1);
+    expect(prompter.transcript.join("\n")).toMatch(/search model is ready/i);
+  });
+
+  it("declining downloads nothing, says search uses words only, and keeps the setting untouched", async () => {
+    const models = fakeModels({ installed: false });
+    const { code, prompter } = await init([DEFAULT, DEFAULT, DEFAULT, false, false], signedIn, { models });
+    expect(code).toBe(0);
+    expect(models.download).not.toHaveBeenCalled();
+    expect(prompter.transcript.join("\n")).toMatch(/words only/i);
+    expect(loadConfig(join(dataDir, "config.toml"))?.index).toBeUndefined();
+  });
+
+  it("does not ask when the model is already installed or the embeddings package is missing", async () => {
+    const installed = await init([DEFAULT, DEFAULT, DEFAULT, false], signedIn, { models: fakeModels({ installed: true }) });
+    expect(installed.prompter.questions.map((q) => q.kind)).toEqual(["multiselect", "text", "select", "confirm"]);
+
+    const missing = { info: vi.fn(async () => null), download: vi.fn() };
+    const absent = await init([DEFAULT, DEFAULT, DEFAULT, false], signedIn, { models: missing });
+    expect(absent.code).toBe(0);
+    expect(absent.prompter.questions.map((q) => q.kind)).toEqual(["multiselect", "text", "select", "confirm"]);
+    expect(missing.download).not.toHaveBeenCalled();
+  });
+
+  it("does not ask when vectors are turned off in config.toml", async () => {
+    writeFileSync(join(dataDir, "config.toml"), "[index]\nvectors = false\n");
+    const models = fakeModels({ installed: false });
+    const { prompter } = await init([DEFAULT, DEFAULT, DEFAULT, false], signedIn, { models });
+    expect(prompter.questions.map((q) => q.kind)).toEqual(["multiselect", "text", "select", "confirm"]);
+    expect(loadConfig(join(dataDir, "config.toml"))?.index).toEqual({ vectors: false });
+  });
+
+  it("a failed download is explained and the setup still finishes, with search by words", async () => {
+    const models = fakeModels({ installed: false, fail: true });
+    const { code, err, prompter } = await init([DEFAULT, DEFAULT, DEFAULT, DEFAULT, false], signedIn, { models });
+    expect(code).toBe(0);
+    expect(err).toBe("");
+    expect(prompter.transcript.join("\n")).toMatch(/could not download.*connection reset/i);
+  });
+
+  it("--yes never downloads: consent needs a person, so it says how to get the model later", async () => {
+    const models = fakeModels({ installed: false });
+    const { code, out } = await omt(["init", "--yes"], { github: { exec: ghMissing, keyring: memoryKeyring() }, models });
+    expect(code).toBe(0);
+    expect(models.download).not.toHaveBeenCalled();
+    expect(out).toMatch(/omt init/);
+    expect(out).toMatch(/words only/i);
   });
 });

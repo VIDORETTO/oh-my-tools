@@ -4,8 +4,7 @@ import { createGitHubClient } from "../src/client.ts";
 import { DETECT_CHANGES_QUERY, RECONCILE_OWNED_QUERY, RECONCILE_STARRED_QUERY, TREE_PARAMS, TREE_ROUTE, buildReadFilesQuery, COMPARE_ROUTE } from "../src/queries/index.ts";
 import { FakeGitHub } from "./fake-github.ts";
 
-// The throttling plugin spaces GraphQL calls at least 1 s apart, the fake included.
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 15_000 });
 
 /**
  * Oracle: real GitHub answers recorded in spike S1 (public repositories only).
