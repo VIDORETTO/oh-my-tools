@@ -1,0 +1,42 @@
+name: Release
+
+# Publishes the @oh-my-tools/* packages to npm when a version tag (v0.2.0, ...) is pushed.
+# Uses npm Trusted Publishing (OIDC): no npm token is stored in the repository.
+# One-time setup on npmjs.com, for each package: Settings > Trusted Publisher > GitHub Actions,
+# repository VIDORETTO/oh-my-tools, workflow file release.yml.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # required for npm Trusted Publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm run check
+      - name: Check that the tag matches the package versions
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for p in embeddings core harness mcp source-github cli; do
+            v=$(node -p "require('./packages/$p/package.json').version")
+            if [ "$v" != "$tag" ]; then echo "packages/$p is $v, tag is $tag"; exit 1; fi
+          done
+      - run: npm run pack:check
+      # Dependency order: each package is published before the packages that depend on it.
+      - name: Publish
+        run: |
+          for p in embeddings core harness mcp source-github cli; do
+            npm publish -w "packages/$p"
+          done
