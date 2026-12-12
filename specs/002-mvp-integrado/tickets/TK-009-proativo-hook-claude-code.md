@@ -1,21 +1,25 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-009
 effort: 002-mvp-integrado
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-005, TK-006]
-requirement_refs: [FR-018, FR-019]
-acceptance_refs: [AC-025, AC-026, AC-027]
+status: done
+ticket_revision: 4
+requires: ["TK-005", "TK-006"]
+requirement_refs: ["FR-018", "FR-019"]
+acceptance_refs: ["AC-025", "AC-026", "AC-027"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/cli/src/hook.ts, packages/cli/test/hook.test.ts, packages/core/src/recommend/gate.ts, packages/harness/src/adapters/claude-code.ts, docs/spikes/S4-hook-latency.md]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Latência e fail-open com processo real no Windows, gating com cooldown e texto injetado sem tom imperativo (R1); é a fatia cortável do F2."}
+owned_areas: ["packages/cli/src/hook.ts", "packages/cli/test/hook.test.ts", "packages/core/src/recommend/gate.ts", "packages/harness/src/adapters/claude-code.ts", "docs/spikes/S4-hook-latency.md"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Latência e fail-open com processo real no Windows, gating com cooldown e texto injetado sem tom imperativo (R1); é a fatia cortável do F2."}
+last_update: Reviewed by coordinator; exec-form hook matches R1 docs; p95 212 ms.
 ---
+
+
+
 
 # TK-009 — Modo proativo opcional: hook do Claude Code com gating
 

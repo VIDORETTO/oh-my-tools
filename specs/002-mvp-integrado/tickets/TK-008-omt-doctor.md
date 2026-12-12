@@ -5,7 +5,7 @@ id: TK-008
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 4
+ticket_revision: 6
 requires: ["TK-002", "TK-005"]
 requirement_refs: ["FR-017"]
 acceptance_refs: ["AC-024"]
@@ -16,8 +16,10 @@ shared_resources: ["cli-registry"]
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Agrega verificações já disponíveis (status, auth, modelo, adaptadores.verify, handshake real) em linguagem simples; comportamento direto."}
-last_update: "Reviewed by coordinator (round 3 integrated: 570 tests)."
+last_update: Regression re-run after later F2 tickets; changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

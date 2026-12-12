@@ -1,6 +1,6 @@
 import { Command, CommanderError } from "commander";
 import { createCatalog, isOmtError, type Catalog } from "@oh-my-tools/core";
-import type { ExecFn as HarnessExecFn, HarnessFs, McpCommand } from "@oh-my-tools/harness";
+import type { ExecFn as HarnessExecFn, HarnessFs, McpCommand, ProactivitySeam } from "@oh-my-tools/harness";
 import type { ExecFn, KeyringStore } from "@oh-my-tools/source-github/credentials";
 import { commands, type CommandContext } from "./commands/registry.ts";
 import type { SearchModelInstaller } from "./commands/init.ts";
@@ -24,6 +24,10 @@ export interface HarnessDeps {
   mcp?: McpCommand;
   /** Text of the skill to install. */
   skill?: string;
+  /** How Claude Code must launch the proactive hook (`--proactive`). */
+  hook?: McpCommand;
+  /** The proactivity preference behind `--proactive`; the core preference store by default. */
+  proactivity?: ProactivitySeam;
 }
 
 export interface CliDeps {

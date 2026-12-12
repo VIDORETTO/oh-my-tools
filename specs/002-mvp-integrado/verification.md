@@ -183,3 +183,120 @@
 - Observations: exit=0; 4.91s
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-015 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-018`
+- Procedure: `npx vitest run packages/core/test/audit.test.ts packages/core/test/project.test.ts packages/core/test/format.test.ts packages/cli/test/find.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:da12895d890f89c6fa3f7189a97f74e775b63fa870f45675eb4b06af3c848f01`
+- Timestamp: `2026-12-12T13:01:13+00:00`
+- Observations: exit=0; 8.83s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-016 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-001`, `AC-002`, `AC-003`, `AC-004`, `AC-005`
+- Procedure: `npx vitest run packages/mcp/test packages/cli/test/mcp-process.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:e47fe674a7239f0f7a287f52e5995ccf05f77665251a7d1de47810357639f3fc`
+- Timestamp: `2026-12-12T13:01:17+00:00`
+- Observations: exit=0; 2.92s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-017 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-006`, `AC-007`, `AC-008`, `AC-009`, `AC-010`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/preferences.test.ts packages/core/test/rerank.test.ts packages/cli/test/prefs.test.ts packages/core/test/find.test.ts packages/cli/test/parity.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:53850e6e2e1d2cd9fa378a6bf07d468611db306f8391936fce738cc456df5714`
+- Timestamp: `2026-12-12T13:01:20+00:00`
+- Observations: exit=0; 2.49s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-018 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-012`, `AC-013`, `AC-014`
+- Procedure: `npx vitest run packages/core/test/feedback.test.ts packages/cli/test/note.test.ts packages/core/test/find.test.ts packages/core/test/find-hybrid.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:7b200be6a5e5537727a6388d3177c81e008fd584bf54324b80d865ce6bb24662`
+- Timestamp: `2026-12-12T13:01:23+00:00`
+- Observations: exit=0; 1.85s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-019 — passed
+
+- Ticket: `TK-005`
+- Acceptance: `AC-019`, `AC-020`, `AC-021`, `AC-022`, `AC-023`
+- Procedure: `npx vitest run packages/harness/test packages/cli/test/install.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:77751877a4ac96137bb06267de1104acdd72bea03c86bc63acd7883075ddded7`
+- Timestamp: `2026-12-12T13:01:25+00:00`
+- Observations: exit=0; 1.51s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-020 — passed
+
+- Ticket: `TK-006`
+- Acceptance: `AC-004`, `AC-008`, `AC-010`, `AC-013`, `AC-015`, `AC-016`, `AC-017`
+- Procedure: `npx vitest run packages/mcp/test packages/cli/test/mcp-process.test.ts packages/cli/test/mcp-lazy-sync.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:c91cf5b6f261b8ac6fec2af6fb4bf295a992951a9aee73cc05224e34061bd70c`
+- Timestamp: `2026-12-12T13:01:37+00:00`
+- Observations: exit=0; 11.88s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-021 — passed
+
+- Ticket: `TK-007`
+- Acceptance: `AC-019`, `AC-020`, `AC-021`, `AC-022`, `AC-023`
+- Procedure: `npx vitest run packages/harness/test packages/cli/test/install.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:8a9d7b7849f131a51f1a0463620f3d4db6c5cfa229c34930a1a3827a466d43de`
+- Timestamp: `2026-12-12T13:01:40+00:00`
+- Observations: exit=0; 1.55s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-022 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-024`
+- Procedure: `npx vitest run packages/cli/test/doctor.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:c94a63dfb38abcea43766716e2551e4dcfb695e976bfb85c1cf8fcc1e4ccaec1`
+- Timestamp: `2026-12-12T13:01:45+00:00`
+- Observations: exit=0; 4.92s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-023 — passed
+
+- Ticket: `TK-009`
+- Acceptance: `AC-025`, `AC-026`, `AC-027`
+- Procedure: `npx vitest run packages/cli/test/hook.test.ts packages/harness/test packages/cli/test/install.test.ts`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1
+- Tested revision: `local:8512b28a37ba07af159c03ce54cc466ba1eca6b5c4c36be29a94d7f72348cbea`
+- Timestamp: `2026-12-12T13:01:50+00:00`
+- Observations: exit=0; 4.01s
+- Evidence refs: none
+- Limitations: none recorded

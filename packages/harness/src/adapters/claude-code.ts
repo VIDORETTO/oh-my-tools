@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { getJsonValue, parseJsonc, removeJsonValue, setJsonValue } from "../editors/json.ts";
 import { backupFile, HarnessError, pruneCreatedDirs, restoreManagedFile, writeManagedFile } from "../files.ts";
 import { hashJson, sha256 } from "../manifest.ts";
+import { applyHook, planHook, removeHook, verifyHook, type HookPlan } from "./claude-code-hook.ts";
 import { applySkill, planSkill, type SkillPlan } from "../shared-skill.ts";
 import type { FileRecord, HarnessAdapter, HarnessContext, InstallPlan, ManifestEntry, McpRecord, PlanOptions, PlannedChange, RemoveResult, VerifyCheck } from "../types.ts";
 
@@ -25,6 +26,7 @@ interface PlanData {
   via: "cli" | "file";
   mcp: "create" | "update" | "unchanged";
   skillPlan: SkillPlan;
+  hookPlan: HookPlan;
   options: PlanOptions;
   previous?: ManifestEntry | undefined;
 }
@@ -54,7 +56,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
     const changes: PlannedChange[] = [];
     const blocked: string[] = [];
     const skill = planSkill(ctx, skillPath(ctx), options);
-    const data: PlanData = { via, mcp: "unchanged", skillPlan: skill, options, previous: entry };
+    const hook = planHook(ctx, options);
+    const data: PlanData = { via, mcp: "unchanged", skillPlan: skill, hookPlan: hook, options, previous: entry };
 
     if (existing === undefined) data.mcp = "create";
     else if (hashJson(existing) !== hashJson(desired)) {
@@ -79,6 +82,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
 
     changes.push(skill.change);
     if (skill.blocked !== undefined) blocked.push(skill.blocked);
+    changes.push(...hook.changes);
+    if (hook.blocked !== undefined) blocked.push(hook.blocked);
 
     const plan: InstallPlan = { harness, changes, data };
     if (blocked.length > 0) plan.blocked = `${blocked.join(" ")} Nothing was changed. Use --force to replace it.`;
@@ -109,7 +114,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
       }
     }
     const withSkill = applySkill(ctx, CLAUDE_CODE_ID, skillPath(ctx), data.skillPlan, files, data.options);
-    return { harness: CLAUDE_CODE_ID, installedAt: (ctx.clock?.() ?? new Date()).toISOString(), ...(mcp !== undefined ? { mcp } : {}), files: withSkill };
+    const withHook = applyHook(ctx, data.hookPlan, previous, withSkill);
+    return { harness: CLAUDE_CODE_ID, installedAt: (ctx.clock?.() ?? new Date()).toISOString(), ...(mcp !== undefined ? { mcp } : {}), ...(withHook.hook !== undefined ? { hook: withHook.hook } : {}), files: withHook.files };
   },
 
   async remove(ctx, entry) {
@@ -134,7 +140,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
         }
       }
     }
-    for (const record of entry.files.filter((f) => f.role !== "mcp-config")) {
+    removeHook(ctx, entry, result);
+    for (const record of entry.files.filter((f) => f.role !== "mcp-config" && f.role !== "settings")) {
       const outcome = restoreManagedFile(ctx, record);
       if (outcome === "edited") result.warnings.push(`${record.path} was edited after install, so it was left in place.`);
       else if (outcome === "missing") pruneCreatedDirs(ctx, record);
@@ -143,7 +150,7 @@ export const claudeCodeAdapter: HarnessAdapter = {
     return result;
   },
 
-  async verify(ctx) {
+  async verify(ctx, entry) {
     const checks: VerifyCheck[] = [];
     const text = ctx.fs.readFile(configPath(ctx))?.toString("utf8");
     const current = text === undefined ? undefined : getJsonValue(text, KEY_PATH);
@@ -152,6 +159,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
     const skill = ctx.fs.readFile(skillPath(ctx))?.toString("utf8");
     const skillOk = skill === ctx.skill;
     checks.push({ name: "skill", ok: skillOk, detail: skillOk ? `The skill is at ${skillPath(ctx)}.` : `The skill file at ${skillPath(ctx)} is missing or different.` });
+    const hookCheck = verifyHook(ctx, entry);
+    if (hookCheck !== undefined) checks.push(hookCheck);
     return { ok: checks.every((c) => c.ok), checks };
   },
 };

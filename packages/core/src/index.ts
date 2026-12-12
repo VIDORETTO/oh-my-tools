@@ -47,6 +47,8 @@ export { EVAL_LIMIT, runEval } from "./eval/run.ts";
 export type { EvalBreach, EvalMetricName, EvalResult, EvalTarget, EvalThresholds } from "./eval/run.ts";
 export { estimateTokens, formatCompact, formatFindText } from "./recommend/format.ts";
 export type { CompactOptions } from "./recommend/format.ts";
+export { HOOK_MAX_ITEMS, HOOK_MAX_TOKENS, MIN_SCORE, REJECTED_COOLDOWN_MS, SUGGESTION_COOLDOWN_MS, formatHookContext, selectSuggestions, wantsSuggestion } from "./recommend/gate.ts";
+export type { GateInput } from "./recommend/gate.ts";
 export { appendAudit } from "./audit/audit.ts";
 export type { AuditEntry, AuditOptions } from "./audit/audit.ts";
 export { normalizeRemote, resolveProject } from "./project.ts";
