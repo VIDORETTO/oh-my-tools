@@ -3,6 +3,7 @@ import type { Catalog } from "@oh-my-tools/core";
 import type { CliDeps, CliIo } from "../run.ts";
 import { authCommand } from "./auth.ts";
 import { configCommand } from "./config.ts";
+import { doctorCommand } from "./doctor.ts";
 import { evalCommand } from "./eval.ts";
 import { findCommand } from "./find.ts";
 import { initCommand } from "./init.ts";
@@ -33,4 +34,4 @@ export interface CliCommand {
 }
 
 /** One command per file in `commands/`; register new ones here. */
-export const commands: readonly CliCommand[] = [initCommand, configCommand, findCommand, showCommand, authCommand, syncCommand, statusCommand, evalCommand, noteCommand, mcpCommand, installCommand, uninstallCommand, prefsCommand];
+export const commands: readonly CliCommand[] = [initCommand, configCommand, findCommand, showCommand, authCommand, syncCommand, statusCommand, evalCommand, noteCommand, mcpCommand, installCommand, uninstallCommand, prefsCommand, doctorCommand];

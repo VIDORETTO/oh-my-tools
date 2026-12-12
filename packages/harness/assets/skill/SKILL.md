@@ -26,8 +26,9 @@ Use it only when the user asks whether they already have, built or starred somet
 
 1. Preferred: call the `find_capabilities` tool of the `omt` MCP server with the user's goal in `goal`, in plain words. Optionally set `limit`.
 2. If the MCP server is not available in this session, run the CLI instead:
-   `omt find "<goal>" --json`
-3. To read the details of one result, call `get_capability` (MCP) or run `omt show <id> --json`.
+   `{{OMT_CLI}} find "<goal>" --json`
+   (omt is not on PATH, so this is the full command. In PowerShell, start it with `&`.)
+3. To read the details of one result, call `get_capability` (MCP) or run `{{OMT_CLI}} show <id> --json`.
 
 ## How to answer
 

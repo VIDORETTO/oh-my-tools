@@ -1,0 +1,82 @@
+{
+  "source": "https://opencode.ai/config.json (fetched 2026-12-10; opencode v2.4.2 installed)",
+  "$defs": {
+    "Mcp.LocalConfigEncoded": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "local"
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "codemode": {
+          "type": "boolean"
+        },
+        "timeout": {
+          "type": "object",
+          "properties": {
+            "startup": {
+              "type": "integer",
+              "maximum": 9007199254740991,
+              "exclusiveMinimum": 0
+            },
+            "catalog": {
+              "type": "integer",
+              "maximum": 9007199254740991,
+              "exclusiveMinimum": 0
+            },
+            "execution": {
+              "type": "integer",
+              "maximum": 9007199254740991,
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "protocol": {
+          "$ref": "#/$defs/Mcp.Protocol"
+        },
+        "pool": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "mcpServersProperty": {
+    "type": "object",
+    "additionalProperties": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Mcp.LocalConfigEncoded"
+        },
+        {
+          "$ref": "#/$defs/Mcp.RemoteConfigEncoded"
+        }
+      ]
+    }
+  }
+}

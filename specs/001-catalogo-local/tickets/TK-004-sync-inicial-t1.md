@@ -5,7 +5,7 @@ id: TK-004
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 36
+ticket_revision: 38
 requires: ["TK-002", "TK-003"]
 requirement_refs: ["FR-002", "FR-003", "FR-006", "FR-013", "FR-025", "FR-027"]
 acceptance_refs: ["AC-007", "AC-008", "AC-011"]
@@ -17,6 +17,8 @@ review_status: passed
 recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Fixa contratos que todo o resto usa (SourceAdapter, esquema do catálogo, GitHub falso) com restrições entre módulos; erro aqui custa retrabalho em vários tickets."}
 last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

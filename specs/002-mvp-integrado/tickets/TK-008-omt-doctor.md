@@ -1,22 +1,26 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-008
 effort: 002-mvp-integrado
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-002, TK-005]
-requirement_refs: [FR-017]
-acceptance_refs: [AC-024]
+status: done
+ticket_revision: 4
+requires: ["TK-002", "TK-005"]
+requirement_refs: ["FR-017"]
+acceptance_refs: ["AC-024"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/cli/src/commands/doctor.ts, packages/cli/test/doctor.test.ts]
-shared_resources: [cli-registry]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Agrega verificações já disponíveis (status, auth, modelo, adaptadores.verify, handshake real) em linguagem simples; comportamento direto."}
+owned_areas: ["packages/cli/src/commands/doctor.ts", "packages/cli/test/doctor.test.ts"]
+shared_resources: ["cli-registry"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Agrega verificações já disponíveis (status, auth, modelo, adaptadores.verify, handshake real) em linguagem simples; comportamento direto."}
+last_update: "Reviewed by coordinator (round 3 integrated: 570 tests)."
 ---
+
+
+
 
 # TK-008 — omt doctor
 

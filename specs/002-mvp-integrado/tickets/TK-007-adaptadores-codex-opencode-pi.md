@@ -1,22 +1,26 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-007
 effort: 002-mvp-integrado
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-005]
-requirement_refs: [FR-016]
-acceptance_refs: [AC-019, AC-020, AC-021, AC-022, AC-023]
+status: done
+ticket_revision: 4
+requires: ["TK-005"]
+requirement_refs: ["FR-016"]
+acceptance_refs: ["AC-019", "AC-020", "AC-021", "AC-022", "AC-023"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/harness/src/adapters/codex.ts, packages/harness/src/adapters/opencode.ts, packages/harness/src/adapters/pi.ts, packages/harness/src/adapters/oh-my-pi.ts, packages/harness/test/adapters, packages/harness/test/fixtures]
-shared_resources: [harness-registry]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Quatro adaptadores no mesmo molde do claude-code, cada um com formato de configuração diferente (TOML com bloco, JSONC V2 do OpenCode, mcp.json do Pi/oh-my-pi) e fixtures capturadas das versões instaladas."}
+owned_areas: ["packages/harness/src/adapters/codex.ts", "packages/harness/src/adapters/opencode.ts", "packages/harness/src/adapters/pi.ts", "packages/harness/src/adapters/oh-my-pi.ts", "packages/harness/test/adapters", "packages/harness/test/fixtures"]
+shared_resources: ["harness-registry"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Quatro adaptadores no mesmo molde do claude-code, cada um com formato de configuração diferente (TOML com bloco, JSONC V2 do OpenCode, mcp.json do Pi/oh-my-pi) e fixtures capturadas das versões instaladas."}
+last_update: "Reviewed by coordinator (round 3 integrated: 570 tests)."
 ---
+
+
+
 
 # TK-007 — Adaptadores codex, opencode, pi e oh-my-pi
 

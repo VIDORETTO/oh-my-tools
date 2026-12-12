@@ -10,6 +10,7 @@ import {
   loadSkill,
   nodeExec,
   nodeFs,
+  renderSkill,
   type HarnessAdapter,
   type HarnessContext,
   type InstallResult,
@@ -25,13 +26,15 @@ const BIN_PATH = fileURLToPath(new URL("../bin.ts", import.meta.url));
  */
 export function harnessContext(context: CommandContext): HarnessContext {
   const injected = context.deps.harness ?? {};
+  const mcp = injected.mcp ?? { command: process.execPath, args: [BIN_PATH, "mcp"] };
   return {
     home: injected.home ?? homedir(),
     dataDir: resolveCatalogPaths({ env: context.deps.env ?? process.env }).dataDir,
     fs: injected.fs ?? nodeFs,
     exec: injected.exec ?? nodeExec,
-    mcp: injected.mcp ?? { command: process.execPath, args: [BIN_PATH, "mcp"] },
-    skill: injected.skill ?? loadSkill(),
+    mcp,
+    skill: renderSkill(injected.skill ?? loadSkill(), mcp),
+    env: context.deps.env ?? process.env,
   };
 }
 

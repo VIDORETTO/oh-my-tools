@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "my-tool": {
+      "command": "node",
+      "args": ["C:/tools/my-tool/server.js"],
+      "env": { "EXAMPLE_KEY": "x" },
+      "type": "stdio",
+      "enabled": true
+    }
+  }
+}

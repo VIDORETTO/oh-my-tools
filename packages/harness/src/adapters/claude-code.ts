@@ -2,7 +2,8 @@ import { join } from "node:path";
 import { getJsonValue, parseJsonc, removeJsonValue, setJsonValue } from "../editors/json.ts";
 import { backupFile, HarnessError, pruneCreatedDirs, restoreManagedFile, writeManagedFile } from "../files.ts";
 import { hashJson, sha256 } from "../manifest.ts";
-import type { FileRecord, HarnessAdapter, HarnessContext, InstallPlan, ManifestEntry, McpRecord, PlannedChange, RemoveResult, VerifyCheck } from "../types.ts";
+import { applySkill, planSkill, type SkillPlan } from "../shared-skill.ts";
+import type { FileRecord, HarnessAdapter, HarnessContext, InstallPlan, ManifestEntry, McpRecord, PlanOptions, PlannedChange, RemoveResult, VerifyCheck } from "../types.ts";
 
 export const CLAUDE_CODE_ID = "claude-code";
 const SERVER_NAME = "omt";
@@ -23,7 +24,8 @@ async function claudeAvailable(ctx: HarnessContext): Promise<boolean> {
 interface PlanData {
   via: "cli" | "file";
   mcp: "create" | "update" | "unchanged";
-  skill: "create" | "update" | "unchanged";
+  skillPlan: SkillPlan;
+  options: PlanOptions;
   previous?: ManifestEntry | undefined;
 }
 
@@ -39,7 +41,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
     return { present: false, detail: "Claude Code was not found on this computer (no `claude` command and no ~/.claude folder)." };
   },
 
-  async plan(ctx, { entry, force }) {
+  async plan(ctx, options) {
+    const { entry, force } = options;
     const harness = CLAUDE_CODE_ID;
     const config = ctx.fs.readFile(configPath(ctx))?.toString("utf8");
     if (config !== undefined && parseJsonc(config).errors.length > 0) {
@@ -50,7 +53,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
     const existing = config === undefined ? undefined : getJsonValue(config, KEY_PATH);
     const changes: PlannedChange[] = [];
     const blocked: string[] = [];
-    const data: PlanData = { via, mcp: "unchanged", skill: "unchanged", previous: entry };
+    const skill = planSkill(ctx, skillPath(ctx), options);
+    const data: PlanData = { via, mcp: "unchanged", skillPlan: skill, options, previous: entry };
 
     if (existing === undefined) data.mcp = "create";
     else if (hashJson(existing) !== hashJson(desired)) {
@@ -73,18 +77,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
       });
     }
 
-    const skill = ctx.fs.readFile(skillPath(ctx));
-    if (skill === undefined) data.skill = "create";
-    else if (skill.toString("utf8") !== ctx.skill) {
-      const owned = entry?.files.find((f) => f.role === "skill")?.afterHash === sha256(skill);
-      if (force || owned) data.skill = "update";
-      else blocked.push(`There is already a different skill file at ${skillPath(ctx)} that omt did not write.`);
-    }
-    changes.push({
-      action: data.skill,
-      target: skillPath(ctx),
-      summary: data.skill === "unchanged" ? "The omt skill is already installed." : "Install the omt skill (it only answers when you ask about tools you already have).",
-    });
+    changes.push(skill.change);
+    if (skill.blocked !== undefined) blocked.push(skill.blocked);
 
     const plan: InstallPlan = { harness, changes, data };
     if (blocked.length > 0) plan.blocked = `${blocked.join(" ")} Nothing was changed. Use --force to replace it.`;
@@ -114,11 +108,8 @@ export const claudeCodeAdapter: HarnessAdapter = {
         mcp = { configPath: path, keyPath: KEY_PATH, via: "file", valueHash };
       }
     }
-    if (data.skill !== "unchanged") {
-      const record = writeManagedFile(ctx, CLAUDE_CODE_ID, skillPath(ctx), "skill", ctx.skill, files.find((f) => f.role === "skill"));
-      files.splice(0, files.length, ...files.filter((f) => f.role !== "skill"), record);
-    }
-    return { harness: CLAUDE_CODE_ID, installedAt: (ctx.clock?.() ?? new Date()).toISOString(), ...(mcp !== undefined ? { mcp } : {}), files };
+    const withSkill = applySkill(ctx, CLAUDE_CODE_ID, skillPath(ctx), data.skillPlan, files, data.options);
+    return { harness: CLAUDE_CODE_ID, installedAt: (ctx.clock?.() ?? new Date()).toISOString(), ...(mcp !== undefined ? { mcp } : {}), files: withSkill };
   },
 
   async remove(ctx, entry) {

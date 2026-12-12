@@ -54,7 +54,12 @@ describe("omt install claude-code (AC-019)", () => {
     expect(json.args[1]).toBe("mcp");
     expect(json.args[0]).toMatch(/packages[\\/]cli[\\/]src[\\/]bin\.ts$/);
     expect(existsSync(json.args[0])).toBe(true);
-    expect(readFileSync(skillFile(), "utf8")).toMatch(/^---\nname: omt\n/);
+    const skill = readFileSync(skillFile(), "utf8");
+    expect(skill).toMatch(/^---\nname: omt\n/);
+    expect(skill).not.toContain("{{");
+    expect(skill).toContain(`"${process.execPath.replace(/\\/g, "/")}" "${json.args[0].replace(/\\/g, "/")}" find`);
+    // Idempotent: the rendered skill is the same bytes on the second run.
+    expect((await omt(["install", "claude-code"], { mcp: undefined, skill: undefined })).out).toMatch(/already installed/i);
   });
 });
 
@@ -118,6 +123,30 @@ describe("omt install: idempotence, --dry-run, absent harness, --force", () => {
     const bad = await omt(["install", "emacs"]);
     expect(bad.code).toBe(2);
     expect(bad.err).toContain("claude-code");
+  });
+});
+
+describe("omt install --all across harnesses", () => {
+  it("installs into the harnesses that are present, lists the missing ones, and uninstall --all undoes it", async () => {
+    env.setClaude(false);
+    mkdirSync(join(env.home, ".codex"), { recursive: true });
+    mkdirSync(join(env.home, ".pi"), { recursive: true });
+    const r = await omt(["install", "--all"]);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain("Codex: installed");
+    expect(r.out).toContain("Pi: installed");
+    expect(r.out).toMatch(/Not found on this computer \(skipped\): .*Claude Code.*OpenCode.*oh-my-pi/);
+    expect(existsSync(join(env.home, ".codex", "config.toml"))).toBe(true);
+    expect(existsSync(join(env.home, ".pi", "agent", "mcp.json"))).toBe(true);
+    const u = await omt(["uninstall", "--all"]);
+    expect(u.code).toBe(0);
+    expect(existsSync(join(env.home, ".codex", "config.toml"))).toBe(false);
+    expect(existsSync(join(env.home, ".agents"))).toBe(false);
+  });
+
+  it("names every supported harness when the name is unknown", async () => {
+    const bad = await omt(["install", "emacs"]);
+    expect(bad.err).toMatch(/claude-code, codex, opencode, pi, oh-my-pi/);
   });
 });
 

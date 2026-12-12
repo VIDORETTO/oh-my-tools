@@ -1,0 +1,38 @@
+{
+  "acceptance_refs": [
+    "AC-019",
+    "AC-020",
+    "AC-021",
+    "AC-022",
+    "AC-023"
+  ],
+  "check_id": "f2-tk007",
+  "cwd": ".",
+  "duration_s": 1.46,
+  "environment": "Windows 11 Pro, Node v25.2.1; integrated round 3 (570 tests)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-013",
+  "input_fingerprints": {
+    "packages/cli/src/commands/install.ts": "c00f5a6f34e8a2417a062ebba8e6037df24a79c7fe8e608b2efa5dd65fd1869b",
+    "packages/harness": "4385266d9b1893028d3ea56c695ba8bef3aaf502e22e03f5c27f7ffa8e0d2861",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/harness",
+    "packages/cli/src/commands/install.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 1.46s",
+  "output_sha256": "223d34374a27e91a10affd15aeff0ebeb8b829ea6fe79732e8e2ce1aa5fac54a",
+  "procedure": "npx vitest run packages/harness/test packages/cli/test/install.test.ts",
+  "result": "passed",
+  "tested_revision": "local:ec82d8105ee89a7f5a5ff60ff9460d3cdfb3db1ad2a6c3fc9139dc2472400db8",
+  "ticket": "TK-007",
+  "timestamp": "2026-12-12T12:51:01+00:00"
+}

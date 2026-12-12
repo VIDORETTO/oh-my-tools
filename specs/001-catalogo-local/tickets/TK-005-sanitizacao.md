@@ -5,7 +5,7 @@ id: TK-005
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 20
+ticket_revision: 22
 requires: ["TK-004"]
 requirement_refs: ["FR-018"]
 acceptance_refs: ["AC-036", "AC-037", "AC-038"]
@@ -17,6 +17,8 @@ review_status: passed
 recommendation: {"model_pair": "Luna/Haiku", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Função pura com entradas e saídas literais em fixtures; o contrato de sanitização está fechado na spec e no MASTER §18.2."}
 last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

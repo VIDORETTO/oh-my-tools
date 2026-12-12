@@ -2107,3 +2107,107 @@
 - Observations: All 4 jobs success (previous run 48690916627 on bbe6efc failed only windows/Node 24 by timeout in sync-ratelimit tests; fixed in a9aa0d1). npm ci without native toolchain on both OSes (SC-006).
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-163 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-043`
+- Procedure: `npm install && npm run check`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:63aee10c2550d58cdfdbe40b55c97347327cbf480570d82390a12c6e662e6ffa`
+- Timestamp: `2026-12-12T12:44:16+00:00`
+- Observations: exit=0; 44.96s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-164 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `npx tsx scripts/spikes/s1-github-cost.ts --out docs/spikes/S1-github-sync.md`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:ee58dc9bbdd558939f740a44f491a31e8b59ee5310f0d348be3340017e8d7f66`
+- Timestamp: `2026-12-12T12:46:43+00:00`
+- Observations: exit=0; 146.07s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-165 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `python -c "import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)"`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:038171069a299a095e1f20c6dfb32ab8715754cace3c4281f533d1136446f2bb`
+- Timestamp: `2026-12-12T12:46:45+00:00`
+- Observations: exit=0; 0.12s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-166 — passed
+
+- Ticket: `TK-003`
+- Acceptance: `AC-001`, `AC-002`, `AC-046`
+- Procedure: `npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:c74ac5ddf4f4a12f7ad3aea202d50cf4c8d48de995d42088e973031bc4921ea2`
+- Timestamp: `2026-12-12T12:46:48+00:00`
+- Observations: exit=0; 2.01s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-167 — passed
+
+- Ticket: `TK-004`
+- Acceptance: `AC-007`, `AC-008`, `AC-011`
+- Procedure: `npx vitest run packages/core/test/sync-initial.test.ts packages/source-github/test/fake-matches-recorded.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:1b67b7461eb74ea7007a3a977decb6d178328f69c3d5e679b8707c8003a76381`
+- Timestamp: `2026-12-12T12:46:59+00:00`
+- Observations: exit=0; 8.81s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-168 — passed
+
+- Ticket: `TK-005`
+- Acceptance: `AC-036`, `AC-037`, `AC-038`
+- Procedure: `npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:48eccfbd8381fff1dad4a4165524168e6f0d526a7b7a36b25f0e9d2b2723206c`
+- Timestamp: `2026-12-12T12:47:09+00:00`
+- Observations: exit=0; 8.69s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-169 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `npx tsx scripts/spikes/s1-github-cost.ts --out docs/spikes/S1-github-sync.md`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:ee58dc9bbdd558939f740a44f491a31e8b59ee5310f0d348be3340017e8d7f66`
+- Timestamp: `2026-12-12T12:49:55+00:00`
+- Observations: exit=0; 155.65s
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-170 — passed
+
+- Ticket: `TK-002`
+- Acceptance: `AC-011`, `AC-020`
+- Procedure: `python -c "import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)"`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after TK-016 and parallel workers changed shared files.
+- Tested revision: `local:03974a5120582675f3c736b4ad0211566c4376632ab1d6a438d83cdac37e2e5e`
+- Timestamp: `2026-12-12T12:49:56+00:00`
+- Observations: exit=0; 0.13s
+- Evidence refs: none
+- Limitations: none recorded

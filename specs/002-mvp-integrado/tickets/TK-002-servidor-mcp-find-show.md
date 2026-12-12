@@ -5,7 +5,7 @@ id: TK-002
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 4
+ticket_revision: 6
 requires: ["TK-001"]
 requirement_refs: ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "FR-006"]
 acceptance_refs: ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005"]
@@ -16,8 +16,10 @@ shared_resources: ["cli-registry", "npm-lock"]
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Integração com SDK v2 recém-lançado e duas eras do protocolo; exige verificar o .d.ts instalado e um teste de processo real, mas o contrato das ferramentas está fechado."}
-last_update: "Reviewed by coordinator (round 2 integrated: 469 tests, eval 0.86/0.75/0.96)."
+last_update: Regression re-run after later F2 tickets; changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 
