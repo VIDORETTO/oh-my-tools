@@ -11,7 +11,7 @@ Avaliação do effort `002-mvp-integrado` contra os critérios de sucesso da spe
 
 | SC | Meta | Medido | Status |
 |---|---|---|---|
-| SC-001 | Todos os AC passam nos testes automatizados, em Windows e Linux | 56 arquivos e **638 testes** passando localmente (Windows, Node 25.2.1), typecheck limpo. A CI do push confirma Linux | **atingido localmente**; a CI fica registrada no PR |
+| SC-001 | Todos os AC passam nos testes automatizados, em Windows e Linux | 56 arquivos e **638 testes**, typecheck limpo. CI run 48979491824 verde nos 4 jobs (ubuntu e windows, Node 24.x e 26.x), depois de corrigir os caminhos curtos 8.3 do runner Windows em `resolveProject` (`6b108af`) | **atingido** |
 | SC-002 | Nos 5 harnesses reais, "do I have a tool to …?" faz o agente consultar o catálogo e citar a capacidade esperada | **5 de 5** consultaram e citaram o ShareX. **0 de 5** consultaram na pergunta sem pedido de ferramenta | **atingido** |
 | SC-003 | Golden do autor sem preferências, Recall@5 ≥ 0,75 e sem queda em relação ao F1 | Recall@5 **0,86**, MRR **0,75**, silêncio **0,96** (81 consultas). Idêntico ao F1 | **atingido** |
 | SC-004 | `omt uninstall --all` devolve as configurações ao estado anterior | 5 arquivos **idênticos byte a byte**. `~/.claude.json` volta com `mcpServers` igual ao de antes e só difere nos caches que o próprio Claude Code reescreve. As skills foram removidas | **atingido** |
