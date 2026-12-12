@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-018"
+  ],
+  "check_id": "f2-tk001",
+  "cwd": ".",
+  "duration_s": 8.77,
+  "environment": "Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-026",
+  "input_fingerprints": {
+    "packages/cli/src/commands/find.ts": "1d645600a75c3cf9d08b594f272560a8a7e16cf951a5eff8e11b4224dae5387f",
+    "packages/core/src/audit": "920055de59a62919182206e11a7588d9836dba25ef31ed539fa1981f1431beee",
+    "packages/core/src/catalog.ts": "dc2e8aec9d12bb64de37a53868702e5bfc389696e6fb64c9085f68a247cd2ce2",
+    "packages/core/src/project.ts": "9ab3e79e97e29f61e3dfd9154e667e811759f098b0eacb36d74b445e440d3603",
+    "packages/core/src/recommend/format.ts": "44707007cac4d90c2931e5749848c6942870bd37c7e7fa014140a0ee95c457d4",
+    "packages/core/src/sync/engine.ts": "204d6f7b83cdfce0d5f66b06264c23446fc9a594503153c790e44325114df906",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/core/src/audit",
+    "packages/core/src/project.ts",
+    "packages/core/src/recommend/format.ts",
+    "packages/cli/src/commands/find.ts",
+    "packages/core/src/sync/engine.ts",
+    "packages/core/src/catalog.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 8.77s",
+  "output_sha256": "542330ea80cb15f35271ed6f70b358ed26c73c1df61fd0799150da687b401252",
+  "procedure": "npx vitest run packages/core/test/audit.test.ts packages/core/test/project.test.ts packages/core/test/format.test.ts packages/cli/test/find.test.ts packages/core/test/sync-initial.test.ts",
+  "result": "passed",
+  "tested_revision": "local:ec9e27cf066605dd7c1c1fe0470e44f91bea985b264fbb5d3438638ac085f062",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-12T13:23:36+00:00"
+}

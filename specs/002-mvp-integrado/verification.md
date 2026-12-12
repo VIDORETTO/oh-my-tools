@@ -326,3 +326,16 @@
 - Observations: exit=0; 47.63s
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-026 — passed
+
+- Ticket: `TK-001`
+- Acceptance: `AC-018`
+- Procedure: `npx vitest run packages/core/test/audit.test.ts packages/core/test/project.test.ts packages/core/test/format.test.ts packages/cli/test/find.test.ts packages/core/test/sync-initial.test.ts`
+- Execution: `executed`
+- Environment: Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.
+- Tested revision: `local:ec9e27cf066605dd7c1c1fe0470e44f91bea985b264fbb5d3438638ac085f062`
+- Timestamp: `2026-12-12T13:23:36+00:00`
+- Observations: exit=0; 8.77s
+- Evidence refs: none
+- Limitations: none recorded
