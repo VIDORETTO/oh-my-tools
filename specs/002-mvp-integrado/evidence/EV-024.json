@@ -1,0 +1,35 @@
+{
+  "acceptance_refs": [
+    "AC-019",
+    "AC-020",
+    "AC-024"
+  ],
+  "check_id": "tk010-real-harnesses",
+  "environment": "Windows 11 Pro, Node v25.2.1; author's real home; Claude Code 2.1.346, codex-cli 0.177.3, opencode 2.5.1, pi 1.10.0, omp 19.5.1",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-024",
+  "input_fingerprints": {
+    "docs/spikes/F2-exit.md": "69714de78e6646e11b47b93a46ac67cc7bb909c5adade416b8839d23ec09d431",
+    "packages/cli/src/hook.ts": "7e21a1edc5c5b57bbbeb0fec4049e27143de51a87bc1008d713aaf21dcfc24c1",
+    "packages/harness": "94735ff2e1be4328d25f5ca631fa40cd933941388cbd6f33156a6926e6aeb829",
+    "packages/mcp": "bc3a0520485797fd8b0c728020bde71fd8d1887cd1238bf87b8d1bb1f175102a",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "docs/spikes/F2-exit.md",
+    "packages/harness",
+    "packages/mcp",
+    "packages/cli/src/hook.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "SC-002 5/5 consulted and cited ShareX, 0/5 consulted on neutral prompt; SC-004 5 files byte-identical, ~/.claude.json mcpServers identical (only Claude Code caches differ); proactive hook ran in real Claude Code (exec form, exit 0, 225 ms). Findings FD-001..FD-003.",
+  "procedure": "Backed up and hashed real harness configs; omt install --all (real home); omt doctor (0 problems); asked each of 5 harnesses headless a tool question and a neutral one (MCP calls confirmed via suggested events); omt install claude-code --proactive probe; omt uninstall --all and byte compare; reinstalled on-demand.",
+  "result": "passed",
+  "tested_revision": "local:9d593cf0978bd4d7b9f795d21f88f5499e7b556318a0d4efc142670aabe6c19b",
+  "ticket": "TK-010",
+  "timestamp": "2026-12-12T13:17:59+00:00"
+}

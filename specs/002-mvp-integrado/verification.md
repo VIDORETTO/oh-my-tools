@@ -300,3 +300,29 @@
 - Observations: exit=0; 4.01s
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-024 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-019`, `AC-020`, `AC-024`
+- Procedure: `Backed up and hashed real harness configs; omt install --all (real home); omt doctor (0 problems); asked each of 5 harnesses headless a tool question and a neutral one (MCP calls confirmed via suggested events); omt install claude-code --proactive probe; omt uninstall --all and byte compare; reinstalled on-demand.`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1; author's real home; Claude Code 2.1.346, codex-cli 0.177.3, opencode 2.5.1, pi 1.10.0, omp 19.5.1
+- Tested revision: `local:9d593cf0978bd4d7b9f795d21f88f5499e7b556318a0d4efc142670aabe6c19b`
+- Timestamp: `2026-12-12T13:17:59+00:00`
+- Observations: SC-002 5/5 consulted and cited ShareX, 0/5 consulted on neutral prompt; SC-004 5 files byte-identical, ~/.claude.json mcpServers identical (only Claude Code caches differ); proactive hook ran in real Claude Code (exec form, exit 0, 225 ms). Findings FD-001..FD-003.
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-025 — passed
+
+- Ticket: `TK-010`
+- Acceptance: `AC-019`, `AC-020`, `AC-024`
+- Procedure: `node --no-warnings packages/cli/src/bin.ts doctor --json && npm run eval:local && npm run check && npm run typecheck`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1; author's real home; Claude Code 2.1.346, codex-cli 0.177.3, opencode 2.5.1, pi 1.10.0, omp 19.5.1
+- Tested revision: `local:976b7af9d2867caa695ad7f17a7d9c6b89e02cd0b5e9aa3259a30a033888ab63`
+- Timestamp: `2026-12-12T13:18:47+00:00`
+- Observations: exit=0; 47.63s
+- Evidence refs: none
+- Limitations: none recorded

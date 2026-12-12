@@ -1,0 +1,16 @@
+{
+  "area": "packages/core/src/recommend/gate.ts",
+  "consequence": "Opt-in proactive mode can add noise; keep it experimental until the gate uses the hybrid scale or a stricter lexical threshold.",
+  "created_at": "2026-12-12T13:17:02+00:00",
+  "dedupe_key": "002-mvp-integrado|spec|quality|packages/core/src/recommend/gate.ts|TK-010",
+  "effort": "002-mvp-integrado",
+  "evidence_location": "docs/spikes/F2-exit.md",
+  "fix_ticket": null,
+  "gap_type": "quality",
+  "id": "FD-001",
+  "origin": "spec",
+  "severity": "major",
+  "source_ref": "TK-010",
+  "state": "open",
+  "summary": "Proactive hook (lexical only) passes the gate with irrelevant items: for 'create a GIF from a screen recording' it injected hybrid-verify and decimen-optical-transfer."
+}

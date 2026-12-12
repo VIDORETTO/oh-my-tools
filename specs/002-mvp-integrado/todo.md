@@ -65,9 +65,9 @@ Execução recomendada — Terra/Sonnet · medium · direct — Latência e fail
 
 - [x] executar a sequência canônica do ticket
 
-## [ ] TK-010 — TK-010 — Verificação nos harnesses reais e saída do F2
-Status: `ready` | Bloqueado por: TK-006, TK-007, TK-008
+## [x] TK-010 — TK-010 — Verificação nos harnesses reais e saída do F2
+Status: `done` | Bloqueado por: TK-006, TK-007, TK-008
 
 Execução recomendada — Terra/Sonnet · medium · new_session — Execução real autorizada nos 5 harnesses da máquina do autor e avaliação independente dos critérios de sucesso; contexto novo evita viés de quem implementou.
 
-- [ ] executar a sequência canônica do ticket
+- [x] executar a sequência canônica do ticket
