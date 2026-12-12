@@ -18,10 +18,14 @@ import {
 } from "@oh-my-tools/harness";
 import type { CliCommand, CommandContext } from "./registry.ts";
 
-/** Absolute path of this package's `bin.ts`: what harness configs launch (OT-006). */
-const BIN_PATH = fileURLToPath(new URL("../bin.ts", import.meta.url));
-/** Absolute path of the proactive hook entry (`--proactive`). */
-const HOOK_PATH = fileURLToPath(new URL("../hook.ts", import.meta.url));
+/** `.ts` when running from the repo's sources, `.js` when running the compiled package installed from npm. */
+const EXT = import.meta.url.endsWith(".ts") ? ".ts" : ".js";
+/** Absolute path of this package's own `bin` (src/bin.ts in the repo, dist/bin.js from npm): what harness configs launch (OT-006). */
+export const BIN_PATH = fileURLToPath(new URL(`../bin${EXT}`, import.meta.url));
+/** Absolute path of the proactive hook entry (`--proactive`), next to the bin. */
+export const HOOK_PATH = fileURLToPath(new URL(`../hook${EXT}`, import.meta.url));
+/** First argument of every command written to a harness config: Node's SQLite ExperimentalWarning must not reach harness logs (FD-003). */
+export const NODE_FLAGS = ["--disable-warning=ExperimentalWarning"] as const;
 
 /** The global proactivity preference, kept in the core preference store (audited, same file as `omt prefs`). */
 export function corePreferenceSeam(dataDir: string): ProactivitySeam {
@@ -53,7 +57,7 @@ export function corePreferenceSeam(dataDir: string): ProactivitySeam {
  */
 export function harnessContext(context: CommandContext): HarnessContext {
   const injected = context.deps.harness ?? {};
-  const mcp = injected.mcp ?? { command: process.execPath, args: [BIN_PATH, "mcp"] };
+  const mcp = injected.mcp ?? { command: process.execPath, args: [...NODE_FLAGS, BIN_PATH, "mcp"] };
   const dataDir = resolveCatalogPaths({ env: context.deps.env ?? process.env }).dataDir;
   return {
     home: injected.home ?? homedir(),
@@ -63,7 +67,7 @@ export function harnessContext(context: CommandContext): HarnessContext {
     mcp,
     skill: renderSkill(injected.skill ?? loadSkill(), mcp),
     env: context.deps.env ?? process.env,
-    hook: injected.hook ?? { command: process.execPath, args: [HOOK_PATH] },
+    hook: injected.hook ?? { command: process.execPath, args: [...NODE_FLAGS, HOOK_PATH] },
     proactivity: injected.proactivity ?? corePreferenceSeam(dataDir),
   };
 }

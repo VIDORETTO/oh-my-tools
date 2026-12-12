@@ -1,9 +1,17 @@
 {
   "name": "@oh-my-tools/core",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Local capability catalog: sync, search, details, status and configuration as a TypeScript library.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VIDORETTO/oh-my-tools.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/VIDORETTO/oh-my-tools#readme",
+  "bugs": {
+    "url": "https://github.com/VIDORETTO/oh-my-tools/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=24.15.0"
@@ -13,18 +21,25 @@
     "./paths": "./src/config/paths.ts"
   },
   "files": [
-    "src"
+    "dist"
   ],
   "dependencies": {
     "smol-toml": "1.9.1",
     "zod": "4.6.7"
   },
   "peerDependencies": {
-    "@oh-my-tools/embeddings": "0.0.0"
+    "@oh-my-tools/embeddings": "0.1.0"
   },
   "peerDependenciesMeta": {
     "@oh-my-tools/embeddings": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/pack-manifest.mjs prepack",
+    "postpack": "node ../../scripts/pack-manifest.mjs postpack"
   }
 }

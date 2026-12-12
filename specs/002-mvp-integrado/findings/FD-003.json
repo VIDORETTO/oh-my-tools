@@ -9,8 +9,13 @@
   "gap_type": "defect",
   "id": "FD-003",
   "origin": "spec",
+  "resolution": "Written MCP and hook commands start with --disable-warning=ExperimentalWarning; the omt bin filters only the SQLite ExperimentalWarning before loading node:sqlite.",
+  "resolution_evidence": [
+    "EV-026"
+  ],
+  "resolved_at": "2026-12-12T15:00:00+00:00",
   "severity": "minor",
   "source_ref": "TK-010",
-  "state": "open",
+  "state": "resolved",
   "summary": "Hook and MCP server print Node's SQLite ExperimentalWarning to stderr on every start (visible in Claude Code hook output)."
 }

@@ -18,7 +18,7 @@ export interface FakeEnv {
   cleanup(): void;
 }
 
-export const FAKE_MCP = { command: "C:/node/node.exe", args: ["C:/omt/packages/cli/src/bin.ts", "mcp"] };
+export const FAKE_MCP = { command: "C:/node/node.exe", args: ["--disable-warning=ExperimentalWarning", "C:/omt/packages/cli/src/bin.ts", "mcp"] };
 export const FAKE_SKILL = "---\nname: omt\ndescription: fake\n---\nbody\n";
 
 /** A throwaway home + data dir under the OS temp dir, a scripted `claude`, and the real (injected) fs. Never the real home. */
@@ -77,7 +77,7 @@ export const snapshot = (path: string): { hash: string; mtimeMs: number } | unde
 
 export const addCalls = (env: FakeEnv): string[][] => env.calls.filter((c) => c[1] === "mcp" && (c[2] === "add-json" || c[2] === "remove"));
 
-export const FAKE_HOOK = { command: "C:/node/node.exe", args: ["C:/omt/packages/cli/src/hook.ts"] };
+export const FAKE_HOOK = { command: "C:/node/node.exe", args: ["--disable-warning=ExperimentalWarning", "C:/omt/packages/cli/src/hook.ts"] };
 
 /** Stands in for the core preference store: `enable` adds p-001 only when no level was ever set. */
 export function fakeProactivity(initial: { level: string; explicit: boolean } = { level: "on_request", explicit: false }) {

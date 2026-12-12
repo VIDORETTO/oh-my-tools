@@ -27,3 +27,7 @@ fixtures/recorded/private/
 Thumbs.db
 .vscode/
 .idea/
+
+packages/*/package.json.src-backup
+packages/*/LICENSE
+*.tgz

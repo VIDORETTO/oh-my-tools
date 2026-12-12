@@ -7,7 +7,7 @@ import { installReadOnlyGuard } from "./read-only.ts";
 
 const ReadOnlyOctokit = Octokit.plugin(throttling, retry);
 
-export type GitHubClient = InstanceType<typeof ReadOnlyOctokit>;
+export type GitHubClient = Octokit & ReturnType<typeof throttling> & ReturnType<typeof retry>;
 
 export interface GitHubClientOptions {
   token: string;

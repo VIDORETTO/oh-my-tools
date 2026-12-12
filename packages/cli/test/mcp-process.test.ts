@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { estimateTokens, FindResultSchema } from "@oh-my-tools/core";
+import { createFeedback, estimateTokens, FindResultSchema } from "@oh-my-tools/core";
 import { loadFictionalCatalog } from "../../core/test/fixtures/catalog-fictional/load.ts";
 
 // Real Node processes (OT-002): stdout purity and the 2026 era cannot be proven in process.
@@ -77,6 +77,36 @@ describe("omt mcp (real process)", () => {
     } finally {
       await client.close();
     }
+  });
+
+  it("FD-002: a 2026-era client's name reaches the suggested events as a stable harness id", async () => {
+    const client = new Client({ name: "Claude Code", version: "2.0.0" }, { versionNegotiation: { mode: "auto" } });
+    const transport = new StdioClientTransport({ command: process.execPath, args: [BIN, "mcp"], env: childEnv(), stderr: "ignore" });
+    await client.connect(transport);
+    try {
+      expect(client.getProtocolEra()).toBe("modern");
+      const result = await client.callTool({ name: "find_capabilities", arguments: { goal: "extract tables from PDF invoices" } });
+      expect(FindResultSchema.parse(result.structuredContent).items.length).toBeGreaterThan(0);
+    } finally {
+      await client.close();
+    }
+    const events = createFeedback({ dataDir }).listEvents({ type: "suggested" });
+    expect(events.length).toBeGreaterThan(0);
+    expect(events.every((event) => event.harness === "claude-code")).toBe(true);
+  });
+
+  it("FD-002: OMT_HARNESS names the harness when the client gives no usable name", async () => {
+    const client = new Client({ name: "", version: "0" }, { versionNegotiation: { mode: "auto" } });
+    const transport = new StdioClientTransport({ command: process.execPath, args: [BIN, "mcp"], env: { ...childEnv(), OMT_HARNESS: "Codex" }, stderr: "ignore" });
+    await client.connect(transport);
+    try {
+      await client.callTool({ name: "find_capabilities", arguments: { goal: "extract tables from PDF invoices" } });
+    } finally {
+      await client.close();
+    }
+    const events = createFeedback({ dataDir }).listEvents({ type: "suggested" });
+    expect(events.length).toBeGreaterThan(0);
+    expect(events.every((event) => event.harness === "codex")).toBe(true);
   });
 
   it("a 2025 client connected through the SDK client gets the same tools", async () => {

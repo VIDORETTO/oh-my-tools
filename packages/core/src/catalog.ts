@@ -28,6 +28,8 @@ export type { ShowLevel, ShownCapability, ShowProvenance } from "./show.ts";
 export interface FindContext {
   /** The working project (`resolveProject`): its preferences apply on top of the global ones. Absent: global only. */
   project?: Project | null;
+  /** Precision over recall, for unrequested suggestions (the proactive hook): lexical results must cover the goal's content words in name, summary, topics or notes. Explicit search leaves it off. */
+  strict?: boolean;
 }
 
 /** Public interface of the catalog (ADR-011). The CLI, MCP and extensions only go through it. */
@@ -170,7 +172,7 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
         );
         const model = await resolveEmbedder();
         const vector = model === null ? undefined : await embedGoal(store, model, goal);
-        const searchOptions = { hide: hidden, ...(vector === undefined ? {} : { vector }) };
+        const searchOptions = { hide: hidden, ...(vector === undefined ? {} : { vector }), ...(context.strict === true ? { strict: true } : {}) };
         if (effective.preferences.length === 0) return search(store.db, query, searchOptions);
         // Filters can remove results, so rank the widest list first and cut to the limit after (FR-008).
         const wide = search(store.db, { ...query, limit: FIND_LIMIT_MAX }, searchOptions);

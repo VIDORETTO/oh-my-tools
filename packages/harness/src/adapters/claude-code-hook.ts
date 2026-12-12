@@ -58,7 +58,7 @@ export function planHook(ctx: HarnessContext, options: PlanOptions): HookPlan {
       : {
           action: text === undefined ? "create" : "update",
           target: path,
-          summary: `${state === "update" ? "Replace" : "Add"} one UserPromptSubmit hook (\`node hook.ts\`, 5 s timeout) in this file, leaving everything else as is (a backup is kept first).`,
+          summary: `${state === "update" ? "Replace" : "Add"} one UserPromptSubmit hook (experimental proactive suggestions, 5 s timeout) in this file, leaving everything else as is (a backup is kept first).`,
         },
   );
   if (options.entry?.hook?.preferenceId === undefined && ctx.proactivity !== undefined && state !== "unchanged") {
@@ -102,7 +102,7 @@ export function removeHook(ctx: HarnessContext, entry: ManifestEntry, result: Re
   const at = indexOfHash(list, hook.valueHash);
   if (at === -1) {
     result.warnings.push(
-      list === undefined || !list.some((g) => JSON.stringify(g).includes("hook.ts"))
+      list === undefined || !list.some((g) => /hook\.[tj]s/.test(JSON.stringify(g)))
         ? `The omt hook was already gone from ${hook.configPath}.`
         : `The omt hook in ${hook.configPath} was changed since install, so it was left as it is.`,
     );

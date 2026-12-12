@@ -2,7 +2,7 @@
 
 > Local-first capability catalog for AI agents: any agent, in any harness, finds the tools you already have, built or starred, at the right moment, and offers to reuse them.
 
-**Status:** phase F0+F1 in progress (effort `001-catalogo-local`). The name is a codename until the public launch (F3).
+**Status:** F0, F1 and F2 done (`docs/spikes/F1-exit.md`, `docs/spikes/F2-exit.md`). Install: `npm install -g @oh-my-tools/cli` (see [`packages/cli/README.md`](packages/cli/README.md)). The name is a codename until the public launch (F3).
 
 ## Documentos
 

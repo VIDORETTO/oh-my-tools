@@ -50,14 +50,16 @@ describe("omt install claude-code (AC-019)", () => {
     await omt(["install", "claude-code"], { mcp: undefined, skill: undefined });
     const json = JSON.parse(addCalls(env)[0]![6]!);
     expect(json.command).toBe(process.execPath);
-    expect(json.args).toHaveLength(2);
-    expect(json.args[1]).toBe("mcp");
-    expect(json.args[0]).toMatch(/packages[\\/]cli[\\/]src[\\/]bin\.ts$/);
-    expect(existsSync(json.args[0])).toBe(true);
+    // FD-003: the node flag comes first, before the script, so the ExperimentalWarning never reaches harness logs.
+    expect(json.args).toHaveLength(3);
+    expect(json.args[0]).toBe("--disable-warning=ExperimentalWarning");
+    expect(json.args[2]).toBe("mcp");
+    expect(json.args[1]).toMatch(/packages[\\/]cli[\\/]src[\\/]bin\.ts$/);
+    expect(existsSync(json.args[1])).toBe(true);
     const skill = readFileSync(skillFile(), "utf8");
     expect(skill).toMatch(/^---\nname: omt\n/);
     expect(skill).not.toContain("{{");
-    expect(skill).toContain(`"${process.execPath.replace(/\\/g, "/")}" "${json.args[0].replace(/\\/g, "/")}" find`);
+    expect(skill).toContain(`"${process.execPath.replace(/\\/g, "/")}" "--disable-warning=ExperimentalWarning" "${json.args[1].replace(/\\/g, "/")}" find`);
     // Idempotent: the rendered skill is the same bytes on the second run.
     expect((await omt(["install", "claude-code"], { mcp: undefined, skill: undefined })).out).toMatch(/already installed/i);
   });
@@ -208,9 +210,10 @@ describe("omt install claude-code --proactive (AC-025)", () => {
     const [group] = groups();
     expect(groups()).toHaveLength(1);
     expect(group!.hooks[0]).toMatchObject({ command: process.execPath, timeout: 5 });
-    expect(group!.hooks[0]!.args).toHaveLength(1);
-    expect(group!.hooks[0]!.args[0]).toMatch(/packages[\\/]cli[\\/]src[\\/]hook\.ts$/);
-    expect(existsSync(group!.hooks[0]!.args[0]!)).toBe(true);
+    expect(group!.hooks[0]!.args).toHaveLength(2);
+    expect(group!.hooks[0]!.args[0]).toBe("--disable-warning=ExperimentalWarning");
+    expect(group!.hooks[0]!.args[1]).toMatch(/packages[\\/]cli[\\/]src[\\/]hook\.ts$/);
+    expect(existsSync(group!.hooks[0]!.args[1]!)).toBe(true);
     expect(readFileSync(prefsFile(), "utf8")).toMatch(/kind = "proactivity"[\s\S]*level = "contextual"/);
 
     const u = await omt(["uninstall", "claude-code"]);
