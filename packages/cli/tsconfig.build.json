@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.build.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "tsconfig.build.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../core/tsconfig.build.json"
+    },
+    {
+      "path": "../embeddings/tsconfig.build.json"
+    },
+    {
+      "path": "../harness/tsconfig.build.json"
+    },
+    {
+      "path": "../mcp/tsconfig.build.json"
+    },
+    {
+      "path": "../source-github/tsconfig.build.json"
+    }
+  ]
+}

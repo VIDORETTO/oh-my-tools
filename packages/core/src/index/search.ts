@@ -45,6 +45,23 @@ export const HYBRID_COVERAGE = 0.6;
 export const LEXICAL_COVERAGE = 0.25;
 const STRONG_FIELDS = ["name", "summary", "topics", "notes"] as const;
 
+/**
+ * Precision mode, for unrequested suggestions (the proactive hook, FD-001). Nobody asked, so a stray word must not
+ * surface anything: after dropping task words ("create", "need", "app"), the IDF-weighted share of the remaining
+ * words found in the name, summary, topics or notes must reach `STRICT_COVERAGE` and at least `STRICT_MIN_TERMS`
+ * distinct words must be there (README text alone never counts). A prompt with a single content word needs it matched.
+ */
+export const STRICT_COVERAGE = 0.5;
+export const STRICT_MIN_TERMS = 2;
+const TASK_WORDS = new Set(
+  (
+    "need needs want wants make makes build builds create creates generate generates write writes add implement implementation " +
+    "app apps application project projects file files script scripts tool tools code simple new quick help please just get set " +
+    "show shows done here there thing things way work works does let like also then now feature features function functions user users " +
+    "preciso precisamos queria criar crie fazer faca gerar gere arquivo arquivos projeto aplicativo ferramenta codigo"
+  ).split(" "),
+);
+
 /** Minimum cosine for a capability to enter by meaning. */
 export const VECTOR_FLOOR = 0.35;
 /** Capabilities that enter by meaning, at most: the closest few, so meaning adds without flooding. */
@@ -82,6 +99,16 @@ export type FindResult = z.infer<typeof FindResultSchema>;
 export interface VectorQuery {
   model: string;
   vector: Float32Array;
+}
+
+/** Strict (precision) check of one candidate against the content words of the goal. */
+function passesStrict(fields: Candidate["fields"], terms: readonly QueryTerm[], idf: readonly number[]): boolean {
+  if (terms.length === 0) return false;
+  const matched = matchedTerms(fields, terms);
+  const words = new Set(STRONG_FIELDS.flatMap((field) => matched[field] ?? []));
+  const hits = terms.filter((term) => words.has(term.word)).length;
+  if (terms.length === 1) return hits === 1;
+  return hits >= STRICT_MIN_TERMS && weightedCoverage(fields, terms, idf) >= STRICT_COVERAGE;
 }
 
 export interface FindQuery {
@@ -197,7 +224,7 @@ export function validateFindQuery(query: FindQuery): { goal: string; limit: numb
 export function search(
   db: DatabaseSync,
   query: FindQuery,
-  options: { hide?: ReadonlySet<FindItem["origin"]>; vector?: VectorQuery } = {},
+  options: { hide?: ReadonlySet<FindItem["origin"]>; vector?: VectorQuery; strict?: boolean } = {},
 ): FindResult {
   const { goal, limit } = validateFindQuery(query);
   const terms = queryTerms(goal);
@@ -206,7 +233,15 @@ export function search(
   const candidates = lexicalSearch(db, terms, CANDIDATES).filter((hit): hit is Candidate => visible(hit));
   if (options.vector === undefined) {
     const idf = candidates.length === 0 ? [] : termIdf(db, terms);
-    const covered = candidates.filter((candidate) => weightedCoverage(candidate.fields, terms, idf) >= LEXICAL_COVERAGE);
+    let covered: Candidate[];
+    if (options.strict === true) {
+      // Replaces the general floor: the share is measured over the content words only, and is much higher.
+      const content = terms.filter((term) => !TASK_WORDS.has(term.word) && !TASK_WORDS.has(term.text));
+      const contentIdf = candidates.length === 0 ? [] : termIdf(db, content);
+      covered = candidates.filter((candidate) => passesStrict(candidate.fields, content, contentIdf));
+    } else {
+      covered = candidates.filter((candidate) => weightedCoverage(candidate.fields, terms, idf) >= LEXICAL_COVERAGE);
+    }
     return { mode: "lexical", items: rankCandidates(covered, terms).slice(0, limit) };
   }
   // A goal with no meaningful word (only stopwords) asks for nothing; the model would still find something "close".

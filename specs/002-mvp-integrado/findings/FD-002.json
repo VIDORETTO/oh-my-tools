@@ -9,8 +9,13 @@
   "gap_type": "defect",
   "id": "FD-002",
   "origin": "spec",
+  "resolution": "Harness id read from the 2026-era request _meta client info and the 2025 initialize clientInfo, normalized (claude-code, codex, opencode, pi, oh-my-pi), with OMT_HARNESS as fallback.",
+  "resolution_evidence": [
+    "EV-026"
+  ],
+  "resolved_at": "2026-12-12T15:00:00+00:00",
   "severity": "minor",
   "source_ref": "TK-010",
-  "state": "open",
+  "state": "resolved",
   "summary": "suggested events record harness=null for Claude Code, Codex, OpenCode and oh-my-pi; only Pi's clientInfo was captured."
 }

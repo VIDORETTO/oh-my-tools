@@ -1,9 +1,17 @@
 {
   "name": "@oh-my-tools/cli",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "omt: command-line interface over @oh-my-tools/core.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VIDORETTO/oh-my-tools.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/VIDORETTO/oh-my-tools#readme",
+  "bugs": {
+    "url": "https://github.com/VIDORETTO/oh-my-tools/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=24.15.0"
@@ -15,18 +23,31 @@
     ".": "./src/run.ts"
   },
   "files": [
-    "src"
+    "dist"
   ],
   "dependencies": {
     "@clack/prompts": "1.9.0",
-    "@oh-my-tools/core": "0.0.0",
-    "@oh-my-tools/embeddings": "0.0.0",
-    "@oh-my-tools/harness": "0.0.0",
-    "@oh-my-tools/mcp": "0.0.0",
-    "@oh-my-tools/source-github": "0.0.0",
+    "@oh-my-tools/core": "0.1.0",
+    "@oh-my-tools/embeddings": "0.1.0",
+    "@oh-my-tools/harness": "0.1.0",
+    "@oh-my-tools/mcp": "0.1.0",
+    "@oh-my-tools/source-github": "0.1.0",
     "commander": "15.1.0"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.5.0"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/pack-manifest.mjs prepack",
+    "postpack": "node ../../scripts/pack-manifest.mjs postpack"
+  },
+  "keywords": [
+    "omt",
+    "mcp",
+    "catalog",
+    "coding-agents"
+  ]
 }

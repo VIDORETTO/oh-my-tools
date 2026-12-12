@@ -17,9 +17,9 @@ export function registerFeedbackTool(context: ToolContext): void {
       }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ capabilityId, outcome, reason, text }): Promise<ToolResult> => {
+    async ({ capabilityId, outcome, reason, text }, ctx): Promise<ToolResult> => {
       try {
-        const harness = context.harness();
+        const harness = context.harness(ctx);
         if (outcome === "note") {
           if (text === undefined || text.trim() === "") throw new OmtError("invalid_input", "A note needs the text.");
           const note = feedback.addNote(capabilityId, text);

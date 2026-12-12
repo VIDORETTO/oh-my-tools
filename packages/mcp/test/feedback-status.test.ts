@@ -93,3 +93,23 @@ describe("catalog_status", () => {
     expect(profile.notes[0].origin).not.toBe("");
   });
 });
+
+describe("harness id normalization (FD-002)", () => {
+  it.each([
+    ["claude-code", "claude-code"],
+    ["Claude Code", "claude-code"],
+    ["codex-mcp-client", "codex"],
+    ["opencode", "opencode"],
+    ["pi-coding-agent", "pi"],
+    ["oh-my-pi", "oh-my-pi"],
+    ["Some Odd/Client!", "some-odd-client"],
+  ])("%s -> %s", async (name, expected) => {
+    const other = await openSession({ clientName: name });
+    try {
+      await other.client.callTool({ name: "find_capabilities", arguments: { goal: "pdf", limit: 1 } });
+      expect(other.feedback.listEvents({ type: "suggested" })[0]?.harness).toBe(expected);
+    } finally {
+      await other.close();
+    }
+  });
+});

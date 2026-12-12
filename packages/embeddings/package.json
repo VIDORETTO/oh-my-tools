@@ -1,9 +1,17 @@
 {
   "name": "@oh-my-tools/embeddings",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Optional local multilingual embeddings for oh-my-tools (Model2Vec static model in pure JS, ADR-015).",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VIDORETTO/oh-my-tools.git",
+    "directory": "packages/embeddings"
+  },
+  "homepage": "https://github.com/VIDORETTO/oh-my-tools#readme",
+  "bugs": {
+    "url": "https://github.com/VIDORETTO/oh-my-tools/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=24.15.0"
@@ -12,9 +20,16 @@
     ".": "./src/index.ts"
   },
   "files": [
-    "src"
+    "dist"
   ],
   "dependencies": {
     "@huggingface/tokenizers": "0.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/pack-manifest.mjs prepack",
+    "postpack": "node ../../scripts/pack-manifest.mjs postpack"
   }
 }

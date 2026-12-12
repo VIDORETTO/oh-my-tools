@@ -196,6 +196,39 @@ describe("decide: what the hook says (AC-026)", () => {
   });
 });
 
+describe("decide: precision over recall (FD-001)", () => {
+  const names = (out: Awaited<ReturnType<typeof decide>>) => [...context(out).matchAll(/(\S+) \[(?:toolkit|owned|starred|external)\]/g)].map((m) => m[1]!);
+  const ask = async (text: string) => names(await decide(prompt(text), { env: env() }));
+
+  // Positives: every meaningful word of the prompt is in the name, summary, topics or notes of the item the user would want.
+  it.each([
+    ["I need to create a GIF from a screen recording of my app", "screen-gif"],
+    ["create a gif of my screen", "screen-gif"],
+    ["create a script to merge pdf files", "pdf-merge"],
+    ["I need to extract tables from a PDF", "pdf-extract"],
+    ["create a script to merge notes by tag", "notes-hub"],
+  ])("suggests for %s", async (text, expected) => {
+    setLevel("contextual");
+    expect(await ask(text)).toContain(expected);
+  });
+
+  // Negatives: generic overlaps (one word in a topic, or only in a README) must stay silent.
+  it.each([
+    "implement a kanban timer", // kanban-cli and pomodoro each cover one word
+    "create a dashboard to show the screen time of my app", // color-pick covers "screen" only
+    "I need to build a feature to merge notes into one report", // notes-hub mentions merge in its README only
+    "create a script to print my app logs to PDF", // pdf-gone covers "pdf" only
+  ])("stays silent for %s", async (text) => {
+    setLevel("contextual");
+    expect(await ask(text)).toEqual([]);
+  });
+
+  it("the GIF prompt suggests only what covers it, not items that share one generic word", async () => {
+    setLevel("contextual");
+    expect(await ask("I need to create a GIF from a screen recording of my app")).toEqual(["screen-gif"]);
+  });
+});
+
 describe("decide: cooldown through `suggested` events (AC-027)", () => {
   it("records what it suggested, and does not repeat it for 24 hours in the same project, but does after", async () => {
     setLevel("contextual");

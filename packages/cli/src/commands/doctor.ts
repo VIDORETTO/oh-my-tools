@@ -130,9 +130,14 @@ async function findSection(context: CommandContext): Promise<DoctorSection> {
   }
 }
 
+/** The script a harness launches: first argument that is not a Node flag (configs start with `--disable-warning=...`). */
+function scriptOf(args: readonly string[]): string | undefined {
+  return args.find((arg) => !arg.startsWith("-"));
+}
+
 async function serverSection(context: CommandContext, ctx: HarnessContext): Promise<DoctorSection> {
-  const script = ctx.mcp.args[0];
-  if (script !== undefined && script.endsWith(".ts") && !existsSync(script)) {
+  const script = scriptOf(ctx.mcp.args);
+  if (script !== undefined && /\.[cm]?[tj]s$/.test(script) && !existsSync(script)) {
     return section("mcp_server", "MCP server", [check("handshake", "problem", `The server file ${script} does not exist.`)]);
   }
   const env = { ...process.env, ...(context.deps.env ?? {}), OMT_DATA_DIR: ctx.dataDir };
@@ -155,7 +160,7 @@ async function harnessSection(adapter: HarnessAdapter, ctx: HarnessContext): Pro
   const verified = await adapter.verify(ctx, entry).catch((error: unknown) => ({ ok: false, checks: [{ name: "verify", ok: false, detail: String(error) }] }));
   for (const c of verified.checks) checks.push(check(c.name, c.ok ? "ok" : "problem", c.detail));
   // The entry must launch this omt: the file it points to has to exist (OT-006).
-  const script = ctx.mcp.args[0];
+  const script = scriptOf(ctx.mcp.args);
   if (script !== undefined) {
     const exists = ctx.fs.exists(script);
     checks.push(check("server_path", exists ? "ok" : "problem", exists ? `The server file ${script} exists.` : `The server file ${script} does not exist; ${title} cannot start omt. Run \`omt install ${adapter.id}\` again from the right checkout.`));

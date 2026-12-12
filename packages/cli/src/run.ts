@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { Command, CommanderError } from "commander";
 import { createCatalog, isOmtError, type Catalog } from "@oh-my-tools/core";
 import type { ExecFn as HarnessExecFn, HarnessFs, McpCommand, ProactivitySeam } from "@oh-my-tools/harness";
@@ -5,6 +6,9 @@ import type { ExecFn, KeyringStore } from "@oh-my-tools/source-github/credential
 import { commands, type CommandContext } from "./commands/registry.ts";
 import type { SearchModelInstaller } from "./commands/init.ts";
 import type { Prompter } from "./prompter.ts";
+
+/** This package's own version; `../package.json` is the package root from both `src/` and `dist/`. */
+const VERSION: string = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }).version;
 
 export interface Writable {
   write(chunk: string): unknown;
@@ -83,6 +87,7 @@ export async function run(argv: readonly string[], io: CliIo, deps: CliDeps = {}
 
   const program = new Command("omt")
     .description("Find the tools you already have, by goal.")
+    .version(VERSION, "-V, --version", "print the omt version")
     .exitOverride()
     .configureOutput({
       writeOut: (text) => io.stdout.write(text),

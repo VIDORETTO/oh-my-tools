@@ -9,8 +9,13 @@
   "gap_type": "quality",
   "id": "FD-001",
   "origin": "spec",
+  "resolution": "Hook uses a strict gate (catalog.find strict: ≥2 content terms in name/summary/topics/notes carrying ≥0.5 IDF weight, README-only hits ignored); the GIF probe on the real catalog now returns only ShareX. Proactive mode stays opt-in and labelled experimental.",
+  "resolution_evidence": [
+    "EV-026"
+  ],
+  "resolved_at": "2026-12-12T15:00:00+00:00",
   "severity": "major",
   "source_ref": "TK-010",
-  "state": "open",
+  "state": "resolved",
   "summary": "Proactive hook (lexical only) passes the gate with irrelevant items: for 'create a GIF from a screen recording' it injected hybrid-verify and decimen-optical-transfer."
 }

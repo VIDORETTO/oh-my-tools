@@ -18,7 +18,7 @@ afterEach(() => env.cleanup());
 const settings = () => join(env.home, ".claude", "settings.json");
 const ctx = () => ({ ...env.ctx, hook: FAKE_HOOK, proactivity: pro });
 const hooks = (): any[] => (getJsonValue(readFileSync(settings(), "utf8"), ["hooks", "UserPromptSubmit"]) as any[]) ?? [];
-const ours = (list: any[]) => list.filter((g) => g.hooks?.some((h: any) => h.command === FAKE_HOOK.command && h.args?.[0] === FAKE_HOOK.args[0]));
+const ours = (list: any[]) => list.filter((g) => g.hooks?.some((h: any) => h.command === FAKE_HOOK.command && h.args?.[1] === FAKE_HOOK.args[1]));
 
 const USER_SETTINGS = `{
   // my settings

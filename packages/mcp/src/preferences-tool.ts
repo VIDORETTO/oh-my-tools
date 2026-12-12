@@ -11,7 +11,7 @@ import {
   type ScopeKind,
   type SourceKey,
 } from "@oh-my-tools/core";
-import { failure, ok, type ToolContext, type ToolResult } from "./tools-support.ts";
+import { failure, ok, type RequestContextLike, type ToolContext, type ToolResult } from "./tools-support.ts";
 
 const ORIGINS = ["toolkit", "owned", "starred", "external"] as const;
 const SOURCE_KEYS = AVAILABLE_SOURCES.map((source) => source.key) as [SourceKey, ...SourceKey[]];
@@ -64,7 +64,7 @@ export function registerPreferencesTool(context: ToolContext): void {
     return out;
   }
 
-  async function add(args: Args): Promise<ToolResult> {
+  async function add(args: Args, ctx: RequestContextLike): Promise<ToolResult> {
     if (args.kind === undefined) throw new OmtError("preference_invalid", "add needs a kind: boost, rule, block or proactivity.");
     const target: Record<string, string[]> = {};
     for (const key of ["origin", "topic", "owner", "capability"] as const) if (args.target?.[key] !== undefined && args.target[key]!.length > 0) target[key] = args.target[key]!;
@@ -78,13 +78,13 @@ export function registerPreferencesTool(context: ToolContext): void {
       ...(args.scope === undefined ? {} : { scope: args.scope }),
       ...(args.statement === undefined ? {} : { statement: args.statement }),
       source: "agent",
-      created_by: context.harness() ?? "mcp",
+      created_by: context.harness(ctx) ?? "mcp",
     };
     const added = preferences.add(input as unknown as NewPreference);
     return ok({ preference: added.preference, overlaps: added.overlaps });
   }
 
-  function sources(args: Args): ToolResult {
+  function sources(args: Args, ctx: RequestContextLike): ToolResult {
     const config = loadConfig(configFile) ?? structuredClone(DEFAULT_CONFIG);
     const off = args.disable ?? [];
     const on = args.enable ?? [];
@@ -92,7 +92,7 @@ export function registerPreferencesTool(context: ToolContext): void {
       for (const key of off) config.sources[key] = false;
       for (const key of on) config.sources[key] = true;
       saveConfig(configFile, config);
-      context.audit("config.sources", `Sources changed: ${[...on.map((k) => `${k} on`), ...off.map((k) => `${k} off`)].join(", ")}`, { enable: on, disable: off, actor: context.harness() ?? "mcp" });
+      context.audit("config.sources", `Sources changed: ${[...on.map((k) => `${k} on`), ...off.map((k) => `${k} off`)].join(", ")}`, { enable: on, disable: off, actor: context.harness(ctx) ?? "mcp" });
       deps.onConfigChanged?.();
     }
     return ok({ sources: sourcesView(config) });
@@ -108,21 +108,21 @@ export function registerPreferencesTool(context: ToolContext): void {
       // `remove` deletes a preference, so the tool as a whole is marked destructive.
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
-    async (args): Promise<ToolResult> => {
+    async (args, ctx): Promise<ToolResult> => {
       try {
         switch (args.action) {
           case "list":
             return ok({ preferences: preferences.list(args.scope === undefined ? {} : { scope: args.scope as ScopeKind }) });
           case "add":
-            return await add(args);
+            return await add(args, ctx);
           case "remove": {
             if (args.id === undefined) throw new OmtError("preference_invalid", "remove needs the preference id.");
-            return ok({ removed: preferences.remove(args.id, { actor: context.harness() ?? "mcp" }) });
+            return ok({ removed: preferences.remove(args.id, { actor: context.harness(ctx) ?? "mcp" }) });
           }
           case "explain":
             return ok({ explanations: preferences.explain(args.id) });
           case "sources":
-            return sources(args);
+            return sources(args, ctx);
         }
       } catch (error) {
         return failure(error);

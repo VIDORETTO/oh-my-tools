@@ -82,7 +82,7 @@ describe("omt doctor (AC-024)", () => {
     await omt(["install", "claude-code"], { mcp: FAKE_MCP });
     const text = await omt(["doctor"], { mcp: FAKE_MCP });
     expect(text.code).toBe(1);
-    expect(text.out).toContain(`The server file ${FAKE_MCP.args[0]} does not exist`);
+    expect(text.out).toContain(`The server file ${FAKE_MCP.args[1]} does not exist`);
     expect(text.out).toMatch(/\d+ problem\(s\) found/);
     const report = json((await omt(["doctor", "--json"], { mcp: FAKE_MCP })).out);
     expect(report.ok).toBe(false);

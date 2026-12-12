@@ -15,6 +15,11 @@ export function ok(structured: Record<string, unknown>, text?: string): ToolResu
   return { content: [{ type: "text", text: text ?? JSON.stringify(structured, null, 2) }], structuredContent: structured };
 }
 
+/** The slice of the SDK's handler context that carries the per-request client info (2026-07-28 era). */
+export interface RequestContextLike {
+  mcpReq?: { envelope?: Record<string, unknown> | undefined } | undefined;
+}
+
 /** What each tool module receives. */
 export interface ToolContext {
   server: McpServer;
@@ -22,6 +27,7 @@ export interface ToolContext {
   preferences: PreferenceStore;
   feedback: Feedback;
   project: Project | null;
-  harness: () => string | undefined;
+  /** The calling harness' stable id; pass the handler's `ctx` so the 2026-07-28 per-request client info is used. */
+  harness: (ctx?: RequestContextLike) => string | undefined;
   audit: (action: string, summary: string, details?: Record<string, unknown>) => void;
 }

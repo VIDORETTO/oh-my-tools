@@ -68,7 +68,7 @@ export async function decide(input: unknown, deps: HookDeps = {}): Promise<HookO
   if (!core.wantsSuggestion(level, goal)) return null;
 
   const catalog = core.createCatalog({ dataDir, embedder: deps.embedder ?? null });
-  const result = await catalog.find({ goal, limit: 5 }, { project });
+  const result = await catalog.find({ goal, limit: 5 }, { project, strict: true });
   const feedback = core.createFeedback({ dataDir, ...(deps.now === undefined ? {} : { clock: deps.now }) });
   const events = feedback.listEvents({ project: project?.id ?? null, limit: 200 });
   const picked = core.selectSuggestions({ level, mode: result.mode, items: result.items, events, now: (deps.now ?? (() => new Date()))() });

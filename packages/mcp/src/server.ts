@@ -17,10 +17,11 @@ import {
 } from "@oh-my-tools/core";
 import pkg from "../package.json" with { type: "json" };
 import type { BackgroundSync } from "./background-sync.ts";
+import { resolveHarness } from "./harness-id.ts";
 import { registerFeedbackTool } from "./feedback-tool.ts";
 import { registerPreferencesTool } from "./preferences-tool.ts";
 import { registerStatusTool } from "./status-tool.ts";
-import { failure, ok, type ToolContext, type ToolResult } from "./tools-support.ts";
+import { failure, ok, type RequestContextLike, type ToolContext, type ToolResult } from "./tools-support.ts";
 
 /** What the server needs from the world. */
 export interface OmtServerDeps {
@@ -60,8 +61,8 @@ export function createOmtServer(deps: OmtServerDeps): McpServer {
   const project = deps.project ?? null;
   const preferences = deps.preferences ?? createPreferenceStore({ dataDir, project, session: true });
   const feedback = deps.feedback ?? createFeedback({ dataDir });
-  /** The client's name from the handshake (e.g. `claude-code`), when it gave one. */
-  const harness = (): string | undefined => server.server.getClientVersion()?.name;
+  /** The client's stable id (e.g. `claude-code`) from the request envelope (2026 era), the handshake (2025 era) or `OMT_HARNESS`. */
+  const harness = (ctx?: RequestContextLike): string | undefined => resolveHarness(ctx, () => server.server.getClientVersion());
   const stderr = (message: string) => process.stderr.write(`omt mcp: ${message}\n`);
 
   server.registerTool(
@@ -78,13 +79,14 @@ export function createOmtServer(deps: OmtServerDeps): McpServer {
       // Read-only for the user: the `suggested` event is bookkeeping in omt's own data, so harnesses must not ask approval for every search.
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
-    async ({ goal, limit }): Promise<ToolResult> => {
+    async ({ goal, limit }, ctx): Promise<ToolResult> => {
       try {
+        const caller = harness(ctx);
         const result = await deps.catalog.find({ goal, limit: limit ?? DEFAULT_LIMIT }, deps.project === undefined ? {} : { project: deps.project });
         // Each item shown is a `suggested` event (FR-011). A failure here never costs the user the answer.
         for (const item of result.items) {
           try {
-            feedback.recordEvent({ type: "suggested", capabilityId: item.id, ...(project === null ? {} : { project: project.id }), ...(harness() === undefined ? {} : { harness: harness()! }) });
+            feedback.recordEvent({ type: "suggested", capabilityId: item.id, ...(project === null ? {} : { project: project.id }), ...(caller === undefined ? {} : { harness: caller }) });
           } catch (error) {
             stderr(`could not record the suggestion of ${item.id}: ${error instanceof Error ? error.message : String(error)}`);
           }

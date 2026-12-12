@@ -11,6 +11,9 @@
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.base.json",
+    "build": "tsc -b tsconfig.build.json && node scripts/copy-assets.mjs",
+    "clean": "node scripts/copy-assets.mjs clean",
+    "pack:check": "node scripts/pack-check.mjs",
     "test": "vitest run",
     "check": "npm run typecheck && npm run test",
     "eval:local": "tsx packages/cli/src/bin.ts eval --golden eval/local/golden.toml --min-recall5 0.75",
