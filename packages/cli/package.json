@@ -17,12 +17,13 @@
     "node": ">=24.15.0"
   },
   "bin": {
-    "omt": "./src/bin.ts"
+    "omt": "bin/omt.mjs"
   },
   "exports": {
     ".": "./src/run.ts"
   },
   "files": [
+    "bin",
     "dist"
   ],
   "dependencies": {
