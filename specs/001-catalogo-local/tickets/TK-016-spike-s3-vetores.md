@@ -1,21 +1,30 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-016
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-007, TK-013, TK-015]
-requirement_refs: [FR-017, FR-019]
-acceptance_refs: [AC-012, AC-013, AC-017]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [packages/embeddings, packages/core/src/index/vector.ts, packages/core/src/index/fusion.ts, packages/core/src/store/migrations/005_vectors.sql, packages/core/test/find-hybrid.test.ts, scripts/spikes/s3-embeddings.ts, docs/spikes/S3-embeddings.md, docs/adr/ADR-015-embeddings.md, packages/cli/src/commands/init.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Sol/Opus","reasoning_effort":"high","execution_mode":"new_session","reason":"Decisão com várias alternativas credíveis (estático, ONNX, só lexical) e retrabalho caro; precisa comparar medições e reconciliar latência, tamanho e Recall antes de implementar."}
+status: done
+ticket_revision: 9
+requires: ["TK-007", "TK-013", "TK-015"]
+requirement_refs: ["FR-017", "FR-019"]
+acceptance_refs: ["AC-012", "AC-013", "AC-017"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["packages/embeddings", "packages/core/src/index/vector.ts", "packages/core/src/index/fusion.ts", "packages/core/src/store/migrations/005_vectors.sql", "packages/core/test/find-hybrid.test.ts", "scripts/spikes/s3-embeddings.ts", "docs/spikes/S3-embeddings.md", "docs/adr/ADR-015-embeddings.md", "packages/cli/src/commands/init.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "high", "execution_mode": "new_session", "reason": "Decisão com várias alternativas credíveis (estático, ONNX, só lexical) e retrabalho caro; precisa comparar medições e reconciliar latência, tamanho e Recall antes de implementar."}
+last_update: Re-verified with FD-021 lexical floor and golden remap; reviewed by coordinator.
 ---
+
+
+
+
+
+
+
+
 
 # TK-016 — Spike S3, índice vetorial multilíngue e busca híbrida
 

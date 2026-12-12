@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-018"
+  ],
+  "check_id": "f2-tk001",
+  "cwd": ".",
+  "duration_s": 9.04,
+  "environment": "Windows 11 Pro, Node v25.2.1",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-001",
+  "input_fingerprints": {
+    "packages/cli/src/commands/find.ts": "18812147fc07605ceabb136d45753e72b58790b93251151b90d2df7f45699618",
+    "packages/core/src/audit": "920055de59a62919182206e11a7588d9836dba25ef31ed539fa1981f1431beee",
+    "packages/core/src/catalog.ts": "dcb4f96cea129fc79f521c60d6f7beae376bc9537e3bc5712703dc34beb177d8",
+    "packages/core/src/project.ts": "fb4a3fecb48d09b3969591bb3864ddaacfd592288cc79bc3f1eec5d954a5b0fc",
+    "packages/core/src/recommend/format.ts": "44707007cac4d90c2931e5749848c6942870bd37c7e7fa014140a0ee95c457d4",
+    "packages/core/src/sync/engine.ts": "204d6f7b83cdfce0d5f66b06264c23446fc9a594503153c790e44325114df906",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/core/src/audit",
+    "packages/core/src/project.ts",
+    "packages/core/src/recommend/format.ts",
+    "packages/cli/src/commands/find.ts",
+    "packages/core/src/sync/engine.ts",
+    "packages/core/src/catalog.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 9.04s",
+  "output_sha256": "fe3b581786e0928dcf3477db5388aac25ae3888bf83cd8a7390207b0c5c8c1ac",
+  "procedure": "npx vitest run packages/core/test/audit.test.ts packages/core/test/project.test.ts packages/core/test/format.test.ts packages/cli/test/find.test.ts packages/core/test/sync-initial.test.ts",
+  "result": "passed",
+  "tested_revision": "local:b71187b0a216e2e1252d428bd5055309fc1e499594d299d1b898d63ccf8afe12",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-11T02:14:48+00:00"
+}

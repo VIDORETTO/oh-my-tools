@@ -1,0 +1,16 @@
+{
+  "area": "packages/core/src/sync/engine.ts",
+  "consequence": "TK-013 (setup) deve gravar o node id ou atualizar o nome do toolkit quando a sync vê a renomeação.",
+  "created_at": "2026-12-09T02:17:16+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/sync/engine.ts|FR-004",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/test/sync-t2.test.ts ('a renamed toolkit...' configura os dois nomes)",
+  "fix_ticket": "TK-013",
+  "gap_type": "partial",
+  "id": "FD-011",
+  "origin": "spec",
+  "severity": "note",
+  "source_ref": "FR-004",
+  "state": "open",
+  "summary": "Toolkit é designado por nome owner/repo (SyncConfig.toolkits, opção config.toolkits de createCatalog); não há ainda campo no arquivo de configuração. Se o toolkit for renomeado ou transferido, ele perde a origem toolkit até a configuração ser atualizada (as capacidades T2 seguem pelo alias se o repositório for próprio)."
+}

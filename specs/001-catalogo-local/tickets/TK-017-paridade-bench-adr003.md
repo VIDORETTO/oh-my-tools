@@ -1,21 +1,32 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-017
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-010, TK-016]
-requirement_refs: [FR-021, FR-026, FR-027]
-acceptance_refs: [AC-042, AC-043]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [packages/cli/test/parity.test.ts, packages/core/test/library-errors.test.ts, scripts/bench.ts, scripts/bench, docs/adr/ADR-003-storage.md]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Paridade e erros são testes diretos; o bench exige gerar 2 mil repositórios sintéticos e medir com cuidado para decidir o ADR-003."}
+status: done
+ticket_revision: 11
+requires: ["TK-010", "TK-016"]
+requirement_refs: ["FR-021", "FR-026", "FR-027"]
+acceptance_refs: ["AC-042", "AC-043"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["packages/cli/test/parity.test.ts", "packages/core/test/library-errors.test.ts", "scripts/bench.ts", "scripts/bench", "docs/adr/ADR-003-storage.md"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Paridade e erros são testes diretos; o bench exige gerar 2 mil repositórios sintéticos e medir com cuidado para decidir o ADR-003."}
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
 
 # TK-017 — Paridade biblioteca × CLI, erros tipados e bench de escala
 

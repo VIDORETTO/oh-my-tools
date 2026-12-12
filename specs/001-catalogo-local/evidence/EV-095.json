@@ -1,0 +1,30 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-003"
+  ],
+  "check_id": "tk013-manual-init",
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1, Git Bash; real gh CLI session; data dir %APPDATA%\\oh-my-tools (existing config.toml and index.db with 478 capabilities), commit 5622888 + spec/plan rev 2.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-095",
+  "input_fingerprints": {
+    "packages/cli/src/commands/init.ts": "f744ed327b98be71164461e4552c26896767e61c5545e64ba121093c79d39d8f",
+    "packages/cli/src/prompter.ts": "d667e168e1ddece7465a3cd08e2c4a08cf7c87ae3f1b619e2b66db51dbec1bff",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/cli/src/commands/init.ts",
+    "packages/cli/src/prompter.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Re-run on an already configured data dir, so the sync was incremental (1 repository), not a cold first sync; the cold first sync (193 repositories, 105.4 s) was observed in the previous run of this check. The existing data dir was not wiped to avoid deleting the author's catalog.",
+  "observations": "exit=0; 10 s. Existing setup detected, current choices offered as defaults. gh session reused without asking for a token; screen says oh-my-tools only makes read requests; write scopes (gist, repo) detected and noted. Questions in plain language with recommended defaults (sign-in, sources owned+starred, toolkits none, forks when_ahead); config.toml written and readable; regex scan for ghp_/gho_/ghu_/ghs_/github_pat_ in output and config.toml: 0 hits. Sync after setup: incremental, 1 repository changed (1 own) in 8.0 s; catalog 478 capabilities; GitHub 2 API calls (2 GraphQL points); no AI model used.",
+  "procedure": "Manual, authorized by the author on 2026-12-09: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync",
+  "result": "passed",
+  "tested_revision": "local:224c7269661a1a416b5efcdb6eafb9c2ab555ca82d954bab8021d2a5b934dd3b",
+  "ticket": "TK-013",
+  "timestamp": "2026-12-10T01:47:22+00:00"
+}

@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-025",
+    "AC-026",
+    "AC-027"
+  ],
+  "check_id": "f2-tk009",
+  "cwd": ".",
+  "duration_s": 4.01,
+  "environment": "Windows 11 Pro, Node v25.2.1",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-023",
+  "input_fingerprints": {
+    "docs/spikes/S4-hook-latency.md": "2e3e16add7a44bd86b87537aaf261d7ec43c7fa0fd1ea71e2da97af67cb23280",
+    "packages/cli/src/commands/install.ts": "939b29088d2626dd257e3600692209f2d2c2143cb2f69717fe7453dc4512ef06",
+    "packages/cli/src/hook.ts": "7e21a1edc5c5b57bbbeb0fec4049e27143de51a87bc1008d713aaf21dcfc24c1",
+    "packages/core/src/recommend/gate.ts": "8032fd406b10a9ffc831bdb25d487a12b6d2c72bcb052f6bcb3faa1dd6ae6cc9",
+    "packages/harness": "94735ff2e1be4328d25f5ca631fa40cd933941388cbd6f33156a6926e6aeb829",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/cli/src/hook.ts",
+    "packages/core/src/recommend/gate.ts",
+    "packages/harness",
+    "packages/cli/src/commands/install.ts",
+    "docs/spikes/S4-hook-latency.md",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 4.01s",
+  "output_sha256": "b06857d601a9c46bb38192045bd7265d09c87a92f93e528bf13cccaa7e1bc6ef",
+  "procedure": "npx vitest run packages/cli/test/hook.test.ts packages/harness/test packages/cli/test/install.test.ts",
+  "result": "passed",
+  "tested_revision": "local:8512b28a37ba07af159c03ce54cc466ba1eca6b5c4c36be29a94d7f72348cbea",
+  "ticket": "TK-009",
+  "timestamp": "2026-12-12T13:01:50+00:00"
+}

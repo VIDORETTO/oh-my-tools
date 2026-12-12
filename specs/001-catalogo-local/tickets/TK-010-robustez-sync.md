@@ -1,21 +1,43 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-010
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-008]
-requirement_refs: [FR-012]
-acceptance_refs: [AC-028, AC-029, AC-030]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [packages/core/src/sync/lock.ts, packages/core/src/sync/budget.ts, packages/core/test/sync-ratelimit.test.ts, packages/cli/test/sync-process.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Sol/Opus","reasoning_effort":"medium","execution_mode":"direct","reason":"Concorrência entre processos, WAL, transações e retomada após morte do processo exigem raciocínio cuidadoso e testes com processos reais."}
+status: done
+ticket_revision: 22
+requires: ["TK-008"]
+requirement_refs: ["FR-012"]
+acceptance_refs: ["AC-028", "AC-029", "AC-030"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["packages/core/src/sync/lock.ts", "packages/core/src/sync/budget.ts", "packages/core/test/sync-ratelimit.test.ts", "packages/cli/test/sync-process.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Sol/Opus", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Concorrência entre processos, WAL, transações e retomada após morte do processo exigem raciocínio cuidadoso e testes com processos reais."}
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-010 — Lock, limite de taxa, interrupção e orçamento
 

@@ -1,21 +1,37 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-013
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-003, TK-006, TK-009]
-requirement_refs: [FR-004, FR-007]
-acceptance_refs: [AC-001, AC-003, AC-004, AC-005, AC-006]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [packages/cli/src/commands/init.ts, packages/cli/src/commands/config.ts, packages/cli/src/prompter.ts, packages/core/src/config/sources.ts, packages/cli/test/init.test.ts, packages/cli/test/config.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Fluxo interativo com Prompter testável, reversibilidade de fontes e reaproveitamento das credenciais; a qualidade do texto em linguagem leiga pede atenção."}
+status: done
+ticket_revision: 16
+requires: ["TK-003", "TK-006", "TK-009"]
+requirement_refs: ["FR-004", "FR-007"]
+acceptance_refs: ["AC-001", "AC-003", "AC-004", "AC-005", "AC-006"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["packages/cli/src/commands/init.ts", "packages/cli/src/commands/config.ts", "packages/cli/src/prompter.ts", "packages/core/src/config/sources.ts", "packages/cli/test/init.test.ts", "packages/cli/test/config.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Fluxo interativo com Prompter testável, reversibilidade de fontes e reaproveitamento das credenciais; a qualidade do texto em linguagem leiga pede atenção."}
+last_update: Re-verified after FD-024 (omt config search) helper extraction; reviewed by coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-013 — Setup e configuração em linguagem simples
 

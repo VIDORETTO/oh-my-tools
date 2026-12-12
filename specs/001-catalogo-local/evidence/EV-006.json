@@ -1,0 +1,41 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-check",
+  "cwd": ".",
+  "duration_s": 5.81,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; vitest EBADENGINE warning, node:sqlite ExperimentalWarning), npm workspaces",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-006",
+  "input_fingerprints": {
+    "package.json": "4f5dd20c721266ff1b092459c7a33f5932fe4ba73bc05d72ca67ca62ca58d259",
+    "packages/cli": "6c44feb7cdaee0777788491b40b2f4c03f8896fc7302791ea67061ad31553384",
+    "packages/core": "552f9c13a051e1fc77dec5bc866e6ce719df07a53582ea8526faf36f2cd2a04e",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f",
+    "tsconfig.base.json": "e9babccdca7c490f9185e3f96cbb1aa34181f53e74d5a6f7ba09750a68a91d8c",
+    "vitest.config.ts": "a0bbdb9adb4323658a4be9ae857bb9bcf039be76a1d16e0902656b94f0fcda2a"
+  },
+  "input_paths": [
+    "package.json",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "packages/core",
+    "packages/cli",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Evidence invalidated because an input changed.",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 5.81s",
+  "output_sha256": "04ae648e005a67a0a72d4a16f3fb99460b2a2b1a53157131e1d0ce60e7cbc9f4",
+  "procedure": "npm install && npm run check",
+  "result": "stale",
+  "tested_revision": "local:7137590d9dd0783ba4e9f491f8cdd3fd46876603e330912a60ccb8c3d584055f",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-08T00:50:13+00:00"
+}

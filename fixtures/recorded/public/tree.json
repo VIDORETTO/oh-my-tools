@@ -1,0 +1,99 @@
+{
+  "request": {
+    "route": "GET /repos/{owner}/{repo}/git/trees/{tree_sha}",
+    "params": {
+      "recursive": "1"
+    }
+  },
+  "status": 200,
+  "headers": {
+    "etag": "W/\"875f91df952add9a75728e7c0f47f9ab58e5108f32f7ade79a5644ebf3c0c6ee\"",
+    "x-ratelimit-limit": "5000",
+    "x-ratelimit-remaining": "4996"
+  },
+  "data": {
+    "sha": "37d3ae3f03084f2fc746e313fde99ccc37d77b8a",
+    "url": "https://api.github.com/repos/fixture-user/fixture-user/git/trees/37d3ae3f03084f2fc746e313fde99ccc37d77b8a",
+    "tree": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de13c2ecc54931cd03a9da391cb8daa0a4eeef90",
+        "size": 9205,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/de13c2ecc54931cd03a9da391cb8daa0a4eeef90"
+      },
+      {
+        "path": "assets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "92ed21047c687d00fb83b8b23aadb66448b9ea36",
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/trees/92ed21047c687d00fb83b8b23aadb66448b9ea36"
+      },
+      {
+        "path": "assets/areas-de-atuacao.webp",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "80c0e2e9baa567c9b729e4e8473789bc0a2be067",
+        "size": 57070,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/80c0e2e9baa567c9b729e4e8473789bc0a2be067"
+      },
+      {
+        "path": "assets/banner.webp",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70c0e1bd420590ebd72dee0f052e818c95dcb959",
+        "size": 114350,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/70c0e1bd420590ebd72dee0f052e818c95dcb959"
+      },
+      {
+        "path": "assets/python.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11139c6a14040244513d9f19fc0fe8c9e82c0d30",
+        "size": 373,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/11139c6a14040244513d9f19fc0fe8c9e82c0d30"
+      },
+      {
+        "path": "assets/rust.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bcb2e54148d03dadf99f7f5ed8ac73f35d7a23df",
+        "size": 367,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/bcb2e54148d03dadf99f7f5ed8ac73f35d7a23df"
+      },
+      {
+        "path": "assets/typescript.svg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb9f7814e41820af8abe0e2adf419eefc53c717e",
+        "size": 387,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/fb9f7814e41820af8abe0e2adf419eefc53c717e"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0d44fa6439fa58b6e2558b53d071d1976d418ec9",
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/trees/0d44fa6439fa58b6e2558b53d071d1976d418ec9"
+      },
+      {
+        "path": "docs/fontes-e-artes.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4fb8d79418761d47318eb1f892c88201a1d97cf3",
+        "size": 4041,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/4fb8d79418761d47318eb1f892c88201a1d97cf3"
+      },
+      {
+        "path": "docs/prompts-imagens.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "adea1e73d2bbf7fbc168dd96731ba61ac331061e",
+        "size": 2995,
+        "url": "https://api.github.com/repos/fixture-user/fixture-user/git/blobs/adea1e73d2bbf7fbc168dd96731ba61ac331061e"
+      }
+    ],
+    "truncated": false
+  }
+}

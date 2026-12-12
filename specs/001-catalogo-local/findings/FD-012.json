@@ -1,0 +1,16 @@
+{
+  "area": "packages/core/src/extract",
+  "consequence": "Calibrar e completar no TK-012 (spike S2 com toolkits reais). TK-012 (S2): o limiar de coleção não foi exercitado (nos três repositórios lidos, 100% dos filhos de cada coleção tinham README ou manifesto); detectores n8n/is_template/ai-catalog.json, subcapacidades de scripts/, .oh-my-tools.yaml e tipo da raiz sem coleções seguem sem dado real que os exija e ficam abertos como nota.",
+  "created_at": "2026-12-09T02:17:16+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/extract|FR-015",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/src/extract/segment.ts, packages/core/src/extract/detectors/builtin.ts",
+  "fix_ticket": "TK-012",
+  "gap_type": "partial",
+  "id": "FD-012",
+  "origin": "spec",
+  "severity": "note",
+  "source_ref": "FR-015",
+  "state": "open",
+  "summary": "Cobertura de MASTER §12.2/§12.3 além dos AC: sem detector de workflow n8n, de is_template, de ai-catalog.json nem subcapacidades de scripts/; Makefile/justfile só como tipo task; a raiz de um repositório próprio sem coleções não recebe tipo (fica repository/T1); .oh-my-tools.yaml (include/exclude/overrides) não lido; limiar de coleção 60% (50% com nome comum), mínimo 1 filho, pastas test/fixtures ignoradas."
+}

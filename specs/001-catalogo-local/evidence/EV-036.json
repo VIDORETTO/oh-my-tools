@@ -1,0 +1,44 @@
+{
+  "acceptance_refs": [
+    "AC-036",
+    "AC-037",
+    "AC-038"
+  ],
+  "check_id": "tk005-sanitize",
+  "cwd": ".",
+  "duration_s": 38.48,
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-036",
+  "input_fingerprints": {
+    "packages/core/src/extract/card.ts": "fd9a61dd5a72ff96f4aecfaa3a19d5d29bd6afe808ef1b6e066afbe41cd70021",
+    "packages/core/src/extract/readme.ts": "156c5a4205a761b58b89712c397516ee0d30ab82cce8687738dc8fe3ceac3f25",
+    "packages/core/src/extract/sanitize.ts": "adb502199254513ee9ab7732e0fdda307b38f7a017b4df986cb02ab873eb22ed",
+    "packages/core/test/extract/sanitize.test.ts": "96210fcfa562d829453ef290dc5fef72d7458fed0c9bbffc9240b25076c99b77",
+    "packages/core/test/fixtures/readmes": "d7f18be6ef7ad51d51e6d717083c22d75d8f6b64119ed6444674a1927c9eacdd",
+    "packages/core/test/sync-initial.test.ts": "0bff09c545353ed78fd5d0b49ad861ad20bc558c2a21eaf41f4df01995a8bf71",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/core/src/extract/sanitize.ts",
+    "packages/core/src/extract/readme.ts",
+    "packages/core/src/extract/card.ts",
+    "packages/core/test/extract/sanitize.test.ts",
+    "packages/core/test/fixtures/readmes",
+    "packages/core/test/sync-initial.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Evidence invalidated because an input changed.",
+  "observations": "exit=0; 38.48s",
+  "output_sha256": "156d8ac3b9a939a3bacdbd7c9e94ec5cf1ae7b4956c8f63cfa59eb3b510d0970",
+  "procedure": "npx vitest run packages/core/test/extract/sanitize.test.ts packages/core/test/sync-initial.test.ts",
+  "result": "stale",
+  "tested_revision": "local:14fbc0e5e986a5c991acca536e3336c7ad0c169a7f69e79440a4cc875bd4059a",
+  "ticket": "TK-005",
+  "timestamp": "2026-12-09T02:14:23+00:00"
+}

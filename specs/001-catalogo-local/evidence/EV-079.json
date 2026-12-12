@@ -1,0 +1,29 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-ci",
+  "environment": "GitHub Actions run 48449018500 (PR #1, commit 5622888): ubuntu-latest/windows-latest × Node 24.x/26.x",
+  "evidence_refs": [
+    "https://github.com/VIDORETTO/oh-my-tools/actions/runs/48449018500"
+  ],
+  "execution_status": "executed",
+  "id": "EV-079",
+  "input_fingerprints": {
+    ".github/workflows/ci.yml": "c6819faa514e5982c4d72f1beab6c1034481196685cd9f563a412c4d6a17d386",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    ".github/workflows/ci.yml",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "gh run view 48449018500: 4/4 jobs passed (windows 24.x 6m51s, windows 26.x 6m45s, ubuntu 26.x 5m03s, ubuntu 24.x 5m02s); npm ci + npm run check green on clean runners.",
+  "procedure": "GitHub Actions .github/workflows/ci.yml: npm ci && npm run check on ubuntu-latest/windows-latest x Node 24.x/26.x (FR-029, SC-006)",
+  "result": "passed",
+  "tested_revision": "local:ba0541e495d0e55dc253df4c1e8f51484b9f76db87ee924f8aceddb17803e075",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-10T01:37:53+00:00"
+}

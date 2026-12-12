@@ -1,21 +1,45 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-003
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-001]
-requirement_refs: [FR-001]
-acceptance_refs: [AC-001, AC-002, AC-046]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [packages/core/src/sources/credentials.ts, packages/source-github/package.json, packages/source-github/src/client.ts, packages/source-github/src/credentials, packages/source-github/src/read-only.ts, packages/source-github/test/credentials.test.ts, packages/source-github/test/read-only.test.ts, packages/cli/src/commands/auth.ts, packages/cli/test/auth.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Toca segurança (vazamento de token, escrita na API) e integra subprocesso do gh, keyring nativo e ganchos do Octokit; precisa de diagnóstico cuidadoso."}
+status: done
+ticket_revision: 24
+requires: ["TK-001"]
+requirement_refs: ["FR-001"]
+acceptance_refs: ["AC-001", "AC-002", "AC-046"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["packages/core/src/sources/credentials.ts", "packages/source-github/package.json", "packages/source-github/src/client.ts", "packages/source-github/src/credentials", "packages/source-github/src/read-only.ts", "packages/source-github/test/credentials.test.ts", "packages/source-github/test/read-only.test.ts", "packages/cli/src/commands/auth.ts", "packages/cli/test/auth.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Toca segurança (vazamento de token, escrita na API) e integra subprocesso do gh, keyring nativo e ganchos do Octokit; precisa de diagnóstico cuidadoso."}
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-003 — Credenciais e cliente GitHub somente leitura
 

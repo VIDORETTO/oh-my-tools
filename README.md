@@ -2,7 +2,7 @@
 
 > Local-first capability catalog for AI agents: any agent, in any harness, finds the tools you already have, built or starred, at the right moment, and offers to reuse them.
 
-**Status:** planning complete for phase F0+F1; no code yet. The name is a codename until the public launch (F3).
+**Status:** F0, F1 and F2 done (`docs/spikes/F1-exit.md`, `docs/spikes/F2-exit.md`). Install: `npm install -g @oh-my-tools/cli` (see [`packages/cli/README.md`](packages/cli/README.md)). The name is a codename until the public launch (F3).
 
 ## Documentos
 
@@ -16,11 +16,23 @@
 
 ## Como continuar
 
-O planejamento usa o kit Hybrid (`.agents/skills/hybrid-*`, runner em `.hybrid/hybrid.py`). Próximo passo: em uma sessão nova, usar `hybrid-start` no effort `001-catalogo-local` e executar o TK-001.
+O planejamento usa o kit Hybrid (`.agents/skills/hybrid-*`, runner em `.hybrid/hybrid.py`). Próximo passo: em uma sessão nova, usar `hybrid-start` no effort `001-catalogo-local` e seguir o ticket que o `next` indicar.
 
 ```powershell
 python .hybrid/hybrid.py next --project . --effort 001-catalogo-local --json
 ```
+
+## Development
+
+Requires Node.js >= 24.15 (npm workspaces; no native build tools).
+
+```sh
+npm install
+npm run check        # typecheck + tests
+npx omt find "record the screen and make a GIF" --json
+```
+
+Packages: `packages/core` (`@oh-my-tools/core`, the library) and `packages/cli` (`@oh-my-tools/cli`, the `omt` binary). Data lives in the per-user data directory; set `OMT_DATA_DIR` to override it.
 
 ## License
 

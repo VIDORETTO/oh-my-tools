@@ -1,0 +1,37 @@
+{
+  "name": "@oh-my-tools/harness",
+  "version": "0.1.0",
+  "description": "Harness adapters for oh-my-tools: safe, reversible installation of the MCP server and the skill into coding-agent configs.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VIDORETTO/oh-my-tools.git",
+    "directory": "packages/harness"
+  },
+  "homepage": "https://github.com/VIDORETTO/oh-my-tools#readme",
+  "bugs": {
+    "url": "https://github.com/VIDORETTO/oh-my-tools/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "dependencies": {
+    "jsonc-parser": "3.3.1",
+    "smol-toml": "1.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/pack-manifest.mjs prepack",
+    "postpack": "node ../../scripts/pack-manifest.mjs postpack"
+  }
+}

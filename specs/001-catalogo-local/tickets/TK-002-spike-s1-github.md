@@ -1,21 +1,40 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-002
 effort: 001-catalogo-local
 type: spike
-status: ready
-ticket_revision: 1
-requires: [TK-001, TK-003]
-requirement_refs: [FR-008, FR-009]
-acceptance_refs: [AC-011, AC-020]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [scripts/spikes/s1-github-cost.ts, packages/source-github/src/queries, docs/spikes/S1-github-sync.md, docs/adr/ADR-004-sync-incremental.md, fixtures/recorded/public, fixtures/recorded/private]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Integração com a API real do GitHub e medição de custo por pontos exigem diagnóstico de formatos e limites ainda não observados."}
+status: done
+ticket_revision: 19
+requires: ["TK-001", "TK-003"]
+requirement_refs: ["FR-008", "FR-009"]
+acceptance_refs: ["AC-011", "AC-020"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["scripts/spikes/s1-github-cost.ts", "packages/source-github/src/queries", "docs/spikes/S1-github-sync.md", "docs/adr/ADR-004-sync-incremental.md", "fixtures/recorded/public", "fixtures/recorded/private"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Integração com a API real do GitHub e medição de custo por pontos exigem diagnóstico de formatos e limites ainda não observados."}
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-002 — Spike S1: custo real da sincronização GitHub
 

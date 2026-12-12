@@ -1,0 +1,21 @@
+{
+  "area": "packages/core/src/catalog.ts",
+  "consequence": "omt sync na CLI sempre usa a política padrão when_ahead até o TK-013 ligar config.toml a CreateCatalogOptions.config",
+  "created_at": "2026-12-08T01:04:30+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/catalog.ts|AC-008",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/src/catalog.ts CreateCatalogOptions.config; packages/core/test/sync-initial.test.ts",
+  "fix_ticket": "TK-013",
+  "gap_type": "partial",
+  "id": "FD-001",
+  "origin": "spec",
+  "severity": "minor",
+  "source_ref": "AC-008",
+  "state": "resolved",
+  "summary": "forks.count_as_owned chega pela opção config de createCatalog; o arquivo config.toml ainda não é lido (carregador é do TK-013).",
+  "resolved_at": "2026-12-09T22:00:00+00:00",
+  "resolution": "TK-013: createCatalog lê config.toml (loadConfig em packages/core/src/config/sources.ts); forks.count_as_owned e toolkits do arquivo chegam à sync, e a opção config de createCatalog só sobrescreve. omt init e omt config gravam o arquivo.",
+  "resolution_evidence": [
+    "EV-075"
+  ]
+}

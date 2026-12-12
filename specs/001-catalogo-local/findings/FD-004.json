@@ -1,0 +1,23 @@
+{
+  "area": "packages/cli/src/commands/sync.ts",
+  "consequence": "mudanças na ordem de provedores precisam ser feitas em dois lugares",
+  "created_at": "2026-12-08T01:04:30+00:00",
+  "dedupe_key": "001-catalogo-local|standards|duplication|packages/cli/src/commands/sync.ts|",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/cli/src/commands/sync.ts sync(); packages/cli/src/commands/auth.ts github()",
+  "fix_ticket": null,
+  "gap_type": "duplication",
+  "id": "FD-004",
+  "origin": "standards",
+  "severity": "note",
+  "source_ref": "",
+  "state": "resolved",
+  "summary": "sync.ts repete a montagem de credenciais (gh → keyring) que auth.ts já faz no helper privado github().",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "sync.ts usa o helper github(deps) exportado por auth.ts; a montagem de credenciais (gh -> keyring) fica num só lugar.",
+  "resolution_evidence": [
+    "EV-138",
+    "EV-151",
+    "EV-147"
+  ]
+}

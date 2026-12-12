@@ -1,0 +1,42 @@
+{
+  "active_ticket": null,
+  "authorization_refs": [],
+  "baseline": {
+    "kind": "git",
+    "ref": "a2d4bf322507bde1ab6d54a4aa91307a23f79bde"
+  },
+  "blockers": [],
+  "effort_id": "002-mvp-integrado",
+  "inputs": {
+    "contract": {
+      "fingerprint": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75",
+      "path": "specs/002-mvp-integrado/spec.md",
+      "revision": 1
+    },
+    "plan": {
+      "fingerprint": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+      "path": "specs/002-mvp-integrado/plan.md",
+      "revision": 1
+    }
+  },
+  "last_evidence": null,
+  "last_invalidation": {
+    "evidence": [],
+    "inputs": {
+      "contract": {
+        "current": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75",
+        "path": "specs/002-mvp-integrado/spec.md",
+        "recorded": "2426064a67a3a410efad99c97c98d57595e410d381943df1c897053368c3062c"
+      }
+    },
+    "timestamp": "2026-12-11T02:09:16+00:00"
+  },
+  "mode": "standard",
+  "next_action": "Registrar o entendimento necessário para a próxima entrega",
+  "pending_questions": [],
+  "phase": "discovery",
+  "revision": 2,
+  "schema_version": "1.0",
+  "status": "active",
+  "updated_at": "2026-12-11T02:09:16+00:00"
+}

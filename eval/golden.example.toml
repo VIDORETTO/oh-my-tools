@@ -1,0 +1,25 @@
+# Golden set de exemplo (fictício e público): consultas sobre o catálogo fictício dos testes
+# (packages/core/test/fixtures/catalog-fictional). Serve de modelo de formato e de teste de CI.
+# O golden real do autor fica em eval/local/ (fora do git).
+version = 1
+
+[[query]]
+text = "extrair tabelas de PDF"
+lang = "pt"
+expect = ["gh:ana/toolkit#tools/pdf-extract"]
+
+[[query]]
+text = "extract tables from PDF invoices"
+lang = "en"
+expect = ["gh:ana/toolkit#tools/pdf-extract", "gh:ds4sd/docling#"]
+
+[[query]]
+text = "generate strong passwords offline"
+lang = "en"
+expect = ["gh:ana/toolkit#tools/passgen"]
+
+[[query]]
+text = "receita de bolo de cenoura"
+lang = "pt"
+expect = []
+notes = "nada no catálogo cobre isso: a busca deve ficar em silêncio"

@@ -1,0 +1,32 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-003"
+  ],
+  "check_id": "tk013-manual-init",
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1, real GitHub (gh session)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-153",
+  "input_fingerprints": {
+    "packages/cli/src/commands/init.ts": "4e295386455b6c0e74a00e6ad0aaae591683842bbad3a5dc328870450fbdd718",
+    "packages/cli/src/prompter.ts": "d667e168e1ddece7465a3cd08e2c4a08cf7c87ae3f1b619e2b66db51dbec1bff",
+    "packages/cli/src/search-model.ts": "b6290fc6243e002c0b5c2edacea9665fca83f579614ac9f0a8db4588bfd417dd",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "packages/cli/src/commands/init.ts",
+    "packages/cli/src/search-model.ts",
+    "packages/cli/src/prompter.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 2 s. Existing setup detected, defaults offered; gh session reused without asking for a token; read-only statement and write-scope note shown; plain-language questions with recommended defaults; config.toml written. Token regex scan of output and config.toml: 0 hits. Sync: nothing changed (0.6 s), 479 capabilities, 1 API call (1 GraphQL point), no AI model. Model already installed: --yes asked nothing about the download.",
+  "procedure": "Manual, authorized by the author on 2026-12-10: npx tsx packages/cli/src/bin.ts init --yes with the real gh session on Windows, through the first real sync (re-run after FD-024 helper extraction)",
+  "result": "passed",
+  "tested_revision": "local:b283ce6d0b4b7a28b6273c002ec5ffe2b78be5425072a568fecbfa21a9edc8b7",
+  "ticket": "TK-013",
+  "timestamp": "2026-12-11T01:21:49+00:00"
+}

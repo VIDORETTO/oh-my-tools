@@ -1,0 +1,39 @@
+{
+  "acceptance_refs": [
+    "AC-011",
+    "AC-020"
+  ],
+  "check_id": "tk002-s1-script",
+  "cwd": ".",
+  "duration_s": 148.73,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; plan asks >=24.15), gh authenticated (keyring), real GitHub account of the author, read-only, authorized by the author",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-083",
+  "input_fingerprints": {
+    "packages/source-github/src/client.ts": "6a44fe6a9d59bcc08c4886c2b6adf44a88cdbf749d405df0a09ef9080354e0f9",
+    "packages/source-github/src/queries/graphql.ts": "87c71ae01e032d2f84276c515ae1557878af61a2f544734f100830fe5ccab49b",
+    "packages/source-github/src/queries/rest.ts": "2231ab1fa733d670092269bf043c7c4fc457508365af8d8d2f890ed961241b25",
+    "scripts/spikes/s1-github-cost.ts": "4a55a0fe7c1a71bffaabde16c296b6d12535fe4e6ae9c33aebf7d36667944a58",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    "scripts/spikes/s1-github-cost.ts",
+    "packages/source-github/src/queries/graphql.ts",
+    "packages/source-github/src/queries/rest.ts",
+    "packages/source-github/src/client.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 148.73s",
+  "output_sha256": "2b52cba8e1d927873eb395644944cc0f89114b406f4259d717dcfad39eb72f11",
+  "procedure": "npx tsx scripts/spikes/s1-github-cost.ts --out docs/spikes/S1-github-sync.md",
+  "result": "passed",
+  "tested_revision": "local:9c298dee4353029c15bdbd837c237e9f9c3cc8a22e194b8eadbe9e00faed5955",
+  "ticket": "TK-002",
+  "timestamp": "2026-12-10T01:40:58+00:00"
+}

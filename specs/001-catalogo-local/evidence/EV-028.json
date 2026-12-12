@@ -1,0 +1,41 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-046"
+  ],
+  "check_id": "tk003-tests",
+  "cwd": ".",
+  "duration_s": 2.25,
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1 (non-LTS; vitest EBADENGINE, node:sqlite ExperimentalWarning); FakeGitHub/fixtures only, no network; rerun after TK-008 (incremental sync, migration 004)",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-028",
+  "input_fingerprints": {
+    "packages/cli/src/commands/auth.ts": "261bd746303dd2393c97f0066d7b932d020c2c6bed5b193a654ba7519d6b2f14",
+    "packages/cli/test/auth.test.ts": "5aa922f60ca356e5292896c1271dd462f4cc62729cc21f24047c0357a22a71ff",
+    "packages/core/src/sources/credentials.ts": "e044da3dde0d3da92036a0dcdd8672b6f9689a9e3657a2ea42388d6e82559d70",
+    "packages/source-github": "5f4857fc77ceff117dc80a5ebdc927c23b14e5cc88b68a545f5d5cdee4eced90",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/core/src/sources/credentials.ts",
+    "packages/source-github",
+    "packages/cli/src/commands/auth.ts",
+    "packages/cli/test/auth.test.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Evidence invalidated because an input changed.",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 2.25s",
+  "output_sha256": "20c7b5478acb9cf603b40f9804130c52ba5cefd84bd9332c761c1d0877db638f",
+  "procedure": "npx vitest run packages/source-github/test/credentials.test.ts packages/source-github/test/read-only.test.ts packages/cli/test/auth.test.ts",
+  "result": "stale",
+  "tested_revision": "local:d56aa7a617386c2fd7046e5b89f5c4af42713afb39c7157eb26ec42b22fc4f74",
+  "ticket": "TK-003",
+  "timestamp": "2026-12-08T02:39:01+00:00"
+}

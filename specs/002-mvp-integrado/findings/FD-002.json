@@ -1,0 +1,21 @@
+{
+  "area": "packages/mcp/src/server.ts",
+  "consequence": "Per-harness feedback and cooldown attribution are incomplete; read client name from server/discover (2026 era) as well as initialize.",
+  "created_at": "2026-12-12T13:17:02+00:00",
+  "dedupe_key": "002-mvp-integrado|spec|defect|packages/mcp/src/server.ts|TK-010",
+  "effort": "002-mvp-integrado",
+  "evidence_location": "docs/spikes/F2-exit.md",
+  "fix_ticket": null,
+  "gap_type": "defect",
+  "id": "FD-002",
+  "origin": "spec",
+  "resolution": "Harness id read from the 2026-era request _meta client info and the 2025 initialize clientInfo, normalized (claude-code, codex, opencode, pi, oh-my-pi), with OMT_HARNESS as fallback.",
+  "resolution_evidence": [
+    "EV-026"
+  ],
+  "resolved_at": "2026-12-12T15:00:00+00:00",
+  "severity": "minor",
+  "source_ref": "TK-010",
+  "state": "resolved",
+  "summary": "suggested events record harness=null for Claude Code, Codex, OpenCode and oh-my-pi; only Pi's clientInfo was captured."
+}

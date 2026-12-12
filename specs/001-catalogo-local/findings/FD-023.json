@@ -1,0 +1,21 @@
+{
+  "area": "scripts",
+  "consequence": "",
+  "created_at": "2026-12-11T00:56:00+00:00",
+  "dedupe_key": "001-catalogo-local|standards|tooling|scripts|",
+  "effort": "001-catalogo-local",
+  "evidence_location": "",
+  "fix_ticket": null,
+  "gap_type": "tooling",
+  "id": "FD-023",
+  "origin": "standards",
+  "severity": "note",
+  "source_ref": "",
+  "state": "resolved",
+  "summary": "scripts/ (spike S3, bench, golden draft) ficam fora do npm run typecheck (tsconfig cobre só packages/).",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "tsconfig.base.json inclui scripts/**/*.ts; npm run typecheck cobre spike, bench e golden draft.",
+  "resolution_evidence": [
+    "EV-137"
+  ]
+}

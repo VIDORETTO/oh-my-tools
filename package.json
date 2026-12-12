@@ -1,0 +1,28 @@
+{
+  "name": "oh-my-tools-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.base.json",
+    "build": "tsc -b tsconfig.build.json && node scripts/copy-assets.mjs",
+    "clean": "node scripts/copy-assets.mjs clean",
+    "pack:check": "node scripts/pack-check.mjs",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "eval:local": "tsx packages/cli/src/bin.ts eval --golden eval/local/golden.toml --min-recall5 0.75",
+    "bench": "tsx scripts/bench.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

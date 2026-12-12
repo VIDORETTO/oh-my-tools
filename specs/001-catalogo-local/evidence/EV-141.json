@@ -1,0 +1,41 @@
+{
+  "acceptance_refs": [
+    "AC-011",
+    "AC-020"
+  ],
+  "check_id": "tk002-privacy",
+  "cwd": ".",
+  "duration_s": 0.13,
+  "environment": "Windows 11 Pro; re-run after S1 re-measurement 2026-12-10",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-141",
+  "input_fingerprints": {
+    ".gitignore": "51d51881417bf8401be0e44c31ec0e03012e365a1c25342297e5439442e1a931",
+    "docs/adr/ADR-004-sync-incremental.md": "e0f18227048b7ebd97a2fc9bb972c3bc2c650baa7dd6d2689ba7d8e722233c5b",
+    "docs/spikes/S1-github-sync.md": "936057594fea5b84b92ad85eda8ede68e3aeeb8ff1c4fba0955dfcc80353dc1b",
+    "fixtures/recorded/public": "b9ebe5dbdd12da8f997243c8cc1731ef5a18ca889ece031c6d395cc16a0ce342",
+    "packages/source-github/src/queries": "8a048c46a2f458c40c5efbaef8a26a57a9bc221e6c2ae3eb2f9d94b7627775ed",
+    "specs/001-catalogo-local/plan.md": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
+    "specs/001-catalogo-local/spec.md": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c"
+  },
+  "input_paths": [
+    ".gitignore",
+    "fixtures/recorded/public",
+    "docs/adr/ADR-004-sync-incremental.md",
+    "docs/spikes/S1-github-sync.md",
+    "packages/source-github/src/queries",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 0.13s",
+  "output_sha256": "9cad58f491b76eb3a8d24ea456627dfd92f9bc21d4d7dc2f8ece3a69bb21969a",
+  "procedure": "python -c \"import subprocess,glob,re,sys; subprocess.run(['git','check-ignore','fixtures/recorded/private/x'],check=True); hits=[f for f in glob.glob('fixtures/**/*.json',recursive=True) if re.search(r'ghp_|gho_|github_pat_',open(f,encoding='utf8').read())]; print('token hits:',hits); adr=open('docs/adr/ADR-004-sync-incremental.md',encoding='utf8').read(); ok='Status:** Decidido' in adr; print('ADR-004 decided:',ok); print('queries:',sorted(glob.glob('packages/source-github/src/queries/*.ts'))); sys.exit(1 if hits or not ok else 0)\"",
+  "result": "passed",
+  "tested_revision": "local:6f0ced0db43a8eaec7404e6ddb6239f0c7abc0b987010e1b50465b1c4941f406",
+  "ticket": "TK-002",
+  "timestamp": "2026-12-11T01:19:31+00:00"
+}

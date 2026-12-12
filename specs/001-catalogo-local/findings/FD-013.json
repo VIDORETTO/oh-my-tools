@@ -1,0 +1,22 @@
+{
+  "area": "packages/source-github/src/client.ts",
+  "consequence": "Com cota primária esgotada por outro uso da conta, omt sync pode ficar parado até ~1 h sem mensagem. Corrigir exige mudar client.ts (onRateLimit só aceitar retryAfter <= 60) e reexecutar a EV-008 do S1 com a conta real (pedir autorização).",
+  "created_at": "2026-12-09T02:34:42+00:00",
+  "dedupe_key": "001-catalogo-local|spec|deferred|packages/source-github/src/client.ts|AC-028",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/source-github/src/client.ts (throttle: retryCount < 1); packages/core/src/sync/budget.ts (MAX_RATE_WAIT_MS)",
+  "fix_ticket": null,
+  "gap_type": "deferred",
+  "id": "FD-013",
+  "origin": "spec",
+  "severity": "minor",
+  "source_ref": "AC-028",
+  "state": "resolved",
+  "summary": "Quando a cota primária acaba (x-ratelimit-remaining 0 ou GraphQL RATE_LIMITED) ou vem um limite secundário com o texto 'secondary rate', o plugin de throttling do Octokit (onRateLimit/onSecondaryRateLimit em client.ts) espera uma vez, em tempo real, até o reset indicado (até ~1 h), antes de o erro chegar ao núcleo. O limite de espera de 60 s e a parada com pendências do TK-010 (budget.ts) só valem para o que o Octokit não trata (403/429 com retry-after sem esse texto) e para a segunda ocorrência.",
+  "resolved_at": "2026-12-11T01:30:00+00:00",
+  "resolution": "onRateLimit/onSecondaryRateLimit só repetem uma vez quando retryAfter <= 60 s (MAX_THROTTLE_RETRY_S); esperas maiores chegam ao núcleo como rate_limited e a sync para com pendências (budget.ts). source.ts lê também data.errors do RATE_LIMITED. Teste: throttling.test.ts.",
+  "resolution_evidence": [
+    "EV-147",
+    "EV-138"
+  ]
+}

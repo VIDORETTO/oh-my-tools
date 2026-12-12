@@ -1,5 +1,5 @@
 {
-  "active_ticket": null,
+  "active_ticket": "TK-013",
   "authorization_refs": [],
   "baseline": {
     "kind": "inventory",
@@ -9,34 +9,34 @@
   "effort_id": "001-catalogo-local",
   "inputs": {
     "contract": {
-      "fingerprint": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f",
+      "fingerprint": "502117cbc883a3ecd8fcd75bd0d425a06a5aacefa6ea71db4fe0610748e9516c",
       "path": "specs/001-catalogo-local/spec.md",
-      "revision": 1
+      "revision": 2
     },
     "plan": {
-      "fingerprint": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+      "fingerprint": "c6d74fcbbfd435fd2f02a27ed2904ed9e50c5ab8c2fdabc57d8a90994039a75a",
       "path": "specs/001-catalogo-local/plan.md",
-      "revision": 1
+      "revision": 2
     }
   },
-  "last_evidence": null,
+  "last_evidence": "EV-075",
   "last_invalidation": {
-    "evidence": [],
-    "inputs": {
-      "plan": {
-        "current": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
-        "path": "specs/001-catalogo-local/plan.md",
-        "recorded": "e7e2120558ba467eb3bf49986f5847b5d60895a100f4ff0a459b2c830e8bfeda"
-      }
-    },
-    "timestamp": "2026-12-07T21:01:09+00:00"
+    "evidence": [
+      "EV-078",
+      "EV-088",
+      "EV-097"
+    ],
+    "inputs": {},
+    "timestamp": "2026-12-10T02:13:30+00:00"
   },
   "mode": "standard",
-  "next_action": "Nova sessão: hybrid-start em 001-catalogo-local e executar TK-001 (marco M1 = TK-001, TK-003, TK-002, TK-004)",
-  "pending_questions": [],
+  "next_action": "M4: TK-013 verified (EV-075, check-id tk013-setup; omt init/omt config, Prompter com @clack/prompts 1.9.0, config.toml lido em createCatalog, fonte desligada oculta origens no find; FD-001 resolvido). Manual omt init real NAO executado (EV-076 not_run): o autor roda no terminal interativo, com autorizacao do custo da sync real. Evidencias renovadas: EV-066 TK-001, EV-067/EV-068 TK-003 (EV-068 = auth status real autorizado), EV-069 TK-004, EV-070 TK-006, EV-071 TK-008, EV-072 TK-009, EV-073 TK-010, EV-074 TK-011; todos done. TK-012 verified aguardando /hybrid-review do M3 (verdade do dev-toolkit em s2-truth.json CONFIRMADA pelo autor em 2026-12-09). TK-007 implemented: autor decidiu que a executora rotule o golden set, mas isso exige emenda da spec (FR-024, SC-007) e do TK-007 via hybrid-specify, que o autor faz. Proximo: TK-014 (adaptador de fonte, requires TK-009), depois hybrid-review do M4. Suite: 238 testes.",
+  "pending_questions": [
+    "Autor: rodar /hybrid-review do M3 para fechar TK-012; emendar FR-024/SC-007/TK-007 (rotulos pela executora) com hybrid-specify; rodar omt init real (sync real) e informar a saida para registrar o manual do TK-013."
+  ],
   "phase": "implementation",
-  "revision": 6,
+  "revision": 31,
   "schema_version": "1.0",
   "status": "active",
-  "updated_at": "2026-12-07T21:01:09+00:00"
+  "updated_at": "2026-12-10T02:13:30+00:00"
 }

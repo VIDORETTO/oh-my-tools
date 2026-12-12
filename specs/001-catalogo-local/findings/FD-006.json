@@ -1,0 +1,21 @@
+{
+  "area": "packages/core/src/extract/card.ts",
+  "consequence": "A release tag with zero-width or bidi characters could reach omt show output; FR-018 asks for all third-party text to be sanitized before display.",
+  "created_at": "2026-12-08T02:19:29+00:00",
+  "dedupe_key": "001-catalogo-local|spec|partial|packages/core/src/extract/card.ts|FR-018",
+  "effort": "001-catalogo-local",
+  "evidence_location": "buildT1Card(): health.latestRelease = repo.latestRelease; license = repo.license",
+  "fix_ticket": "TK-011",
+  "gap_type": "partial",
+  "id": "FD-006",
+  "origin": "spec",
+  "resolution": "TK-011: buildT1Card passa license e latestRelease.tag por sanitizeInline (card.ts), como description, homepage e topics. Os comandos de uso derivados de manifestos (extract/usage.ts) só aceitam nomes que seguem as regras de nome do npm, do PyPI e do Cargo; os demais são descartados, então nenhum texto de terceiro vira comando de shell. Teste: show.test.ts, 'AC-034 ... FR-018 on license and release tag'.",
+  "resolution_evidence": [
+    "EV-056"
+  ],
+  "resolved_at": "2026-12-09T03:30:00+00:00",
+  "severity": "minor",
+  "source_ref": "FR-018",
+  "state": "resolved",
+  "summary": "latestRelease.tag and license name from third parties still enter the T1 card without sanitize(); not indexed nor shown by omt find today, but omt show (TK-011) will display the card."
+}

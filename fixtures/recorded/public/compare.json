@@ -1,0 +1,12 @@
+{
+  "request": {
+    "route": "GET /repos/{owner}/{repo}/compare/{basehead}"
+  },
+  "status": 200,
+  "data": {
+    "status": "behind",
+    "ahead_by": 0,
+    "behind_by": 5,
+    "total_commits": 0
+  }
+}

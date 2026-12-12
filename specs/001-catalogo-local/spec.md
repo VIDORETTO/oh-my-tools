@@ -2,7 +2,7 @@
 schema: hybrid/spec
 schema_version: "1.0"
 effort_id: 001-catalogo-local
-revision: 1
+revision: 2
 status: accepted
 profile: standard
 ---
@@ -201,7 +201,7 @@ Independent demonstration: rodar a suíte com uma conta e um toolkit fictícios 
 - **FR-021** (FR-INT-08, ADR-011) — O núcleo MUST ser uma biblioteca TypeScript (`@oh-my-tools/core`) que expõe sincronização, busca, detalhes, status e configuração; a CLI MUST ser uma camada fina sobre ela, e a biblioteca MUST NOT escrever no stdout nem encerrar o processo.
 - **FR-022** (§16.2) — `omt show` MUST mostrar uma capacidade em três níveis (resumo, uso, completo), com evidências `arquivo@sha` e proveniência.
 - **FR-023** (§19) — `omt eval` MUST calcular Recall@5, MRR e precisão de silêncio sobre um golden set e sair com erro quando uma métrica ficar abaixo do limiar configurado.
-- **FR-024** (§19.1) — O projeto MUST ter um golden set v0 com pelo menos 60 consultas reais do autor, em PT e EN, cerca de 30% rotuladas `none`. Dados de repositórios privados MUST NOT ser publicados no repositório público.
+- **FR-024** (§19.1) — O projeto MUST ter um golden set v0 com pelo menos 60 consultas, em PT e EN, cerca de 30% rotuladas `none`, escritas sobre o catálogo real do autor. Os rótulos (resultados esperados) são atribuídos pela executora, por decisão do autor em 2026-12-09 (revisão 2); o autor pode revisá-los e corrigi-los a qualquer momento. Dados de repositórios privados MUST NOT ser publicados no repositório público.
 - **FR-025** (§10.2) — Repositórios MUST ser identificados pelo identificador estável do GitHub; renomeações preservam a identidade e o ID antigo continua resolvendo; transferência de dono gera alerta de confiança; itens `gone` saem das buscas e mantêm o histórico.
 - **FR-026** (§9.5, NFR-09, NFR-10) — Os dados MUST ficar no diretório de dados do usuário de cada sistema operacional; a busca MUST funcionar sem rede depois da sincronização; MUST NOT haver telemetria remota.
 - **FR-027** (NFR-04, Q-07) — Sincronização, extração, indexação e busca MUST NOT exigir nem chamar LLM.
@@ -229,7 +229,7 @@ Independent demonstration: rodar a suíte com uma conta e um toolkit fictícios 
 - Dependency: conta GitHub do autor e `gh` autenticado na máquina do autor. State: observed.
 - Dependency: Node.js LTS instalado. State: observed (v24.20.0 na máquina do autor).
 - Dependency: repositório público do projeto no GitHub, criado pelo autor. State: pending (a pasta atual ainda não é repositório git).
-- Dependency: rotulagem do golden set v0 pelo autor (consultas reais e resultados esperados). State: pending.
+- Dependency: catálogo real do autor sincronizado, para a executora escrever e rotular o golden set v0 (decisão do autor em 2026-12-09). State: observed (sync real de 2026-12-09, 478 capacidades).
 
 ## Success criteria
 
@@ -241,7 +241,7 @@ Independent demonstration: rodar a suíte com uma conta e um toolkit fictícios 
 - **SC-004** — `omt find` com p95 abaixo de 150 ms sobre 5 mil capacidades, sem rede (NFR-01).
 - **SC-005** — Spikes S1, S2 e S3 com dados registrados; ADR-003, ADR-004, ADR-005 e o ADR do modelo de embeddings com status Decidido.
 - **SC-006** — Instalação limpa das dependências em Windows e Linux sem ferramentas de compilação nativa (NFR-12, parcial).
-- **SC-007** — Golden set v0 com pelo menos 60 consultas, PT e EN, cerca de 30% `none`.
+- **SC-007** — Golden set v0 com pelo menos 60 consultas, PT e EN, cerca de 30% `none`, rotulado pela executora sobre o catálogo real do autor.
 
 ### Post-delivery observation
 

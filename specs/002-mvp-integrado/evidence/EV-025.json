@@ -1,0 +1,36 @@
+{
+  "acceptance_refs": [
+    "AC-019",
+    "AC-020",
+    "AC-024"
+  ],
+  "check_id": "f2-tk010",
+  "cwd": ".",
+  "duration_s": 47.63,
+  "environment": "Windows 11 Pro, Node v25.2.1; author's real home; Claude Code 2.1.346, codex-cli 0.177.3, opencode 2.5.1, pi 1.10.0, omp 19.5.1",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-025",
+  "input_fingerprints": {
+    "MASTER.md": "86ca08a306268f68b76f40010971e987add5320325fff7249d1f3c6049dcb832",
+    "docs/spikes/F2-exit.md": "69714de78e6646e11b47b93a46ac67cc7bb909c5adade416b8839d23ec09d431",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "docs/spikes/F2-exit.md",
+    "MASTER.md",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 47.63s",
+  "output_sha256": "542c6558c28d2732969ee7fed59a227d426ceba982ae19fccbdaa8149f6cb4e0",
+  "procedure": "node --no-warnings packages/cli/src/bin.ts doctor --json && npm run eval:local && npm run check && npm run typecheck",
+  "result": "passed",
+  "tested_revision": "local:976b7af9d2867caa695ad7f17a7d9c6b89e02cd0b5e9aa3259a30a033888ab63",
+  "ticket": "TK-010",
+  "timestamp": "2026-12-12T13:18:47+00:00"
+}

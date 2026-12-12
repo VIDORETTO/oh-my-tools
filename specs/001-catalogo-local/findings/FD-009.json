@@ -1,0 +1,22 @@
+{
+  "area": "packages/core/src/store/catalog-repo.ts",
+  "consequence": "TK-010 acrescenta pendências e TK-011 define o erro de id inexistente com sugestão; convém tipar as pendências e o erro ali. Parte resolvida no TK-010 (EV-047): pendências tipadas (PendingWork em status.ts) e leitura única de sync_state (SYNC_STATE_SELECT/SyncStateRow). Falta o erro de id inexistente do show (invalid_input), no TK-011.",
+  "created_at": "2026-12-08T02:42:09+00:00",
+  "dedupe_key": "001-catalogo-local|standards|duplication|packages/core/src/store/catalog-repo.ts|",
+  "effort": "001-catalogo-local",
+  "evidence_location": "packages/core/src/store/catalog-repo.ts, packages/core/src/status.ts, packages/core/src/catalog.ts",
+  "fix_ticket": "TK-011",
+  "gap_type": "duplication",
+  "id": "FD-009",
+  "origin": "standards",
+  "resolution": "TK-011: id inexistente no show agora é o erro tipado capability_not_found, com OmtError.suggestions (ids próximos por distância de edição, incluindo aliases); a CLI imprime as sugestões no texto e no JSON (error.suggestions). As pendências tipadas (PendingWork) e a leitura única de sync_state já tinham saído no TK-010 (EV-047). Testes: show.test.ts (core e cli), AC-035.",
+  "resolution_evidence": [
+    "EV-047",
+    "EV-056"
+  ],
+  "resolved_at": "2026-12-09T03:30:00+00:00",
+  "severity": "note",
+  "source_ref": "",
+  "state": "resolved",
+  "summary": "getSyncState e listSyncStates repetem o tipo da linha de sync_state; 'pending' do status é string livre ('initial sync', 'full reconciliation due'), e show() usa invalid_input para id inexistente."
+}

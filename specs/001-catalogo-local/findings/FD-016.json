@@ -1,0 +1,21 @@
+{
+  "area": "eval/local/golden.toml",
+  "consequence": "FR-024/SC-007 nao cumpridos; TK-016 e TK-018 dependem do golden v0; status verified e prematuro.",
+  "created_at": "2026-12-10T02:03:40+00:00",
+  "dedupe_key": "001-catalogo-local|spec|missing|eval/local/golden.toml|FR-024",
+  "effort": "001-catalogo-local",
+  "evidence_location": "eval/local/; specs/001-catalogo-local/evidence/EV-088.json",
+  "fix_ticket": "TK-007",
+  "gap_type": "missing",
+  "id": "FD-016",
+  "origin": "spec",
+  "severity": "blocker",
+  "source_ref": "FR-024",
+  "state": "resolved",
+  "summary": "Golden set v0 rotulado inexistente: eval/local/golden.toml nao existe; ha so o rascunho de 2026-12-08 (80 consultas, 30% none, 35 PT/45 EN) com todos os itens '# TODO: confirmar'. EV-088 cobre apenas o parser; o segundo passo da validacao (>=60 consultas rotuladas pela executora, evidence add --executed) nao foi executado.",
+  "resolved_at": "2026-12-10T02:20:00+00:00",
+  "resolution": "TK-007: golden set v0 rotulado pela executora em eval/local/golden.toml (git-ignored), escrito sobre o catálogo real (478 capacidades, IDs conferidos): 81 consultas, 43 PT / 38 EN, 24 none (29,6%), sem TODO, válido por loadGolden. Registrado com evidence add --executed.",
+  "resolution_evidence": [
+    "EV-098"
+  ]
+}

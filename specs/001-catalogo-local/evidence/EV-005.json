@@ -1,0 +1,29 @@
+{
+  "acceptance_refs": [
+    "AC-001"
+  ],
+  "check_id": "tk003-manual-gh",
+  "environment": "Windows 11 Pro 10.0.26300, Node v25.2.1, gh authenticated",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "id": "EV-005",
+  "input_fingerprints": {
+    "packages/cli/src/commands/auth.ts": "261bd746303dd2393c97f0066d7b932d020c2c6bed5b193a654ba7519d6b2f14",
+    "packages/source-github/src/client.ts": "6a44fe6a9d59bcc08c4886c2b6adf44a88cdbf749d405df0a09ef9080354e0f9",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f"
+  },
+  "input_paths": [
+    "packages/cli/src/commands/auth.ts",
+    "packages/source-github/src/client.ts",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "AC-002 (real OS vault write) not exercised manually; covered with a fake keyring only. Evidence invalidated because an input changed.",
+  "observations": "Exit 0. Showed the author's account, credential source 'GitHub CLI (gh) session', read-only notice, and write-scope warning listing gist, repo. No token in the output.",
+  "procedure": "Manual, authorized by the author: npx omt auth status with the real gh session on Windows (one GET /user)",
+  "result": "stale",
+  "tested_revision": "local:dabef774faadd4d41722548b16ff6ef8d5c10a19ddfbae210aeb2278fdcbf1b7",
+  "ticket": "TK-003",
+  "timestamp": "2026-12-08T00:24:13+00:00"
+}

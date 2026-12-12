@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-019",
+    "AC-020",
+    "AC-021",
+    "AC-022",
+    "AC-023"
+  ],
+  "check_id": "f2-tk005",
+  "cwd": ".",
+  "duration_s": 1.49,
+  "environment": "Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-011",
+  "input_fingerprints": {
+    "packages/cli/src/commands/install.ts": "c00f5a6f34e8a2417a062ebba8e6037df24a79c7fe8e608b2efa5dd65fd1869b",
+    "packages/cli/src/commands/uninstall.ts": "e9c76c2b250e9c2a2619ab43484b36c22d8285fa18c6923195dee28daf64b1f1",
+    "packages/cli/test/install.test.ts": "355a0b727e13a33e64bb669f133bd38d221f770ea1a3867ae6013b0149e322f4",
+    "packages/harness": "4385266d9b1893028d3ea56c695ba8bef3aaf502e22e03f5c27f7ffa8e0d2861",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/harness",
+    "packages/cli/src/commands/install.ts",
+    "packages/cli/src/commands/uninstall.ts",
+    "packages/cli/test/install.test.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 1.49s",
+  "output_sha256": "33734922e90359a8a7ac315fd9bfce7c5fadea5f35586a14fe345723cd085636",
+  "procedure": "npx vitest run packages/harness/test packages/cli/test/install.test.ts",
+  "result": "passed",
+  "tested_revision": "local:9c3f227fced554b8245244d7eefefe939048ce35d57ee34475f6e1b3f0a42a6e",
+  "ticket": "TK-005",
+  "timestamp": "2026-12-12T12:50:42+00:00"
+}

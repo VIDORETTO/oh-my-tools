@@ -1,0 +1,31 @@
+{
+  "viewer": {
+    "login": "fixture-user",
+    "starredRepositories": {
+      "totalCount": 154,
+      "edges": [
+        {
+          "starredAt": "2026-12-11T17:10:25Z",
+          "node": {
+            "id": "MDEwOlJlcG9zaXRvcnkxODY0MjMz",
+            "nameWithOwner": "frappe/erpnext",
+            "isPrivate": false,
+            "pushedAt": "2026-12-12T12:47:07Z",
+            "updatedAt": "2026-12-12T12:43:12Z"
+          }
+        }
+      ]
+    },
+    "repositories": {
+      "totalCount": 40,
+      "nodes": []
+    }
+  },
+  "rateLimit": {
+    "cost": 1,
+    "remaining": 4915,
+    "resetAt": "2026-12-12T13:41:51Z",
+    "limit": 5000,
+    "used": 85
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "viewer": {
+    "repositories": {
+      "totalCount": 40,
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "Y3Vyc29yOnYyOpK0MjAyNi0wNS0yN1QxNzowNjozNlrOSpjOfQ=="
+      },
+      "nodes": [
+        {
+          "id": "R_kgDOWKL_9g",
+          "nameWithOwner": "fixture-user/DougBot",
+          "name": "DougBot",
+          "owner": {
+            "login": "fixture-user"
+          },
+          "url": "https://github.com/fixture-user/DougBot",
+          "description": "Open-source workspace where your team and AI agents work together. Self-host free, or let our team implement it.",
+          "homepageUrl": "https://dougbot.app",
+          "isPrivate": false,
+          "isFork": true,
+          "isArchived": false,
+          "isTemplate": false,
+          "isEmpty": false,
+          "pushedAt": "2026-12-11T23:15:57Z",
+          "updatedAt": "2026-12-10T13:24:45Z",
+          "stargazerCount": 0,
+          "forkCount": 0,
+          "primaryLanguage": {
+            "name": "TypeScript"
+          },
+          "languages": {
+            "edges": [
+              {
+                "size": 102246723,
+                "node": {
+                  "name": "TypeScript"
+                }
+              },
+              {
+                "size": 3314858,
+                "node": {
+                  "name": "CSS"
+                }
+              },
+              {
+                "size": 838093,
+                "node": {
+                  "name": "JavaScript"
+                }
+              },
+              {
+                "size": 465486,
+                "node": {
+                  "name": "Python"
+                }
+              },
+              {
+                "size": 402973,
+                "node": {
+                  "name": "HTML"
+                }
+              }
+            ]
+          },
+          "repositoryTopics": {
+            "nodes": []
+          },
+          "licenseInfo": {
+            "spdxId": "AGPL-3.0",
+            "name": "GNU Affero General Public License v3.0"
+          },
+          "latestRelease": null,
+          "parent": {
+            "id": "R_kgDOV4Qrkw",
+            "nameWithOwner": "DougBotAPP/DougBot",
+            "defaultBranchRef": {
+              "name": "main"
+            }
+          },
+          "defaultBranchRef": {
+            "name": "main",
+            "target": {
+              "oid": "153b2b26e79a148a5a2ce4e9f9455ace0b61ba5d"
+            }
+          },
+          "readme": {
+            "oid": "517d1098c2c74d1e2687a23878553beb8cc96d7b",
+            "byteSize": 1908,
+            "isBinary": false,
+            "isTruncated": false,
+            "text": "README text omitted from the public fixture."
+          },
+          "readmeLower": null
+        },
+        {
+          "id": "R_kgDOVvsnAg",
+          "nameWithOwner": "fixture-user/agentes-chat",
+          "name": "agentes-chat",
+          "owner": {
+            "login": "fixture-user"
+          },
+          "url": "https://github.com/fixture-user/agentes-chat",
+          "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGPL-3.0.",
+          "homepageUrl": "https://agentes.chat",
+          "isPrivate": false,
+          "isFork": true,
+          "isArchived": false,
+          "isTemplate": false,
+          "isEmpty": false,
+          "pushedAt": "2026-12-11T17:38:23Z",
+          "updatedAt": "2026-11-16T03:09:26Z",
+          "stargazerCount": 0,
+          "forkCount": 0,
+          "primaryLanguage": {
+            "name": "TypeScript"
+          },
+          "languages": {
+            "edges": [
+              {
+                "size": 93566318,
+                "node": {
+                  "name": "TypeScript"
+                }
+              },
+              {
+                "size": 2370722,
+                "node": {
+                  "name": "CSS"
+                }
+              },
+              {
+                "size": 796190,
+                "node": {
+                  "name": "Rust"
+                }
+              },
+              {
+                "size": 543372,
+                "node": {
+                  "name": "JavaScript"
+                }
+              },
+              {
+                "size": 205318,
+                "node": {
+                  "name": "Swift"
+                }
+              }
+            ]
+          },
+          "repositoryTopics": {
+            "nodes": []
+          },
+          "licenseInfo": {
+            "spdxId": "AGPL-3.0",
+            "name": "GNU Affero General Public License v3.0"
+          },
+          "latestRelease": null,
+          "parent": {
+            "id": "R_kgDOVnleRw",
+            "nameWithOwner": "agentes-chat/agentes-chat",
+            "defaultBranchRef": {
+              "name": "main"
+            }
+          },
+          "defaultBranchRef": {
+            "name": "main",
+            "target": {
+              "oid": "9443903dec9f4e5953ee894fae031efdf7acbac2"
+            }
+          },
+          "readme": {
+            "oid": "a86340a23b1b7077537b047fdbcc65e62a5c3837",
+            "byteSize": 11118,
+            "isBinary": false,
+            "isTruncated": false,
+            "text": "README text omitted from the public fixture."
+          },
+          "readmeLower": null
+        },
+        {
+          "id": "R_kgDOV6-IZg",
+          "nameWithOwner": "fixture-user/t3code",
+          "name": "t3code",
+          "owner": {
+            "login": "fixture-user"
+          },
+          "url": "https://github.com/fixture-user/t3code",
+          "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+          "homepageUrl": "https://t3.codes",
+          "isPrivate": false,
+          "isFork": true,
+          "isArchived": false,
+          "isTemplate": false,
+          "isEmpty": false,
+          "pushedAt": "2026-12-11T12:08:59Z",
+          "updatedAt": "2026-11-29T04:21:17Z",
+          "stargazerCount": 0,
+          "forkCount": 0,
+          "primaryLanguage": {
+            "name": "TypeScript"
+          },
+          "languages": {
+            "edges": [
+              {
+                "size": 232637919,
+                "node": {
+                  "name": "TypeScript"
+                }
+              },
+              {
+                "size": 4238551,
+                "node": {
+                  "name": "MDX"
+                }
+              },
+              {
+                "size": 1190263,
+                "node": {
+                  "name": "Kotlin"
+                }
+              },
+              {
+                "size": 1186254,
+                "node": {
+                  "name": "Swift"
+                }
+              },
+              {
+                "size": 709788,
+                "node": {
+                  "name": "Astro"
+                }
+              }
+            ]
+          },
+          "repositoryTopics": {
+            "nodes": []
+          },
+          "licenseInfo": {
+            "spdxId": "MIT",
+            "name": "MIT License"
+          },
+          "latestRelease": null,
+          "parent": {
+            "id": "R_kgDORLtfbQ",
+            "nameWithOwner": "pingdotgg/t3code",
+            "defaultBranchRef": {
+              "name": "main"
+            }
+          },
+          "defaultBranchRef": {
+            "name": "main",
+            "target": {
+              "oid": "7d2a45de747bd3e04f1759ee479c75d75e3ed850"
+            }
+          },
+          "readme": {
+            "oid": "c7345c170e5c3552e578be48c6a5228ba77c2973",
+            "byteSize": 6771,
+            "isBinary": false,
+            "isTruncated": false,
+            "text": "README text omitted from the public fixture."
+          },
+          "readmeLower": null
+        },
+        {
+          "id": "R_kgDOVxsjmA",
+          "nameWithOwner": "fixture-user/fixture-user",
+          "name": "fixture-user",
+          "owner": {
+            "login": "fixture-user"
+          },
+          "url": "https://github.com/fixture-user/fixture-user",
+          "description": "Gabriel fixture-user — desenvolvimento full-stack, automação e inteligência artificial.",
+          "homepageUrl": "https://gabrielfixture-user.com.br",
+          "isPrivate": false,
+          "isFork": false,
+          "isArchived": false,
+          "isTemplate": false,
+          "isEmpty": false,
+          "pushedAt": "2026-11-17T12:43:41Z",
+          "updatedAt": "2026-11-17T12:43:37Z",
+          "stargazerCount": 0,
+          "forkCount": 0,
+          "primaryLanguage": null,
+          "languages": {
+            "edges": []
+          },
+          "repositoryTopics": {
+            "nodes": []
+          },
+          "licenseInfo": null,
+          "latestRelease": null,
+          "parent": null,
+          "defaultBranchRef": {
+            "name": "main",
+            "target": {
+              "oid": "37d3ae3f03084f2fc746e313fde99ccc37d77b8a"
+            }
+          },
+          "readme": {
+            "oid": "de13c2ecc54931cd03a9da391cb8daa0a4eeef90",
+            "byteSize": 9205,
+            "isBinary": false,
+            "isTruncated": false,
+            "text": "README text omitted from the public fixture."
+          },
+          "readmeLower": null
+        },
+        {
+          "id": "R_kgDOTP2Q3Q",
+          "nameWithOwner": "fixture-user/Easy-Shutdown",
+          "name": "Easy-Shutdown",
+          "owner": {
+            "login": "fixture-user"
+          },
+          "url": "https://github.com/fixture-user/Easy-Shutdown",
+          "description": null,
+          "homepageUrl": null,
+          "isPrivate": false,
+          "isFork": false,
+          "isArchived": false,
+          "isTemplate": false,
+          "isEmpty": false,
+          "pushedAt": "2026-10-26T19:30:07Z",
+          "updatedAt": "2026-10-26T19:18:52Z",
+          "stargazerCount": 0,
+          "forkCount": 0,
+          "primaryLanguage": {
+            "name": "TypeScript"
+          },
+          "languages": {
+            "edges": [
+              {
+                "size": 105333,
+                "node": {
+                  "name": "TypeScript"
+                }
+              },
+              {
+                "size": 85536,
+                "node": {
+                  "name": "Rust"
+                }
+              },
+              {
+                "size": 3960,
+                "node": {
+                  "name": "CSS"
+                }
+              },
+              {
+                "size": 2125,
+                "node": {
+                  "name": "JavaScript"
+                }
+              },
+              {
+                "size": 688,
+                "node": {
+                  "name": "HTML"
+                }
+              }
+            ]
+          },
+          "repositoryTopics": {
+            "nodes": []
+          },
+          "licenseInfo": null,
+          "latestRelease": {
+            "tagName": "v0.2.0",
+            "publishedAt": "2026-10-26T19:30:08Z"
+          },
+          "parent": null,
+          "defaultBranchRef": {
+            "name": "main",
+            "target": {
+              "oid": "a7e5e23cc1e19f361f86bce6406052953ced8d04"
+            }
+          },
+          "readme": {
+            "oid": "b54fcb79764d85dd752c4dcf16711b141512f68c",
+            "byteSize": 14026,
+            "isBinary": false,
+            "isTruncated": false,
+            "text": "README text omitted from the public fixture."
+          },
+          "readmeLower": null
+        }
+      ]
+    }
+  },
+  "rateLimit": {
+    "cost": 1,
+    "remaining": 4804,
+    "resetAt": "2026-12-12T13:41:51Z",
+    "limit": 5000,
+    "used": 196
+  }
+}

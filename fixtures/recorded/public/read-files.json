@@ -1,0 +1,30 @@
+{
+  "request": {
+    "operationName": "ReadFiles",
+    "variables": {
+      "o0": "fixture-user",
+      "n0": "fixture-user",
+      "e0_0": "HEAD:README.md",
+      "e0_1": "HEAD:package.json"
+    }
+  },
+  "data": {
+    "r0": {
+      "f0": {
+        "oid": "de13c2ecc54931cd03a9da391cb8daa0a4eeef90",
+        "byteSize": 9205,
+        "isBinary": false,
+        "isTruncated": false,
+        "text": "README text omitted from the public fixture."
+      },
+      "f1": null
+    },
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4803,
+      "resetAt": "2026-12-12T13:41:51Z",
+      "limit": 5000,
+      "used": 197
+    }
+  }
+}

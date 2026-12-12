@@ -1,0 +1,42 @@
+{
+  "acceptance_refs": [
+    "AC-043"
+  ],
+  "check_id": "tk001-check",
+  "cwd": ".",
+  "duration_s": 77.99,
+  "effort_used": "low",
+  "environment": "Local: Windows 11 Pro 10.0.26300, Node v25.2.1 (not LTS; plan asks >=24.15, CI covers 24.x/26.x), Git Bash; GitHub fake, no network. Re-run after TK-011 (omt show, usage in T2 card, FD-006 sanitize) changed covered files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-048",
+  "input_fingerprints": {
+    "package.json": "4f5dd20c721266ff1b092459c7a33f5932fe4ba73bc05d72ca67ca62ca58d259",
+    "packages/cli": "d40e72673c3db34f173be1e9876ff8cc7a690f47b22ab145538712b17664cf4b",
+    "packages/core": "d10b688931289944ef9e4ffcb8ce857b09871c9deed19775e09b46407ec48074",
+    "specs/001-catalogo-local/plan.md": "1610c808322ed301b71c7c98cebad8366f49f231bec674436b35e5350f9322c3",
+    "specs/001-catalogo-local/spec.md": "5d5da3466c649ac33066b96cbf12bb8df840c078f746453177bef2cea7f21b8f",
+    "tsconfig.base.json": "e9babccdca7c490f9185e3f96cbb1aa34181f53e74d5a6f7ba09750a68a91d8c",
+    "vitest.config.ts": "a0bbdb9adb4323658a4be9ae857bb9bcf039be76a1d16e0902656b94f0fcda2a"
+  },
+  "input_paths": [
+    "package.json",
+    "tsconfig.base.json",
+    "vitest.config.ts",
+    "packages/core",
+    "packages/cli",
+    "specs/001-catalogo-local/spec.md",
+    "specs/001-catalogo-local/plan.md"
+  ],
+  "limitations": "Evidence invalidated because an input changed.",
+  "model_used": "claude-sonnet-5-5",
+  "observations": "exit=0; 77.99s",
+  "output_sha256": "6aede4d31cc302e4bcb14aa5f50c471aa5e756f873ddca4514d9748cac4cea85",
+  "procedure": "npm install && npm run check",
+  "result": "stale",
+  "tested_revision": "local:945448c709fba7bbca773a91d90c8b1e29bc550195b634777c831d4950110961",
+  "ticket": "TK-001",
+  "timestamp": "2026-12-09T03:00:35+00:00"
+}

@@ -1,5 +1,8 @@
 {
   ".hybrid/continuations/001-catalogo-local.md": "c533786d6f10a030a9f5b1b217303fcfec0f4b262879d81604ac6209625c9c37",
-  "backlog.md": "5c817c3e514cfb3497f629be3f617d188d055fef056d8a3d6c958ba4bdf5031c",
-  "specs/001-catalogo-local/todo.md": "a42e867f48c8240d1c8952b774ad81240ccde81e61408d9428b286ee5b799eb9"
+  "backlog.md": "2569c4ce63a6fbde1ad2f755d95d6f31ae372b935812eb6e2638f0a9faaca827",
+  "specs/001-catalogo-local/todo.md": "b32b41843a437e9ca689f166cce1dc6cf1e7a69d22060e8819a8a475a4028b1a",
+  "specs/001-catalogo-local/verification.md": "eb13435f34ca9ebeb3ce209b0a6624c0698096eb1e18b1d8f3d6240af97a258d",
+  "specs/002-mvp-integrado/todo.md": "0be955fc2bf8c8a3a54220823793289fdf513a9392f09cc8241be739c69e386c",
+  "specs/002-mvp-integrado/verification.md": "8fbe4fc66805925f04240d1791c21b5908536b58067db19d11e4cdd320ed9c47"
 }

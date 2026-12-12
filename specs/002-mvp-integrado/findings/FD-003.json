@@ -1,0 +1,21 @@
+{
+  "area": "packages/harness",
+  "consequence": "Noise in harness logs; add --disable-warning=ExperimentalWarning to the written args.",
+  "created_at": "2026-12-12T13:17:02+00:00",
+  "dedupe_key": "002-mvp-integrado|spec|defect|packages/harness|TK-010",
+  "effort": "002-mvp-integrado",
+  "evidence_location": "docs/spikes/F2-exit.md",
+  "fix_ticket": null,
+  "gap_type": "defect",
+  "id": "FD-003",
+  "origin": "spec",
+  "resolution": "Written MCP and hook commands start with --disable-warning=ExperimentalWarning; the omt bin filters only the SQLite ExperimentalWarning before loading node:sqlite.",
+  "resolution_evidence": [
+    "EV-026"
+  ],
+  "resolved_at": "2026-12-12T15:00:00+00:00",
+  "severity": "minor",
+  "source_ref": "TK-010",
+  "state": "resolved",
+  "summary": "Hook and MCP server print Node's SQLite ExperimentalWarning to stderr on every start (visible in Claude Code hook output)."
+}

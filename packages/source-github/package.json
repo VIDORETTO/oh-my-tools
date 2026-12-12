@@ -1,0 +1,43 @@
+{
+  "name": "@oh-my-tools/source-github",
+  "version": "0.1.0",
+  "description": "GitHub source for oh-my-tools: read-only client and credentials.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VIDORETTO/oh-my-tools.git",
+    "directory": "packages/source-github"
+  },
+  "homepage": "https://github.com/VIDORETTO/oh-my-tools#readme",
+  "bugs": {
+    "url": "https://github.com/VIDORETTO/oh-my-tools/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "exports": {
+    "./client": "./src/client.ts",
+    "./credentials": "./src/credentials/index.ts",
+    "./queries": "./src/queries/index.ts",
+    "./read-only": "./src/read-only.ts",
+    "./source": "./src/source.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.2",
+    "@octokit/plugin-retry": "8.1.1",
+    "@octokit/plugin-throttling": "11.0.5",
+    "@octokit/rest": "22.0.1",
+    "@oh-my-tools/core": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/pack-manifest.mjs prepack",
+    "postpack": "node ../../scripts/pack-manifest.mjs postpack"
+  }
+}

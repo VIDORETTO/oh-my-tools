@@ -1,21 +1,52 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-008
 effort: 001-catalogo-local
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-004]
-requirement_refs: [FR-008, FR-009, FR-011, FR-025]
-acceptance_refs: [AC-020, AC-021, AC-022, AC-023, AC-024, AC-026, AC-027, AC-031, AC-032]
-spec_revision: 1
-plan_revision: 1
-owned_areas: [packages/core/src/sync/detect.ts, packages/core/src/sync/incremental.ts, packages/core/src/store/migrations/004_aliases.sql, packages/core/src/status.ts, packages/cli/src/commands/status.ts, packages/core/test/sync-incremental.test.ts, packages/cli/test/status.test.ts]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Muitos eventos com aceites literais e o GitHub falso pronto; a dificuldade é a combinação de casos (contagem divergente, renomeação, transferência), não o desenho."}
+status: done
+ticket_revision: 31
+requires: ["TK-004"]
+requirement_refs: ["FR-008", "FR-009", "FR-011", "FR-025"]
+acceptance_refs: ["AC-020", "AC-021", "AC-022", "AC-023", "AC-024", "AC-026", "AC-027", "AC-031", "AC-032"]
+spec_revision: 2
+plan_revision: 2
+owned_areas: ["packages/core/src/sync/detect.ts", "packages/core/src/sync/incremental.ts", "packages/core/src/store/migrations/004_aliases.sql", "packages/core/src/status.ts", "packages/cli/src/commands/status.ts", "packages/core/test/sync-incremental.test.ts", "packages/cli/test/status.test.ts"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Muitos eventos com aceites literais e o GitHub falso pronto; a dificuldade é a combinação de casos (contagem divergente, renomeação, transferência), não o desenho."}
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # TK-008 — Sincronização incremental e `omt status`
 

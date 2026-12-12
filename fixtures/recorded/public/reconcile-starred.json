@@ -1,0 +1,633 @@
+{
+  "viewer": {
+    "starredRepositories": {
+      "totalCount": 154,
+      "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "Y3Vyc29yOnYyOpK5MjAyNi0xMC0zMFQyMDo0MToyMC0wMzowMM4tgoix"
+      },
+      "edges": [
+        {
+          "starredAt": "2026-12-11T17:10:25Z",
+          "node": {
+            "id": "MDEwOlJlcG9zaXRvcnkxODY0MjMz",
+            "nameWithOwner": "frappe/erpnext",
+            "name": "erpnext",
+            "owner": {
+              "login": "frappe"
+            },
+            "url": "https://github.com/frappe/erpnext",
+            "description": "Free and Open Source Enterprise Resource Planning (ERP)",
+            "homepageUrl": "https://frappe.io/erpnext",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-12T12:47:07Z",
+            "updatedAt": "2026-12-12T12:43:12Z",
+            "stargazerCount": 42102,
+            "forkCount": 13787,
+            "primaryLanguage": {
+              "name": "Python"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 20283805,
+                  "node": {
+                    "name": "Python"
+                  }
+                },
+                {
+                  "size": 2798009,
+                  "node": {
+                    "name": "JavaScript"
+                  }
+                },
+                {
+                  "size": 769967,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 264578,
+                  "node": {
+                    "name": "Vue"
+                  }
+                },
+                {
+                  "size": 262329,
+                  "node": {
+                    "name": "HTML"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "manufacturing"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "erpnext"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "python"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "healthcare"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "support"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "asset-management"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "accounting"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "distribution"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "retail"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "crm"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "GPL-3.0",
+              "name": "GNU General Public License v3.0"
+            },
+            "latestRelease": {
+              "tagName": "v16.63.0",
+              "publishedAt": "2026-12-09T13:11:24Z"
+            },
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "develop",
+              "target": {
+                "oid": "0959f4bb76d42ac5e1f33b66ac363fcc0d0aa04b"
+              }
+            },
+            "readme": {
+              "oid": "bb7a8bc2c33033e506dc5c15469aaacfe31ceee5",
+              "byteSize": 7442,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "\n<div align=\"center\">\n    <a href=\"https://frappe.io/erpnext\">\n\t<img src=\"./erpnext/public/images/v16/erpnext.svg\" alt=\"ERPNext Logo\" height=\"80px\" width=\"80px\"/>\n    </a>\n    <h2>ERPNext</h2>\n    <div align=\"center\">\n        <p>Powerful, Intuitive and Open-Source ERP</p>\n    </div>\n\n[![Learn on Frappe School](https://img.shields.io/badge/Frappe%20School-Learn%20ERPNext-blue?style=flat-square)](https://frappe.school)<br><br>\n[![CI](https://github.com/frappe/erpnext/actions/workflows/server-tests-mariadb.yml/badge.svg?event=schedule)](https://github.com/frappe/erpnext/actions/workflows/server-tests-mariadb.yml)\n[![docker pulls](https://img.shields.io/docker/pulls/frappe/erpnext.svg)](https://hub.docker.com/r/frappe/erpnext)\n\n</div>\n\n<div align=\"center\">\n\t<img src=\"./erpnext/public/images/v16/hero_image.png\" alt=\"ERPNext Hero Image\"/>\n</div>\n\n<div align=\"center\">\n\t<a href=\"https://erpnext-demo.frappe.cloud/api/method/erpnext_demo.erpnext_demo.auth.login_demo\">Live Demo</a>\n\t-\n\t<a href=\"https://frappe.io/erpnext\">Website</a>\n\t-\n\t<a href=\"https://docs.frappe.io/erpnext/\">Documentation</a>\n</div>\n\n## ERPNext\n\n100% Open-Source ERP System to help you run your business.\n\n### Motivation\n\nRunning a business is a complex task - handling invoices, tracking stock, managing personnel, and other daily operations. In a market where software is sold separately to manage each of these tasks, ERPNext does all of the above and more, for free.\n\n### Key Features\n\n- **Accounting**: All the tools yo"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-09T14:51:47Z",
+          "node": {
+            "id": "MDEwOlJlcG9zaXRvcnkyNTc3OTE1MDE=",
+            "nameWithOwner": "diced/zipline",
+            "name": "zipline",
+            "owner": {
+              "login": "diced"
+            },
+            "url": "https://github.com/diced/zipline",
+            "description": "A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!",
+            "homepageUrl": "https://zipline.diced.sh",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-08T15:23:35Z",
+            "updatedAt": "2026-12-11T04:59:41Z",
+            "stargazerCount": 3545,
+            "forkCount": 261,
+            "primaryLanguage": {
+              "name": "TypeScript"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 1604311,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 2470,
+                  "node": {
+                    "name": "Nix"
+                  }
+                },
+                {
+                  "size": 1441,
+                  "node": {
+                    "name": "Dockerfile"
+                  }
+                },
+                {
+                  "size": 1017,
+                  "node": {
+                    "name": "CSS"
+                  }
+                },
+                {
+                  "size": 998,
+                  "node": {
+                    "name": "HTML"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "zipline"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "sharex"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-upload"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "gallery"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "reactjs"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "screenshot"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "sharex-server"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-sharing"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "docker"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "sharex-uploader"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "MIT",
+              "name": "MIT License"
+            },
+            "latestRelease": {
+              "tagName": "v4.8.4",
+              "publishedAt": "2026-11-20T01:20:21Z"
+            },
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "trunk",
+              "target": {
+                "oid": "7f2b2d0c355810a5159ee53c6fd4facbf6043988"
+              }
+            },
+            "readme": {
+              "oid": "bdb7ec620fc2fd4ecbe0d17824f95c4fa9f91085",
+              "byteSize": 11052,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "<div align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/diced/zipline/trunk/public/zipline_small.png\"/>\n\nThe next generation ShareX / File upload server\n\n![Stars](https://img.shields.io/github/stars/diced/zipline?logo=github&style=for-the-badge)\n![Version](https://img.shields.io/github/package-json/v/diced/zipline?logo=git&logoColor=white&style=for-the-badge)\n![GitHub last commit (branch)](https://img.shields.io/github/last-commit/diced/zipline/trunk?logo=git&logoColor=white&style=for-the-badge)\n[![Discord](https://img.shields.io/discord/729771078196527176?color=%23777ed3&label=discord&logo=discord&logoColor=white&style=for-the-badge)](https://discord.gg/EAhCRfGxCF)\n\n![Build](https://img.shields.io/github/actions/workflow/status/diced/zipline/build.yml?logo=github&style=for-the-badge&branch=trunk)\n\nDocumentation: [zipline.diced.sh](https://zipline.diced.sh)\n\n</div>\n\n## Features\n\n- Setup Quickly: [Get Started with Docker](https://zipline.diced.sh/docs/get-started/docker)\n- Configure\n- Upload any file\n- Folders\n- Tags\n- URL shortening\n- Embeds\n- Discord Webhooks\n- HTTP Webhooks\n- OAuth2\n- 2FA\n- Passkeys\n- Password Protection\n- Image Compression\n- Video Thumbnails\n- API\n- PWA\n- Partial Uploads\n- Invites\n- Quotas\n- Custom Themes\n- ... and more!\n\n# Usage\n\nVisit [the docs](https://zipline.diced.sh/docs/get-started/docker) for a more in-depth guide on how to get started.\n\n## Install and Run with Docker\n\nThis is the recommended way to run Zipline:\n\n```yaml\nservices:\n  post"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-09T14:45:44Z",
+          "node": {
+            "id": "MDEwOlJlcG9zaXRvcnkxMzQyODI2NA==",
+            "nameWithOwner": "ShareX/ShareX",
+            "name": "ShareX",
+            "owner": {
+              "login": "ShareX"
+            },
+            "url": "https://github.com/ShareX/ShareX",
+            "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
+            "homepageUrl": "https://getsharex.com",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-12T06:26:52Z",
+            "updatedAt": "2026-12-12T12:22:31Z",
+            "stargazerCount": 42134,
+            "forkCount": 4158,
+            "primaryLanguage": {
+              "name": "C#"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 11397352,
+                  "node": {
+                    "name": "C#"
+                  }
+                },
+                {
+                  "size": 90757,
+                  "node": {
+                    "name": "PowerShell"
+                  }
+                },
+                {
+                  "size": 30224,
+                  "node": {
+                    "name": "HTML"
+                  }
+                },
+                {
+                  "size": 12524,
+                  "node": {
+                    "name": "Inno Setup"
+                  }
+                },
+                {
+                  "size": 1353,
+                  "node": {
+                    "name": "CSS"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "screen-capture"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "screen-recorder"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-sharing"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "file-upload"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "url-shortener"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "color-picker"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "region-capture"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "dropbox"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "gif"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "gif-recorder"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "GPL-3.0",
+              "name": "GNU General Public License v3.0"
+            },
+            "latestRelease": {
+              "tagName": "v22.5.0",
+              "publishedAt": "2026-11-26T18:27:47Z"
+            },
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "develop",
+              "target": {
+                "oid": "9a806cad31da045b8d474f406a2ddc20280a86df"
+              }
+            },
+            "readme": {
+              "oid": "820a55bd6a6ad1b0c2831c21966bffe9f169622f",
+              "byteSize": 11783,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "<p align=\"center\"><a href=\"https://getsharex.com\"><img src=\"https://getsharex.com/img/ShareX_Banner.png\" alt=\"ShareX Banner\"/></a></p>\n<h3 align=\"center\">Screen capture, file sharing and productivity tool</h3>\n<br>\n<div align=\"center\">\n  <a href=\"https://github.com/ShareX/ShareX/actions/workflows/build.yml\"><img src=\"https://img.shields.io/github/actions/workflow/status/ShareX/ShareX/build.yml?branch=develop&label=Build&cacheSeconds=3600\" alt=\"GitHub Workflow Status\"/></a>\n  <a href=\"./LICENSE.txt\"><img src=\"https://img.shields.io/github/license/ShareX/ShareX?label=License&color=brightgreen&cacheSeconds=3600\" alt=\"License\"/></a>\n  <a href=\"https://github.com/ShareX/ShareX/releases/latest\"><img src=\"https://img.shields.io/github/v/release/ShareX/ShareX?label=Release&color=brightgreen&cacheSeconds=3600\" alt=\"Release\"/></a>\n  <a href=\"https://getsharex.com/downloads\"><img src=\"https://img.shields.io/github/downloads/ShareX/ShareX/total?label=Downloads&cacheSeconds=3600\" alt=\"Downloads\"/></a>\n  <a href=\"https://discord.gg/ShareX\"><img src=\"https://img.shields.io/discord/194170124859736065?label=Discord&cacheSeconds=3600\" alt=\"Discord\"/></a>\n  <a href=\"https://twitter.com/intent/follow?screen_name=ShareX\"><img src=\"https://img.shields.io/twitter/follow/ShareX?cacheSeconds=3600\" alt=\"Twitter\"/></a>\n</div>\n<br>\n<p align=\"center\"><a href=\"https://getsharex.com\"><img src=\"https://getsharex.com/img/ShareX_Screenshot.png\" alt=\"ShareX Screenshot\"/></a></p>\n<p align=\"center\">For further i"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-08T18:14:42Z",
+          "node": {
+            "id": "R_kgDOWKZRVQ",
+            "nameWithOwner": "machina-exm/machinas-ugc-studio",
+            "name": "machinas-ugc-studio",
+            "owner": {
+              "login": "machina-exm"
+            },
+            "url": "https://github.com/machina-exm/machinas-ugc-studio",
+            "description": "Machina's UGC Studio — open-source local AI UGC production studio + 4 agent skills (teardown, ref-to-prompt, scriptwriter, montage)",
+            "homepageUrl": "https://guides.weeklyaiops.com/ai-ugc/",
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-12-07T16:15:25Z",
+            "updatedAt": "2026-12-12T08:46:16Z",
+            "stargazerCount": 245,
+            "forkCount": 62,
+            "primaryLanguage": {
+              "name": "TypeScript"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 970548,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 152968,
+                  "node": {
+                    "name": "CSS"
+                  }
+                },
+                {
+                  "size": 131250,
+                  "node": {
+                    "name": "Python"
+                  }
+                },
+                {
+                  "size": 38901,
+                  "node": {
+                    "name": "HTML"
+                  }
+                },
+                {
+                  "size": 8018,
+                  "node": {
+                    "name": "JavaScript"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": [
+                {
+                  "topic": {
+                    "name": "ai-agents"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "ai-ugc"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "antigravity"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "claude-code"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "open-source"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "ugc"
+                  }
+                },
+                {
+                  "topic": {
+                    "name": "vidlab"
+                  }
+                }
+              ]
+            },
+            "licenseInfo": {
+              "spdxId": "MIT",
+              "name": "MIT License"
+            },
+            "latestRelease": null,
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "main",
+              "target": {
+                "oid": "833432c482de050abb2893d619319767e9c3bbab"
+              }
+            },
+            "readme": {
+              "oid": "9c5e43b7bf85803b0350aed721dc43f01efade7b",
+              "byteSize": 9120,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "<div align=\"center\">\n\n# Machina's UGC Studio\n\n**Open-source AI UGC production studio + 4 agent skills.**  \nScrape winning ads, tear down what converts, generate original hyper-realistic creators, write direct-response scripts, lock `@audio` clip consistency, and cut organic 9:16 ads — all local-first on your machine.\n\n<p>\n  <a href=\"https://guides.weeklyaiops.com/ai-ugc/\"><img src=\"https://img.shields.io/badge/Companion_Guide-guides.weeklyaiops.com-F93332?style=for-the-badge\" alt=\"Companion Guide\" /></a>\n  <a href=\"https://vidlab.ai/?ref=machina\"><img src=\"https://img.shields.io/badge/VidLab-100_Free_Generations-111111?style=for-the-badge\" alt=\"VidLab 100 Free Generations\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-444444?style=for-the-badge\" alt=\"MIT License\" /></a>\n</p>\n\n<br />\n\n<img src=\"docs/visuals/ugc-pipeline-light.png\" alt=\"Machina's UGC Studio — 6-Stage AI UGC Production Pipeline\" width=\"100%\" />\n\n</div>\n\n---\n\n## What's Inside This Repo\n\nEverything from the full walkthrough merged into **one repository**:\n\n1. **The Visual Studio Dashboard** (`apps/studio` + `src/`) — Local-first React 19 + Bun + SQLite + FFmpeg app (`http://127.0.0.1:7777`) covering all 6 production stages: **Research → Script → Images → Clips → Audio → Montage**.\n2. **4 Open-Source Agent Skills** (`skills/`) — Drop straight into **Google Antigravity**, **Claude Code**, **Codex**, or any agent that reads `SKILL.md`:\n   - [`skills/ugc-teardown`](skills/ugc-teardown/S"
+            },
+            "readmeLower": null
+          }
+        },
+        {
+          "starredAt": "2026-12-08T02:17:59Z",
+          "node": {
+            "id": "R_kgDOVdB0vg",
+            "nameWithOwner": "akatz-labs/opencast-studio",
+            "name": "opencast-studio",
+            "owner": {
+              "login": "akatz-labs"
+            },
+            "url": "https://github.com/akatz-labs/opencast-studio",
+            "description": "OpenCast Studio: character sheets, character swaps and motion transfer with local or hosted ComfyUI execution.",
+            "homepageUrl": null,
+            "isPrivate": false,
+            "isFork": false,
+            "isArchived": false,
+            "isTemplate": false,
+            "isEmpty": false,
+            "pushedAt": "2026-11-04T14:33:58Z",
+            "updatedAt": "2026-12-08T02:18:00Z",
+            "stargazerCount": 40,
+            "forkCount": 7,
+            "primaryLanguage": {
+              "name": "JavaScript"
+            },
+            "languages": {
+              "edges": [
+                {
+                  "size": 284360,
+                  "node": {
+                    "name": "JavaScript"
+                  }
+                },
+                {
+                  "size": 192267,
+                  "node": {
+                    "name": "Python"
+                  }
+                },
+                {
+                  "size": 86637,
+                  "node": {
+                    "name": "TypeScript"
+                  }
+                },
+                {
+                  "size": 529,
+                  "node": {
+                    "name": "CSS"
+                  }
+                },
+                {
+                  "size": 433,
+                  "node": {
+                    "name": "HTML"
+                  }
+                }
+              ]
+            },
+            "repositoryTopics": {
+              "nodes": []
+            },
+            "licenseInfo": {
+              "spdxId": "MIT",
+              "name": "MIT License"
+            },
+            "latestRelease": null,
+            "parent": null,
+            "defaultBranchRef": {
+              "name": "main",
+              "target": {
+                "oid": "fde828bf88480b5a0a15145fcb5bca71a51e0e8c"
+              }
+            },
+            "readme": {
+              "oid": "e21e10d0eee77a41489fb92308ab7a5c6d3a9686",
+              "byteSize": 9804,
+              "isBinary": false,
+              "isTruncated": false,
+              "text": "# OpenCast Studio\n\n[![Follow @akatz_ai on X](https://img.shields.io/badge/Follow-%40akatz__ai-111111?style=flat-square&logo=x&logoColor=white)](https://x.com/akatz_ai)\n[![Patreon](https://img.shields.io/badge/Support-Patreon-FF424D?style=flat-square&logo=patreon&logoColor=white)](https://www.patreon.com/Akatz)\n[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/akatz-ai)\n[![Ko-fi](https://img.shields.io/badge/Tip-Ko--fi-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/akatz)\n\n**OpenCast Studio** is an open-source app by Akatz Labs for creating character reference sheets and using those characters in video. This repository includes the frontend, local API, local GPU executor, workflows, and model manifests. It runs on your own workstation or a GPU workstation you connect over SSH.\n\nSource: [akatz-labs/opencast-studio](https://github.com/akatz-labs/opencast-studio). Generation availability depends on the configured executor and its installed or deployed workflows.\n\n[![Eighteen selected Krea 2 OpenCast character portraits](docs/assets/opencast-mosaic-branded.webp)](docs/assets/opencast-mosaic-branded.png)\n\nSelected portraits generated with the [Krea 2 OpenCast LoRA](https://huggingface.co/akatz-ai/Krea-2-OpenCast-LoRA) at strength 1.0. Click the collage for the full-resolution image. Exact prompts, seeds, original images, and workflows are available in the"
+            },
+            "readmeLower": null
+          }
+        }
+      ]
+    }
+  },
+  "rateLimit": {
+    "cost": 1,
+    "remaining": 4817,
+    "resetAt": "2026-12-12T13:41:51Z",
+    "limit": 5000,
+    "used": 183
+  }
+}
