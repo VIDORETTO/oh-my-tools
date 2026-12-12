@@ -9,7 +9,8 @@
     "node": ">=24.15.0"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./paths": "./src/config/paths.ts"
   },
   "files": [
     "src"

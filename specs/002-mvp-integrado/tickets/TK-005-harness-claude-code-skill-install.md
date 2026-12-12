@@ -5,7 +5,7 @@ id: TK-005
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 6
+ticket_revision: 8
 requires: ["TK-001"]
 requirement_refs: ["FR-015", "FR-016"]
 acceptance_refs: ["AC-019", "AC-020", "AC-021", "AC-022", "AC-023"]
@@ -18,6 +18,8 @@ review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Escrita em arquivos do usuário com reversibilidade byte a byte e um caminho via CLI do claude; padrões de seams definidos no plano, com R1 detalhando o formato."}
 last_update: Regression re-run after later F2 tickets; changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

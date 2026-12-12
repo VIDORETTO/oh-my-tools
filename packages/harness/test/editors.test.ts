@@ -77,3 +77,32 @@ describe("TOML marked block editor", () => {
     expect(hasTomlTable(removeBlock(out, "omt"), "mcp_servers.omt")).toBe(false);
   });
 });
+
+import { appendJsonItem, removeJsonItem } from "../src/editors/json.ts";
+
+describe("JSON array items (settings.json hooks)", () => {
+  const text = `{\n  // my settings\n  "theme": "dark",\n  "hooks": {\n    "UserPromptSubmit": [\n      // mine\n      { "hooks": [{ "type": "command", "command": "mine" }] }\n    ]\n  }\n}\n`;
+
+  it("appends to an existing array keeping the user's items and comments", () => {
+    const out = appendJsonItem(text, ["hooks", "UserPromptSubmit"], { hooks: [{ type: "command", command: "omt" }] });
+    expect(out).toContain("// my settings");
+    expect(out).toContain("// mine");
+    const list = getJsonValue(out, ["hooks", "UserPromptSubmit"]) as { hooks: { command: string }[] }[];
+    expect(list.map((g) => g.hooks[0]!.command)).toEqual(["mine", "omt"]);
+  });
+
+  it("creates the array (and its parents) when missing", () => {
+    const out = appendJsonItem(`{ "theme": "dark" }\n`, ["hooks", "UserPromptSubmit"], { a: 1 });
+    expect(getJsonValue(out, ["hooks", "UserPromptSubmit"])).toEqual([{ a: 1 }]);
+    expect(getJsonValue(out, ["theme"])).toBe("dark");
+    expect(JSON.parse(appendJsonItem("", ["hooks", "X"], 1))).toEqual({ hooks: { X: [1] } });
+  });
+
+  it("removes one element by index and nothing else", () => {
+    const added = appendJsonItem(text, ["hooks", "UserPromptSubmit"], { hooks: [{ command: "omt" }] });
+    const back = removeJsonItem(added, ["hooks", "UserPromptSubmit"], 1);
+    expect(getJsonValue(back, ["hooks", "UserPromptSubmit"])).toEqual([{ hooks: [{ type: "command", command: "mine" }] }]);
+    expect(back).toContain("// mine");
+    expect(back).toContain("// my settings");
+  });
+});

@@ -1,0 +1,44 @@
+{
+  "acceptance_refs": [
+    "AC-004",
+    "AC-008",
+    "AC-010",
+    "AC-013",
+    "AC-015",
+    "AC-016",
+    "AC-017"
+  ],
+  "check_id": "f2-tk006",
+  "cwd": ".",
+  "duration_s": 11.88,
+  "environment": "Local: Windows 11 Pro, Node v25.2.1; re-run after later F2 tickets changed shared files.",
+  "evidence_refs": [],
+  "execution_status": "executed",
+  "executor": "runner",
+  "exit_code": 0,
+  "id": "EV-020",
+  "input_fingerprints": {
+    "packages/cli/src/commands/mcp.ts": "719f5bb8b0be81e6ea50db57d63dedb097948892be11e6f94059a2b1e109a1c2",
+    "packages/cli/test/mcp-lazy-sync.test.ts": "3279515b36a57af1fc3995476f95a15d0df4c483cdd3de22963074231038285d",
+    "packages/cli/test/mcp-process.test.ts": "2cf078d835af56654b579102d13aa6f9c45c9f1971029231cf3b6e0e1d660bb0",
+    "packages/mcp": "bc3a0520485797fd8b0c728020bde71fd8d1887cd1238bf87b8d1bb1f175102a",
+    "specs/002-mvp-integrado/plan.md": "e7f5c3b6a0168dfa22fbbd858d39fc9b03c857725402727face79f9bc4ef947a",
+    "specs/002-mvp-integrado/spec.md": "31227c8cab33862577006910a0e59731d296aa471c7e2c1dd100fb193cc2db75"
+  },
+  "input_paths": [
+    "packages/mcp",
+    "packages/cli/src/commands/mcp.ts",
+    "packages/cli/test/mcp-process.test.ts",
+    "packages/cli/test/mcp-lazy-sync.test.ts",
+    "specs/002-mvp-integrado/spec.md",
+    "specs/002-mvp-integrado/plan.md"
+  ],
+  "limitations": "",
+  "observations": "exit=0; 11.88s",
+  "output_sha256": "0b4a070981660d91449319d99d0e3a2818c824ec1eecc587a9186db88fc72568",
+  "procedure": "npx vitest run packages/mcp/test packages/cli/test/mcp-process.test.ts packages/cli/test/mcp-lazy-sync.test.ts",
+  "result": "passed",
+  "tested_revision": "local:c91cf5b6f261b8ac6fec2af6fb4bf295a992951a9aee73cc05224e34061bd70c",
+  "ticket": "TK-006",
+  "timestamp": "2026-12-12T13:01:37+00:00"
+}

@@ -30,18 +30,18 @@ function formatting(text: string): { insertSpaces: boolean; tabSize: number; eol
 
 const squash = (text: string): string => text.replace(/\s/g, "");
 
-function edit(text: string, path: JsonPath, value: unknown): string {
+function edit(text: string, path: JsonPath, value: unknown, insertion = false): string {
   const format = formatting(text);
   if (text.trim() === "") {
     if (value === undefined) return text;
     const nested = path.reduceRight<unknown>((inner, key) => (typeof key === "number" ? [inner] : { [key]: inner }), value);
     return `${JSON.stringify(nested, null, format.insertSpaces ? format.tabSize : "\t")}${format.eol}`.replace(/\n/g, format.eol);
   }
-  const existed = getJsonValue(text, path) !== undefined;
-  let edits = modify(text, path, value, { formattingOptions: format });
+  const existed = insertion ? false : getJsonValue(text, path) !== undefined;
+  let edits = modify(text, path, value, { formattingOptions: format, isArrayInsertion: insertion });
   // Pretty-printing may only re-indent: if it would reflow other text (comments, trailing commas), insert compactly instead.
   const reflows = edits.some((e) => !squash(e.content).includes(squash(text.slice(e.offset, e.offset + e.length))));
-  if (!existed && value !== undefined && reflows) edits = modify(text, path, value, {});
+  if (!existed && value !== undefined && reflows) edits = modify(text, path, value, { isArrayInsertion: insertion });
   return applyEdits(text, edits);
 }
 
@@ -54,4 +54,16 @@ export function setJsonValue(text: string, path: JsonPath, value: unknown): stri
 export function removeJsonValue(text: string, path: JsonPath): string {
   if (getJsonValue(text, path) === undefined) return text;
   return edit(text, path, undefined);
+}
+
+/** Appends `value` to the array at `path` (created when absent), touching nothing else. */
+export function appendJsonItem(text: string, path: JsonPath, value: unknown): string {
+  const current = getJsonValue(text, path);
+  if (!Array.isArray(current)) return edit(text, path, [value]);
+  return edit(text, [...path, current.length], value, true);
+}
+
+/** Removes the array element at `index`; a missing element returns the text unchanged. */
+export function removeJsonItem(text: string, path: JsonPath, index: number): string {
+  return removeJsonValue(text, [...path, index]);
 }

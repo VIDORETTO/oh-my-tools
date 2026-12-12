@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { addCalls, fakeEnv, FAKE_MCP, FAKE_SKILL, snapshot, type FakeEnv } from "../../harness/test/helpers.ts";
+import { addCalls, fakeEnv, FAKE_HOOK, FAKE_MCP, FAKE_SKILL, snapshot, type FakeEnv } from "../../harness/test/helpers.ts";
 import { run } from "../src/run.ts";
 
 let env: FakeEnv;
@@ -21,7 +21,7 @@ async function omt(argv: string[], harness: Record<string, unknown> = {}) {
   // Every test injects home, fs and exec: nothing here can reach the real ~/.claude.
   const code = await run(argv, io, {
     env: { OMT_DATA_DIR: env.dataDir },
-    harness: { home: env.home, fs: env.ctx.fs, exec: env.ctx.exec, mcp: FAKE_MCP, skill: FAKE_SKILL, ...harness },
+    harness: { home: env.home, fs: env.ctx.fs, exec: env.ctx.exec, mcp: FAKE_MCP, skill: FAKE_SKILL, hook: FAKE_HOOK, ...harness },
   });
   return { code, out, err };
 }
@@ -189,3 +189,59 @@ function rmHome(): void {
   rmSync(env.home, { recursive: true, force: true });
   mkdirSync(env.home, { recursive: true });
 }
+
+describe("omt install claude-code --proactive (AC-025)", () => {
+  const settings = () => join(env.home, ".claude", "settings.json");
+  const prefsFile = () => join(env.dataDir, "preferences.toml");
+  const groups = () => JSON.parse(readFileSync(settings(), "utf8")).hooks.UserPromptSubmit as { hooks: { command: string; args: string[]; timeout: number }[] }[];
+
+  it("without the flag there is no hook and no proactivity preference", async () => {
+    await omt(["install", "claude-code"]);
+    expect(existsSync(settings())).toBe(false);
+    expect(existsSync(prefsFile())).toBe(false);
+  });
+
+  it("with the flag: one hook launched as <this node> <abs hook.ts>, proactivity = contextual, and uninstall takes both back", async () => {
+    const r = await omt(["install", "claude-code", "--proactive"], { hook: undefined });
+    expect(r.code).toBe(0);
+    expect(r.out).toMatch(/hook/i);
+    const [group] = groups();
+    expect(groups()).toHaveLength(1);
+    expect(group!.hooks[0]).toMatchObject({ command: process.execPath, timeout: 5 });
+    expect(group!.hooks[0]!.args).toHaveLength(1);
+    expect(group!.hooks[0]!.args[0]).toMatch(/packages[\\/]cli[\\/]src[\\/]hook\.ts$/);
+    expect(existsSync(group!.hooks[0]!.args[0]!)).toBe(true);
+    expect(readFileSync(prefsFile(), "utf8")).toMatch(/kind = "proactivity"[\s\S]*level = "contextual"/);
+
+    const u = await omt(["uninstall", "claude-code"]);
+    expect(u.code).toBe(0);
+    expect(existsSync(settings())).toBe(false);
+    expect(readFileSync(prefsFile(), "utf8")).not.toContain("proactivity");
+  });
+
+  it("keeps a proactivity level the user already chose", async () => {
+    mkdirSync(env.dataDir, { recursive: true });
+    await omt(["prefs", "add", "proactivity", "--level", "on_request"]);
+    const r = await omt(["install", "claude-code", "--proactive"]);
+    expect(r.code).toBe(0);
+    expect(r.out).toMatch(/already set proactivity to on_request/);
+    await omt(["uninstall", "claude-code"]);
+    expect(readFileSync(prefsFile(), "utf8")).toContain('level = "on_request"');
+  });
+
+  it("--dry-run shows the hook and writes nothing", async () => {
+    const r = await omt(["install", "claude-code", "--proactive", "--dry-run"]);
+    expect(r.out).toContain("settings.json");
+    expect(existsSync(settings())).toBe(false);
+    expect(existsSync(prefsFile())).toBe(false);
+  });
+
+  it("is only for claude-code; with --all the other harnesses simply ignore it", async () => {
+    const bad = await omt(["install", "codex", "--proactive"]);
+    expect(bad.code).toBe(2);
+    expect(bad.err).toContain("claude-code");
+    const all = await omt(["install", "--all", "--proactive"]);
+    expect(all.code).toBe(0);
+    expect(groups()).toHaveLength(1);
+  });
+});

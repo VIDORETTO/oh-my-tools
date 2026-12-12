@@ -48,8 +48,22 @@ export interface HarnessContext {
   clock?: () => Date;
   /** Environment for harness-specific overrides (`CODEX_HOME`, `PI_CODING_AGENT_DIR`, `XDG_CONFIG_HOME`); empty by default. */
   env?: Record<string, string | undefined>;
+  /** How Claude Code must launch the proactive hook (`node <abs>/hook.ts`); only needed for `--proactive`. */
+  hook?: McpCommand;
+  /** The global proactivity preference, owned by the CLI layer (core preferences); only needed for `--proactive`. */
+  proactivity?: ProactivitySeam;
   /** `process.platform` of the machine the harness runs on; defaults to the current one. */
   platform?: string;
+}
+
+/** The one preference `--proactive` touches. The CLI backs it with the core preference store. */
+export interface ProactivitySeam {
+  /** The level in effect and whether someone set it on purpose (a stored preference) rather than the default. */
+  current(): { level: string; explicit: boolean };
+  /** Sets the global level to `contextual` unless a level is already set; returns the new preference id, or `null` when nothing was added. */
+  enable(): string | null;
+  /** Removes the preference `enable` added; false when it is already gone. */
+  disable(id: string): boolean;
 }
 
 export interface Detection {
@@ -103,10 +117,20 @@ export interface McpRecord {
   backup?: string;
 }
 
+/** The proactive hook entry omt added to the harness settings (`--proactive`). */
+export interface HookRecord {
+  configPath: string;
+  /** Hash of the hook group omt wrote. */
+  valueHash: string;
+  /** The proactivity preference omt added; absent when the user already had one. */
+  preferenceId?: string;
+}
+
 export interface ManifestEntry {
   harness: string;
   installedAt: string;
   mcp?: McpRecord;
+  hook?: HookRecord;
   files: FileRecord[];
 }
 
@@ -138,6 +162,8 @@ export interface PlanOptions {
   entry?: ManifestEntry | undefined;
   /** Overwrite a same-name entry omt does not own. */
   force: boolean;
+  /** Also install the opt-in proactive hook (`omt install claude-code --proactive`). */
+  proactive?: boolean;
   /** Manifest entries of the other harnesses (some share files, e.g. the skill under ~/.agents/skills). */
   others: ManifestEntry[];
 }

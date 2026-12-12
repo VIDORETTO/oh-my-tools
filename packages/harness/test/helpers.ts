@@ -76,3 +76,27 @@ export const snapshot = (path: string): { hash: string; mtimeMs: number } | unde
   existsSync(path) ? { hash: sha256(readFileSync(path)), mtimeMs: statSync(path).mtimeMs } : undefined;
 
 export const addCalls = (env: FakeEnv): string[][] => env.calls.filter((c) => c[1] === "mcp" && (c[2] === "add-json" || c[2] === "remove"));
+
+export const FAKE_HOOK = { command: "C:/node/node.exe", args: ["C:/omt/packages/cli/src/hook.ts"] };
+
+/** Stands in for the core preference store: `enable` adds p-001 only when no level was ever set. */
+export function fakeProactivity(initial: { level: string; explicit: boolean } = { level: "on_request", explicit: false }) {
+  const state = { ...initial, calls: [] as string[] };
+  return {
+    state,
+    current: () => ({ level: state.level, explicit: state.explicit }),
+    enable() {
+      state.calls.push("enable");
+      if (state.explicit) return null;
+      state.level = "contextual";
+      state.explicit = true;
+      return "p-001";
+    },
+    disable(id: string) {
+      state.calls.push(`disable:${id}`);
+      state.level = "on_request";
+      state.explicit = false;
+      return true;
+    },
+  };
+}

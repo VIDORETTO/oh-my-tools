@@ -5,7 +5,7 @@ id: TK-003
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 6
+ticket_revision: 8
 requires: ["TK-001"]
 requirement_refs: ["FR-007", "FR-008", "FR-009"]
 acceptance_refs: ["AC-006", "AC-007", "AC-008", "AC-009", "AC-010", "AC-011"]
@@ -18,6 +18,8 @@ review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Muitas regras interagindo (tipos, escopos, precedência, conflitos, filtros e boost) com exemplos literais na spec; o risco é mudar o ranking sem preferências."}
 last_update: Regression re-run after later F2 tickets; changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

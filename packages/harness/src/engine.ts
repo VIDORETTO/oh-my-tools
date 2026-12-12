@@ -17,6 +17,8 @@ export interface InstallOptions {
   dryRun?: boolean;
   /** Overwrite a same-name entry omt does not own. */
   force?: boolean;
+  /** Opt-in proactive hook (Claude Code only). */
+  proactive?: boolean;
 }
 
 export interface UninstallResult {
@@ -36,7 +38,7 @@ export async function installHarness(adapter: HarnessAdapter, ctx: HarnessContex
   if (!detection.present) return { harness: adapter.id, status: "absent", detection };
 
   const manifest = readManifest(ctx.fs, ctx.dataDir);
-  const plan = await adapter.plan(ctx, { entry: manifest.entries[adapter.id], force: options.force === true, others: othersOf(manifest, adapter.id) });
+  const plan = await adapter.plan(ctx, { entry: manifest.entries[adapter.id], force: options.force === true, proactive: options.proactive === true, others: othersOf(manifest, adapter.id) });
   if (plan.blocked !== undefined) return { harness: adapter.id, status: "blocked", detection, plan };
   if (plan.changes.every((change) => change.action === "unchanged")) return { harness: adapter.id, status: "unchanged", detection, plan };
   if (options.dryRun === true) return { harness: adapter.id, status: "planned", detection, plan };

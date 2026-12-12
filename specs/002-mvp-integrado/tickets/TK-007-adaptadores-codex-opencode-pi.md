@@ -5,7 +5,7 @@ id: TK-007
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 4
+ticket_revision: 6
 requires: ["TK-005"]
 requirement_refs: ["FR-016"]
 acceptance_refs: ["AC-019", "AC-020", "AC-021", "AC-022", "AC-023"]
@@ -16,8 +16,10 @@ shared_resources: ["harness-registry"]
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Quatro adaptadores no mesmo molde do claude-code, cada um com formato de configuração diferente (TOML com bloco, JSONC V2 do OpenCode, mcp.json do Pi/oh-my-pi) e fixtures capturadas das versões instaladas."}
-last_update: "Reviewed by coordinator (round 3 integrated: 570 tests)."
+last_update: Regression re-run after later F2 tickets; changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

@@ -1,6 +1,6 @@
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { appendAudit, resolveCatalogPaths } from "@oh-my-tools/core";
+import { appendAudit, createPreferenceStore, resolveCatalogPaths } from "@oh-my-tools/core";
 import {
   adapters,
   adapterIds,
@@ -14,11 +14,38 @@ import {
   type HarnessAdapter,
   type HarnessContext,
   type InstallResult,
+  type ProactivitySeam,
 } from "@oh-my-tools/harness";
 import type { CliCommand, CommandContext } from "./registry.ts";
 
 /** Absolute path of this package's `bin.ts`: what harness configs launch (OT-006). */
 const BIN_PATH = fileURLToPath(new URL("../bin.ts", import.meta.url));
+/** Absolute path of the proactive hook entry (`--proactive`). */
+const HOOK_PATH = fileURLToPath(new URL("../hook.ts", import.meta.url));
+
+/** The global proactivity preference, kept in the core preference store (audited, same file as `omt prefs`). */
+export function corePreferenceSeam(dataDir: string): ProactivitySeam {
+  const store = () => createPreferenceStore({ dataDir, project: null });
+  return {
+    current() {
+      const { level, preference } = store().resolveEffective().proactivity;
+      return { level, explicit: preference !== null };
+    },
+    enable() {
+      if (store().resolveEffective().proactivity.preference !== null) return null;
+      const { preference } = store().add({ kind: "proactivity", level: "contextual", scope: "global", source: "user", statement: "Suggest tools proactively (set by `omt install claude-code --proactive`)." });
+      return preference.id;
+    },
+    disable(id) {
+      try {
+        store().remove(id, { actor: "omt uninstall" });
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
+}
 
 /**
  * The only place that resolves the real home, file system and processes. Tests inject all of them
@@ -27,14 +54,17 @@ const BIN_PATH = fileURLToPath(new URL("../bin.ts", import.meta.url));
 export function harnessContext(context: CommandContext): HarnessContext {
   const injected = context.deps.harness ?? {};
   const mcp = injected.mcp ?? { command: process.execPath, args: [BIN_PATH, "mcp"] };
+  const dataDir = resolveCatalogPaths({ env: context.deps.env ?? process.env }).dataDir;
   return {
     home: injected.home ?? homedir(),
-    dataDir: resolveCatalogPaths({ env: context.deps.env ?? process.env }).dataDir,
+    dataDir,
     fs: injected.fs ?? nodeFs,
     exec: injected.exec ?? nodeExec,
     mcp,
     skill: renderSkill(injected.skill ?? loadSkill(), mcp),
     env: context.deps.env ?? process.env,
+    hook: injected.hook ?? { command: process.execPath, args: [HOOK_PATH] },
+    proactivity: injected.proactivity ?? corePreferenceSeam(dataDir),
   };
 }
 
@@ -55,7 +85,8 @@ export function selectAdapters(context: CommandContext, name: string | undefined
 
 function report(adapter: HarnessAdapter, result: InstallResult, out: string[], err: string[]): "ok" | "failed" | "absent" {
   const label = adapter.label;
-  const changes = (result.plan?.changes ?? []).filter((c) => c.action !== "unchanged");
+  // Notes about a preference the user already set are "unchanged" but worth reading.
+  const changes = (result.plan?.changes ?? []).filter((c) => c.action !== "unchanged" || c.target.startsWith("preference:"));
   switch (result.status) {
     case "absent":
       err.push(`${label} was not found on this computer. ${result.detection.detail} Nothing was changed.`);
@@ -79,9 +110,13 @@ function report(adapter: HarnessAdapter, result: InstallResult, out: string[], e
   }
 }
 
-async function install(context: CommandContext, name: string | undefined, flags: { all?: boolean; dryRun?: boolean; force?: boolean }): Promise<void> {
+async function install(context: CommandContext, name: string | undefined, flags: { all?: boolean; dryRun?: boolean; force?: boolean; proactive?: boolean }): Promise<void> {
   const selected = selectAdapters(context, name, flags.all);
   if (selected === undefined) return;
+  if (flags.proactive === true && flags.all !== true && name !== "claude-code") {
+    context.usageError("--proactive is only available for claude-code (the other harnesses have no hook yet)");
+    return;
+  }
   const ctx = harnessContext(context);
   const out: string[] = [];
   const err: string[] = [];
@@ -91,7 +126,7 @@ async function install(context: CommandContext, name: string | undefined, flags:
   for (const adapter of selected) {
     let result: InstallResult;
     try {
-      result = await installHarness(adapter, ctx, { dryRun: flags.dryRun === true, force: flags.force === true });
+      result = await installHarness(adapter, ctx, { dryRun: flags.dryRun === true, force: flags.force === true, proactive: flags.proactive === true });
     } catch (error) {
       if (!(error instanceof HarnessError)) throw error;
       err.push(`${adapter.label}: ${error.message}`);
@@ -132,8 +167,9 @@ export const installCommand: CliCommand = {
       .description(`Connect omt to a coding agent (${adapterIds.join(", ")}): adds its MCP server and skill. Every change can be undone with \`omt uninstall\`.`)
       .option("--all", "install into every supported harness found on this computer")
       .option("--dry-run", "show what would change without changing anything")
+      .option("--proactive", "claude-code only: also add the opt-in hook that lets omt mention matching tools while you work")
       .option("--force", "replace an existing \"omt\" entry that omt did not install")
-      .action(async (name: string | undefined, flags: { all?: boolean; dryRun?: boolean; force?: boolean }) => {
+      .action(async (name: string | undefined, flags: { all?: boolean; dryRun?: boolean; force?: boolean; proactive?: boolean }) => {
         try {
           await install(context, name, flags);
         } catch (error) {
