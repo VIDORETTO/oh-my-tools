@@ -1,22 +1,26 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-010
 effort: 002-mvp-integrado
 type: verification
-status: ready
-ticket_revision: 1
-requires: [TK-006, TK-007, TK-008]
-requirement_refs: [FR-003, FR-016]
-acceptance_refs: [AC-019, AC-020, AC-024]
+status: done
+ticket_revision: 4
+requires: ["TK-006", "TK-007", "TK-008"]
+requirement_refs: ["FR-003", "FR-016"]
+acceptance_refs: ["AC-019", "AC-020", "AC-024"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [docs/spikes/F2-exit.md, MASTER.md]
-shared_resources: [real-home]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"new_session","reason":"Execução real autorizada nos 5 harnesses da máquina do autor e avaliação independente dos critérios de sucesso; contexto novo evita viés de quem implementou."}
+owned_areas: ["docs/spikes/F2-exit.md", "MASTER.md"]
+shared_resources: ["real-home"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "new_session", "reason": "Execução real autorizada nos 5 harnesses da máquina do autor e avaliação independente dos critérios de sucesso; contexto novo evita viés de quem implementou."}
+last_update: Coordinator ran the real-harness verification with the author's authorization; F2 exit report and MASTER v0.5.
 ---
+
+
+
 
 # TK-010 — Verificação nos harnesses reais e saída do F2
 

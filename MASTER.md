@@ -1,8 +1,8 @@
 # oh-my-tools — Documento Master
 
-> **Status:** v0.4, F0+F1 executado e avaliado (`docs/spikes/F1-exit.md`) · **Data:** 2026-12-10
+> **Status:** v0.5, F0, F1 e F2 executados e avaliados (`docs/spikes/F1-exit.md`, `docs/spikes/F2-exit.md`) · **Data:** 2026-12-12
 > **Origem:** objetivo do autor + conversa com o GPT ("Sistemas Open Source para IA", 2026-12-07) + análise crítica, verificação de referências e melhorias + respostas do autor às decisões (§22) + dados dos spikes S1–S3 e do fechamento do F1.
-> **Próximo passo:** o autor decide a promoção do CAND-002 (F2) a partir de `docs/spikes/F1-exit.md` (recomendação: continuar, com a CI verde e as duas semanas de uso do SC-008 começando já). Pendências: nome definitivo, a decidir antes do lançamento público (F3); ticket corretivo para o timeout da CI no Windows.
+> **Próximo passo:** duas semanas de uso pelo autor (SC-005 do F2 com o SC-008 do F1), com o `omt` instalado sob demanda nos 5 harnesses; corrigir FD-002 e FD-003 do F2 e decidir o FD-001 (modo proativo experimental) antes do F3. Pendências: nome definitivo e publicação no npm, ambos no F3.
 
 ---
 
@@ -975,6 +975,8 @@ level = "contextual"
 | `record_feedback` | Eventos e motivos; anotações de intenção | — | Pode propor preferência (F5) |
 | `catalog_status` | Fontes, frescor, cota, "o que você sabe sobre mim", `sync` | — | `action`: `status`, `sync` ou `profile` |
 
+> **Implementado no F2 (2026-12-12):** 5 ferramentas, não 7: `find_capabilities`, `get_capability`, `manage_preferences` (inclui `sources`), `record_feedback` e `catalog_status`, em 1.296 tokens. `analyze_capability` e `save_capability_insight` ficam para o F4, porque dependem da análise T3. `find_capabilities` recebe só `goal` e `limit`; `keywords_en`, `project` e `mode` não foram necessários. Os prompts aparecem como `/mcp__omt__…`; o atalho curto é a skill (`/omt`). Detalhes em `docs/spikes/S6-mcp.md`.
+
 **Também via MCP:** *resources* somente leitura (`omt://preferences`, `omt://capability/{id}`, `omt://sources`) e *prompts* que viram comandos de barra em harnesses compatíveis (`/omt-find`, `/omt-prefs`).
 **Instruções do servidor:** texto curto (≤ 120 palavras) no `instructions` do `server/discover` (spec 2026-07-28). Pode ser ignorado pelo cliente, por isso funciona só como reforço, nunca como mecanismo único.
 **Descrições de ferramentas:** curtas, com "quando usar" e "quando não usar" (NFR-06).
@@ -1041,6 +1043,8 @@ Somente na F7, junto do MCP remoto (Streamable HTTP + OAuth).
 | **GitHub Copilot** (VS Code / CLI) | Depois do F3 | ✅ | ✅ (relatado) | `AGENTS.md`, `copilot-instructions.md` | 🔎 | — | **B** |
 | **Claude Desktop / claude.ai** | Depois do F3 | ✅ local via MCP bundle; remoto via conector | ✅ | — | ❌ | `.mcpb` | **C** |
 | **ChatGPT web** | F7 | 🟡 só remoto (não lê a config local) | 🟡 (relatado) | — | ❌ | App/conector | **C** |
+
+> **Correções das pesquisas do F2 (R1 a R3, 2026-12-10, e verificação real em 2026-12-12):** Pi e oh-my-pi **têm MCP nativo** (`~/.pi/agent/mcp.json`, `~/.omp/agent/mcp.json`) e leem skills de `~/.agents/skills`; a integração deles no F2 é MCP + skill, sem extensão. O Codex lê skills de `~/.agents/skills` (não `~/.codex/skills`). O OpenCode V2 usa `mcp.servers` com `command` em lista. No Windows, todos os adaptadores gravam `node` + caminho absoluto, porque shims `.cmd` não são executáveis pelos harnesses. A proatividade é opt-in (Q-17) e só existe no Claude Code (`omt install claude-code --proactive`). Os 5 harnesses passaram no teste real (`docs/spikes/F2-exit.md`).
 
 **Qualquer cliente MCP** funciona desde o F2 com configuração manual; a tabela indica onde haverá integração completa e instalação automática.
 
@@ -1163,6 +1167,7 @@ Estimativas indicativas para 1 pessoa com assistência de IA; recalibrar após o
 
 **Corte de escopo, se o F2 estourar:** Pi e oh-my-pi passam para o F3 sem bloquear o dogfooding.
 **Entradas do F1 (2026-12-10):** (1) decisão do autor Q-17: sugestões só quando o usuário pede; a proatividade (hooks e gating, H-004/H-005) vira opt-in, não o padrão. O caminho padrão do F2 passa a ser a consulta explícita (MCP, skill, CLI); hooks e gating continuam no escopo, mas desligados até a pessoa ligar. O critério de saída "precisão proativa ≥ 0,5" vale só para quem ligar a proatividade e deve ser revisto no planejamento do F2. (2) Resultado do F1 e ressalvas em `docs/spikes/F1-exit.md`: Recall@5 0,86 no golden do autor, com pisos calibrados nesse mesmo golden; silêncio do modo lexical (sem modelo) 0,75, abaixo da H-006; o hook vai querer um processo que mantenha o modelo de embeddings carregado (ADR-015).
+**Resultado (2026-12-12, `docs/spikes/F2-exit.md`):** 10 tickets concluídos; os 5 harnesses consultam o catálogo quando o usuário pede e ficam quietos quando não pede; uninstall exato; golden sem queda (0,86 / 0,75 / 0,96). Pendentes: uso de duas semanas e o modo proativo (experimental, FD-001).
 **Critério de saída:** NFR-15 atingido; 2 semanas de dogfooding pelo autor com precisão proativa ≥ 0,5; zero bloqueios de prompt causados pelo oh-my-tools; os 4 adaptadores passando nos testes de contrato.
 
 ### F3. Lançamento público (~2–3 semanas)
@@ -1476,3 +1481,4 @@ evidence:
 | 0.2 | 2026-12-07 | Decisões do autor registradas (§22): TypeScript, Apache-2.0, open source para terceiros, harnesses do MVP (Claude Code, Codex CLI, ChatGPT desktop, OpenCode, Pi, oh-my-pi), setup em linguagem simples. Nova fase F3 (lançamento público) e renumeração das seguintes; ADR-011..014; FR-SRC-08/09, FR-INT-08; NFR-16..18; S7; R-14..17; segmentação de toolkit por estrutura com base no `dev-toolkit` |
 | 0.3 | 2026-12-07 | Planejamento com o kit Hybrid: `docs/project/vision.md`, `roadmap.md` (CAND-001..007), effort `specs/001-catalogo-local` (spec rev 1 com 29 FR e 46 AC, plan rev 1, 18 tickets). Acréscimos: comando `omt status` (§16.2), golden set em TOML fora do repositório público (§19.1), cliente GitHub que recusa escrita mesmo com credencial ampla do `gh`, `node:sqlite` embutido e vetores em BLOB como proposta do ADR-003, ADR-015 (modelo de embeddings) a decidir no S3. Observado: o nome `oh-my-tools` já existe no npm (Q-01) |
 | 0.4 | 2026-12-10 | Fechamento do F1 (TK-018, `docs/spikes/F1-exit.md`): SC-001 a SC-007 medidos e atingidos (Recall@5 0,860 e MRR 0,748 no golden do autor; sync sem mudanças em 0,6 s e 1 ponto na conta real, 0,1 s no bench de 2 mil repositórios; sync inicial em 154 s no bench; `npm ci` limpo em Windows e Linux), SC-008 pendente; recomendação **continuar**, com CI verde (job windows/Node 24 falhou por timeout de teste) e duas semanas de uso real antes de implementar o F2. §23: ADR-003, ADR-004 e ADR-005 passam a Decidido com as decisões dos spikes; ADR-015 (embeddings e busca híbrida) acrescentado. §22: Q-17, decisão do autor de que sugestões só aparecem a pedido e a proatividade vira opt-in, registrada como entrada do F2 (§13.3, §20) |
+| 0.5 | 2026-12-12 | Fechamento do F2 (`specs/002-mvp-integrado`, TK-010, `docs/spikes/F2-exit.md`): servidor MCP com 5 ferramentas, preferências, anotações e eventos, `omt install`/`uninstall`/`doctor` para Claude Code, Codex, OpenCode, Pi e oh-my-pi, hook proativo opt-in no Claude Code. SC-002 a SC-004 atingidos na máquina do autor; §16.1, §17 e §20 atualizados com as correções das pesquisas. |
