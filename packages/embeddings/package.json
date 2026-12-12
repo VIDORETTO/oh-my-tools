@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-tools/embeddings",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional local multilingual embeddings for oh-my-tools (Model2Vec static model in pure JS, ADR-015).",
   "license": "Apache-2.0",
   "repository": {

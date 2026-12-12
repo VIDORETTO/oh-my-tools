@@ -11,6 +11,8 @@ export interface ReconcileOptions {
   now: string;
   /** Lower-cased `owner/name` of the repositories designated as toolkit (FR-004). */
   toolkits?: ReadonlySet<string>;
+  /** Node ids of toolkits already resolved: they match whatever the repository is called now (FD-011). */
+  toolkitNodeIds?: ReadonlySet<string>;
 }
 
 export interface ReconcileResult {
@@ -96,7 +98,7 @@ export async function writeEntry(source: SourceAdapter, catalog: CatalogRepo, en
   let forkCheckedOid = stored?.forkCheckedOid ?? null;
 
   let origin: CapabilityOrigin = entry.owned ? "owned" : "starred";
-  if (options.toolkits?.has(repo.fullName.toLowerCase())) {
+  if (options.toolkits?.has(repo.fullName.toLowerCase()) || options.toolkitNodeIds?.has(repo.nodeId)) {
     // A designated toolkit gets high priority and T2, whatever its relation or fork state (FR-004).
     origin = "toolkit";
   } else if (entry.owned && repo.isFork) {

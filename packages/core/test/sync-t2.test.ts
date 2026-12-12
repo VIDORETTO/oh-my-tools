@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -253,5 +253,47 @@ describe("T2 extraction in sync (FR-004, FR-010, FR-014, FR-015)", () => {
     const shown = await catalog.show("gh:ana/kit-box#tools/x", { level: "full" });
     expect((shown.card as { description: string }).description).not.toMatch(/\u{200B}|<!--/u);
     expect(shown.flags).toContain("suspicious");
+  });
+});
+
+describe("a toolkit survives a rename or transfer (FD-011)", () => {
+  const configFile = () => join(dataDir, "config.toml");
+  const write = (toolkit: string) => writeFileSync(configFile(), `toolkits = ["${toolkit}"]\n`, "utf8");
+  const fileCatalog = (fake: FakeGitHub): Catalog => createCatalog({ dataDir, sources: [sourceFor(fake, newSpy())] });
+
+  it("keeps the toolkit origin after a rename with only the old name configured, and records the node id and new name", async () => {
+    const fake = new FakeGitHub("ana");
+    fake.addRepo("ana/kit-box", { files: agentToolkit });
+    write("ana/kit-box");
+    const catalog = fileCatalog(fake);
+    await catalog.sync();
+    expect(readFileSync(configFile(), "utf8")).toMatch(/\[toolkit_ids\]/);
+
+    fake.rename("ana/kit-box", "tool-box");
+    await catalog.sync({ full: true });
+    expect(capabilities().get("gh:ana/tool-box#")?.origin).toBe("toolkit");
+    expect(capabilities().has("gh:ana/tool-box#skills/b")).toBe(true);
+    const text = readFileSync(configFile(), "utf8");
+    expect(text).toContain('"ana/tool-box"');
+    expect(text).not.toContain('"ana/kit-box"');
+  });
+
+  it("keeps it after a transfer to another owner, from a fresh process", async () => {
+    const fake = new FakeGitHub("ana");
+    fake.addRepo("ana/kit-box", { files: agentToolkit });
+    write("ana/kit-box");
+    await fileCatalog(fake).sync();
+    fake.star("ana/kit-box");
+    fake.transfer("ana/kit-box", "bia");
+    await fileCatalog(fake).sync({ full: true });
+    expect(capabilities().get("gh:bia/kit-box#")?.origin).toBe("toolkit");
+  });
+
+  it("an old config without toolkit_ids still loads and matches by name", async () => {
+    const fake = new FakeGitHub("ana");
+    fake.addRepo("ana/kit-box", { files: agentToolkit });
+    write("ana/kit-box");
+    await fileCatalog(fake).sync();
+    expect(capabilities().get("gh:ana/kit-box#")?.origin).toBe("toolkit");
   });
 });

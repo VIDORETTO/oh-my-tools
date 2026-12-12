@@ -29,7 +29,7 @@ export interface T1Card {
 }
 
 export interface BuiltCard {
-  /** Public id, `gh:<owner>/<repo>#` for T1 (empty path). */
+  /** Public id, `<prefix><owner>/<repo>#` for T1 (`gh:` on GitHub) (empty path). */
   id: string;
   path: string;
   kind: "repository";
@@ -42,8 +42,13 @@ export interface BuiltCard {
   cardSha: string;
 }
 
-export function publicId(fullName: string, path: string): string {
-  return `gh:${fullName}#${path}`;
+/** Id prefix of a source: `gh:` for GitHub (ids of existing catalogs), `<source id>:` for any other (FD-015). */
+export function idPrefix(sourceId: string): string {
+  return sourceId === "github" ? "gh:" : `${sourceId}:`;
+}
+
+export function publicId(sourceId: string, fullName: string, path: string): string {
+  return `${idPrefix(sourceId)}${fullName}#${path}`;
 }
 
 export function repoFlags(repo: SourceRepo): string[] {
@@ -98,7 +103,7 @@ export function buildT1Card(repo: SourceRepo, origin: CapabilityOrigin, sourceId
   const { observedAt: _ignored, ...stableProvenance } = card.provenance;
   const cardSha = createHash("sha256").update(JSON.stringify({ ...card, provenance: stableProvenance, origin })).digest("hex");
   return {
-    id: publicId(repo.fullName, ""),
+    id: publicId(sourceId, repo.fullName, ""),
     path: "",
     kind: "repository",
     name: repo.name,

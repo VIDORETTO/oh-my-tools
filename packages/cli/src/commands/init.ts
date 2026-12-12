@@ -144,6 +144,8 @@ async function askChoices(prompter: Prompter, base: OmtConfig): Promise<OmtConfi
   return {
     sources: Object.fromEntries(AVAILABLE_SOURCES.map((s) => [s.key, chosen.has(s.key)])) as Record<SourceKey, boolean>,
     toolkits: toolkits.names,
+    // Ids of toolkits kept in the list stay pinned; sync resolves the new ones.
+    ...(base.toolkitIds === undefined ? {} : { toolkitIds: base.toolkitIds }),
     forks: { countAsOwned },
     // Not asked here: kept as it was (`[index] vectors` in config.toml).
     ...(base.index === undefined ? {} : { index: base.index }),

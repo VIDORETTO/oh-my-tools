@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-tools/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "oh-my-tools MCP server (stdio): find_capabilities and get_capability over @oh-my-tools/core.",
   "license": "Apache-2.0",
   "repository": {
@@ -24,7 +24,7 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/server": "2.5.0",
-    "@oh-my-tools/core": "0.1.0",
+    "@oh-my-tools/core": "0.1.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

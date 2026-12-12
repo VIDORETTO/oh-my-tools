@@ -9,8 +9,13 @@
   "gap_type": "performance",
   "id": "FD-025",
   "origin": "standards",
+  "resolution": "Replaced the Octokit throttling/retry plugins (Bottleneck) with an in-house serial queue that honours Retry-After and x-ratelimit-reset and retries 5xx with backoff: 0.13 ms per request on Windows (was 121.6 ms); bench initial sync 3.4 s (was 153.8 s).",
+  "resolution_evidence": [
+    "EV-171"
+  ],
+  "resolved_at": "2026-12-12T17:00:00+00:00",
   "severity": "minor",
   "source_ref": "",
-  "state": "open",
+  "state": "resolved",
   "summary": "No Windows cada requisição do cliente GitHub custa ~120 ms mesmo contra o falso em memória: os plugins throttling e retry do Octokit usam Bottleneck, que cede com setTimeout(0) várias vezes por requisição, e o timer do Windows tem resolução de ~15,6 ms. No bench de 2 mil repositórios isso dobra a sync inicial (154 s vs 77 s sem plugins)."
 }

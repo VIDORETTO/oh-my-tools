@@ -158,9 +158,9 @@ describe("source registry (FR-005)", () => {
     expect(report.bySource.map((source) => source.sourceId)).toEqual(["local"]);
 
     const result = await catalog.find({ goal: "turn my notes into slides" });
-    expect(result.items[0]?.id).toBe("gh:demo/a#");
+    expect(result.items[0]?.id).toBe("local:demo/a#");
     const photos = await catalog.find({ goal: "resizes photos" });
-    expect(photos.items[0]?.id).toBe("gh:demo/b#");
+    expect(photos.items[0]?.id).toBe("local:demo/b#");
   });
 
   it("explicit sources passed to createCatalog win over the registry", async () => {
@@ -176,16 +176,16 @@ describe("source registry (FR-005)", () => {
     await catalog.sync();
 
     const found = await catalog.find({ goal: "planilhas" });
-    expect(found.items.map((item) => item.id)).toContain("gh:joana/kit#ferramentas/conversor");
+    expect(found.items.map((item) => item.id)).toContain("local:joana/kit#ferramentas/conversor");
     const t2 = await Promise.all(
-      ["ferramentas/conversor", "ferramentas/extrator-pdf", "pacotes/cores", "pacotes/datas"].map((path) => catalog.show(`gh:joana/kit#${path}`)),
+      ["ferramentas/conversor", "ferramentas/extrator-pdf", "pacotes/cores", "pacotes/datas"].map((path) => catalog.show(`local:joana/kit#${path}`)),
     );
     expect(t2.map((capability) => capability.id)).toEqual([
-      "gh:joana/kit#ferramentas/conversor",
-      "gh:joana/kit#ferramentas/extrator-pdf",
-      "gh:joana/kit#pacotes/cores",
-      "gh:joana/kit#pacotes/datas",
+      "local:joana/kit#ferramentas/conversor",
+      "local:joana/kit#ferramentas/extrator-pdf",
+      "local:joana/kit#pacotes/cores",
+      "local:joana/kit#pacotes/datas",
     ]);
-    await expect(catalog.show("gh:joana/kit#ferramentas/rascunho")).rejects.toMatchObject({ code: "capability_not_found" });
+    await expect(catalog.show("local:joana/kit#ferramentas/rascunho")).rejects.toMatchObject({ code: "capability_not_found" });
   });
 });

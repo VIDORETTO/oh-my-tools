@@ -26,3 +26,5 @@ jobs:
       # Clean install without native build tools (SC-006).
       - run: npm ci
       - run: npm run check
+      # Builds dist/ and checks what each npm tarball would contain.
+      - run: npm run pack:check

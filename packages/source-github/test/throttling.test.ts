@@ -44,6 +44,19 @@ describe("throttling of the read-only client (FD-003, FD-013, FD-020)", () => {
     expect(elapsed).toBeLessThan(1000);
   });
 
+  it("adds no per-request timer overhead (FD-025: ~120 ms per request on Windows with Bottleneck)", async () => {
+    const { fetch, state } = scriptedFetch([ok]);
+    const client = createGitHubClient({ token: "t", fetch });
+
+    const start = performance.now();
+    for (let i = 0; i < 40; i++) await query(client);
+    const elapsed = performance.now() - start;
+
+    expect(state.calls).toBe(40);
+    // ~5 s with the Bottleneck-based plugins on Windows; a few ms without them.
+    expect(elapsed).toBeLessThan(600);
+  });
+
   it("never runs two requests at once, GraphQL and REST together", async () => {
     const { fetch, state } = scriptedFetch([ok], 10);
     const client = createGitHubClient({ token: "t", fetch });
@@ -115,5 +128,82 @@ describe("throttling of the read-only client (FD-003, FD-013, FD-020)", () => {
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await outcome).toMatchObject({ status: 403 });
     expect(again.state.calls).toBe(2);
+  });
+
+  it("waits out a primary limit that resets within 60 s (x-ratelimit-reset) and retries once", async () => {
+    vi.useFakeTimers();
+    const reset = String(Math.floor(Date.now() / 1000) + 5);
+    const { fetch, state } = scriptedFetch([() => limited({ "x-ratelimit-remaining": "0", "x-ratelimit-reset": reset }, "API rate limit exceeded"), ok]);
+    const client = createGitHubClient({ token: "t", fetch });
+
+    const pending = client.request("GET /user");
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(state.calls).toBe(1); // still waiting for the reset
+    await vi.advanceTimersByTimeAsync(5_000);
+    await expect(pending).resolves.toMatchObject({ status: 200 });
+    expect(state.calls).toBe(2);
+  });
+
+  it("retries a transient 5xx with backoff (1 s, 4 s, 9 s) and gives up after 3 retries", async () => {
+    vi.useFakeTimers();
+    const fail = () => new Response(JSON.stringify({ message: "Bad gateway" }), { status: 502, headers: { "content-type": "application/json" } });
+    const { fetch, state } = scriptedFetch([fail, fail, ok]);
+    const client = createGitHubClient({ token: "t", fetch });
+
+    const pending = client.request("GET /user");
+    await vi.advanceTimersByTimeAsync(500);
+    expect(state.calls).toBe(1);
+    await vi.advanceTimersByTimeAsync(600); // 1 s elapsed: second attempt
+    expect(state.calls).toBe(2);
+    await vi.advanceTimersByTimeAsync(4_000); // +4 s: third attempt, which succeeds
+    await expect(pending).resolves.toMatchObject({ status: 200 });
+    expect(state.calls).toBe(3);
+
+    const dead = scriptedFetch([fail]);
+    const stubborn = createGitHubClient({ token: "t", fetch: dead.fetch });
+    const outcome = stubborn.request("GET /user").then(() => undefined, (caught: unknown) => caught);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(await outcome).toMatchObject({ status: 502 });
+    expect(dead.state.calls).toBe(4);
+  });
+
+  it("retries a network error (fetch throws) and honours `request: { retries: 0 }`", async () => {
+    vi.useFakeTimers();
+    let calls = 0;
+    const flaky: typeof globalThis.fetch = async () => {
+      calls++;
+      if (calls === 1) throw new TypeError("fetch failed");
+      return ok();
+    };
+    const client = createGitHubClient({ token: "t", fetch: flaky });
+    const pending = client.graphql("query { viewer { login } }");
+    await vi.advanceTimersByTimeAsync(2_000);
+    await expect(pending).resolves.toEqual({ viewer: { login: "octo" } });
+    expect(calls).toBe(2);
+
+    const once = scriptedFetch([() => new Response("{}", { status: 503, headers: { "content-type": "application/json" } })]);
+    const noRetry = createGitHubClient({ token: "t", fetch: once.fetch });
+    await expect(noRetry.graphql("query { viewer { login } }", { request: { retries: 0 } })).rejects.toMatchObject({ status: 503 });
+    expect(once.state.calls).toBe(1);
+  });
+
+  it("does not retry 4xx client errors (404, 422)", async () => {
+    for (const status of [404, 422]) {
+      const { fetch, state } = scriptedFetch([() => new Response("{}", { status, headers: { "content-type": "application/json" } })]);
+      const client = createGitHubClient({ token: "t", fetch });
+      await expect(client.request("GET /user")).rejects.toMatchObject({ status });
+      expect(state.calls).toBe(1);
+    }
+  });
+
+  it("retries the GraphQL 'Something went wrong while executing your query' answer like a 5xx", async () => {
+    vi.useFakeTimers();
+    const broken = () => new Response(JSON.stringify({ errors: [{ message: "Something went wrong while executing your query. Please include `ABC` when reporting this issue." }] }), { status: 200, headers: { "content-type": "application/json" } });
+    const { fetch, state } = scriptedFetch([broken, ok]);
+    const client = createGitHubClient({ token: "t", fetch });
+    const pending = client.graphql("query { viewer { login } }");
+    await vi.advanceTimersByTimeAsync(2_000);
+    await expect(pending).resolves.toEqual({ viewer: { login: "octo" } });
+    expect(state.calls).toBe(2);
   });
 });

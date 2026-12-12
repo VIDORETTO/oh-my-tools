@@ -9,8 +9,13 @@
   "gap_type": "edge-case",
   "id": "FD-008",
   "origin": "spec",
+  "resolution": "Already handled: after the incremental pass the engine compares local and remote starred counts; any removal (including a swap that keeps totalCount) diverges and triggers the full reconciliation in the same run. Tests for swap, re-star and no false positive added.",
+  "resolution_evidence": [
+    "EV-171"
+  ],
+  "resolved_at": "2026-12-12T17:00:00+00:00",
   "severity": "note",
   "source_ref": "AC-021",
-  "state": "open",
+  "state": "resolved",
   "summary": "Estrela removida e outra adicionada no mesmo intervalo mantêm o totalCount: o incremental indexa a nova, mas a removida só vira gone na reconciliação diária."
 }

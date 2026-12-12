@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-tools/source-github",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GitHub source for oh-my-tools: read-only client and credentials.",
   "license": "Apache-2.0",
   "repository": {
@@ -28,10 +28,8 @@
   ],
   "dependencies": {
     "@napi-rs/keyring": "2.1.2",
-    "@octokit/plugin-retry": "8.1.1",
-    "@octokit/plugin-throttling": "11.0.5",
     "@octokit/rest": "22.0.1",
-    "@oh-my-tools/core": "0.1.0"
+    "@oh-my-tools/core": "0.1.1"
   },
   "publishConfig": {
     "access": "public"

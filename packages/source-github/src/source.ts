@@ -127,7 +127,7 @@ function headerOf(headers: Headers | undefined, name: string): string | undefine
 export function rateLimitWaitMs(error: unknown, now: number = Date.now()): number | null {
   const e = error as { status?: unknown; response?: { headers?: Headers }; headers?: Headers; errors?: { type?: string }[]; data?: { errors?: { type?: string }[] } };
   const headers = e.response?.headers ?? e.headers;
-  // The throttling plugin throws a plain `GraphQL Rate Limit Exceeded` error (errors under `data`) when it does not retry.
+  // A GraphQL `RATE_LIMITED` answer surfaces as an error with the `errors` list (under `data` or at the top).
   const graphqlErrors = Array.isArray(e.errors) ? e.errors : Array.isArray(e.data?.errors) ? e.data.errors : [];
   const graphqlLimited = graphqlErrors.some((item) => item.type === "RATE_LIMITED");
   if (!graphqlLimited && e.status !== 403 && e.status !== 429) return null;
@@ -185,7 +185,7 @@ export function createGitHubSource(client: GitHubClient): SourceAdapter {
   }
 
   /**
-   * One L1 page without Octokit's automatic 5xx retry (it repeated pages that cost
+   * One L1 page without the client's automatic 5xx retry (it repeated pages that cost
    * points in S1). A failed page is asked again once, from the same cursor, at 25.
    */
   async function reconcilePage<T extends { rateLimit: RateLimit }>(query: string, cursor: string | null, what: string): Promise<T> {

@@ -1,5 +1,5 @@
 import { OmtError } from "@oh-my-tools/core";
-import { createGitHubClient, inspectCredential } from "@oh-my-tools/source-github/client";
+import { createGitHubClient, inspectCredential, type GitHubClient } from "@oh-my-tools/source-github/client";
 import {
   ghCredentialProvider,
   githubEntries,
@@ -24,7 +24,7 @@ export const SOURCE_LABELS: Record<string, string> = {
 /** GitHub wiring shared by `auth`, `init` and `sync`: providers in order (gh, then the vault) and a client factory. */
 export function github(deps: CliDeps) {
   const keyring = (): Promise<KeyringStore> => (deps.github?.keyring ? Promise.resolve(deps.github.keyring) : systemKeyring());
-  const client = (token: string) =>
+  const client = (token: string): GitHubClient =>
     createGitHubClient(deps.github?.fetch === undefined ? { token } : { token, fetch: deps.github.fetch });
   const providers = [
     ghCredentialProvider(deps.github?.exec === undefined ? {} : { exec: deps.github.exec }),

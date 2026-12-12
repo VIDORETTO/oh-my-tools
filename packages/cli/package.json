@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-tools/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "omt: command-line interface over @oh-my-tools/core.",
   "license": "Apache-2.0",
   "repository": {
@@ -28,11 +28,11 @@
   ],
   "dependencies": {
     "@clack/prompts": "1.9.0",
-    "@oh-my-tools/core": "0.1.0",
-    "@oh-my-tools/embeddings": "0.1.0",
-    "@oh-my-tools/harness": "0.1.0",
-    "@oh-my-tools/mcp": "0.1.0",
-    "@oh-my-tools/source-github": "0.1.0",
+    "@oh-my-tools/core": "0.1.1",
+    "@oh-my-tools/embeddings": "0.1.1",
+    "@oh-my-tools/harness": "0.1.1",
+    "@oh-my-tools/mcp": "0.1.1",
+    "@oh-my-tools/source-github": "0.1.1",
     "commander": "15.1.0"
   },
   "devDependencies": {

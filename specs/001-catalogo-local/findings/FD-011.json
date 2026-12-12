@@ -9,8 +9,13 @@
   "gap_type": "partial",
   "id": "FD-011",
   "origin": "spec",
+  "resolution": "Toolkits are pinned to the repository node id in config.toml ([toolkit_ids]) after each sync and matched by node id, so renames and transfers keep the toolkit origin; old files still match by name.",
+  "resolution_evidence": [
+    "EV-171"
+  ],
+  "resolved_at": "2026-12-12T17:00:00+00:00",
   "severity": "note",
   "source_ref": "FR-004",
-  "state": "open",
+  "state": "resolved",
   "summary": "Toolkit é designado por nome owner/repo (SyncConfig.toolkits, opção config.toolkits de createCatalog); não há ainda campo no arquivo de configuração. Se o toolkit for renomeado ou transferido, ele perde a origem toolkit até a configuração ser atualizada (as capacidades T2 seguem pelo alias se o repositório for próprio)."
 }

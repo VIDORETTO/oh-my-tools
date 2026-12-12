@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { acquireSyncLock } from "./sync/lock.ts";
 import { resolveCatalogPaths, type CatalogOptions, type CatalogPaths } from "./config/config.ts";
-import { DEFAULT_CONFIG, hiddenOrigins, loadConfig, type SourceKey } from "./config/sources.ts";
+import { DEFAULT_CONFIG, hiddenOrigins, loadConfig, saveConfig, type SourceKey } from "./config/sources.ts";
 import { OmtError } from "./errors.ts";
 import { CatalogRepo } from "./store/catalog-repo.ts";
 import { Store } from "./store/store.ts";
@@ -113,6 +113,39 @@ async function embedGoal(store: Store, embedder: Embedder, goal: string): Promis
 /** Lock file in the data dir that keeps a second `sync` out (plan: PID and start time, stale after 30 min). */
 export const SYNC_LOCK_FILE = "sync.lock";
 
+/**
+ * Pins each configured toolkit to its node id and follows renames: the name in the configuration becomes the
+ * repository's current one (FD-011). Returns whether anything changed.
+ */
+function resolveToolkits(catalog: CatalogRepo, sources: readonly SourceAdapter[], config: SyncConfig): boolean {
+  const ids = config.toolkitIds ?? {};
+  let changed = false;
+  config.toolkits = config.toolkits.map((name) => {
+    const key = name.toLowerCase();
+    let nodeId = ids[key] ?? null;
+    if (nodeId === null) nodeId = sources.map((source) => catalog.findNodeId(source.id, name)).find((found) => found !== null) ?? null;
+    if (nodeId === null) return name;
+    const current = catalog.getRepository(nodeId);
+    const fullName = current !== null && current.status === "active" ? current.fullName : name;
+    if (ids[key] !== nodeId || fullName.toLowerCase() !== key) {
+      delete ids[key];
+      ids[fullName.toLowerCase()] = nodeId;
+      changed = true;
+    }
+    return fullName;
+  });
+  config.toolkitIds = ids;
+  return changed;
+}
+
+/** Rewrites only the toolkit fields of `config.toml`, from the file as it is now. */
+function persistToolkits(configFile: string, config: SyncConfig): void {
+  const current = loadConfig(configFile);
+  if (current === null) return;
+  const { toolkitIds: _previous, ...rest } = current;
+  saveConfig(configFile, { ...rest, toolkits: [...config.toolkits], ...(Object.keys(config.toolkitIds ?? {}).length === 0 ? {} : { toolkitIds: { ...config.toolkitIds } }) });
+}
+
 export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
   const paths = resolveCatalogPaths(options);
   // `config.toml` written by `omt init` / `omt config` (TK-013); none yet means the recommended defaults.
@@ -120,6 +153,7 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
   const syncConfig: SyncConfig = {
     forks: { ...DEFAULT_SYNC_CONFIG.forks, ...file.forks, ...options.config?.forks },
     toolkits: [...(options.config?.toolkits ?? file.toolkits)],
+    toolkitIds: options.config?.toolkits === undefined ? { ...file.toolkitIds } : {},
   };
   // A source turned off is hidden from `find`, never deleted (FR-007, AC-004).
   const hidden = hiddenOrigins({ ...file, sources: { ...file.sources, ...options.config?.sources } });
@@ -154,7 +188,12 @@ export function createCatalog(options: CreateCatalogOptions = {}): Catalog {
       try {
         const store = Store.open(paths.indexFile, { create: true });
         try {
-          return await new SyncEngine(store, sources, { config: syncConfig, clock, dataDir: paths.dataDir, ...(options.sleep === undefined ? {} : { sleep: options.sleep }) }).run(runOptions);
+          try {
+            return await new SyncEngine(store, sources, { config: syncConfig, clock, dataDir: paths.dataDir, ...(options.sleep === undefined ? {} : { sleep: options.sleep }) }).run(runOptions);
+          } finally {
+            // Also after a stopped or failed run: what T1 already saw is enough to pin the toolkit.
+            if (resolveToolkits(new CatalogRepo(store), sources, syncConfig) && options.config?.toolkits === undefined) persistToolkits(paths.configFile, syncConfig);
+          }
         } finally {
           store.close();
         }

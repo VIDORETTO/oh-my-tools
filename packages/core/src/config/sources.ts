@@ -41,6 +41,11 @@ export interface OmtConfig {
   sources: Record<SourceKey, boolean>;
   /** `owner/repo` of the repositories designated as toolkit (FR-004); empty is a normal setup. */
   toolkits: string[];
+  /**
+   * Stable node id of each toolkit, keyed by lower-cased `owner/repo`; written by sync the first time it sees the
+   * repository, so a rename or transfer keeps the toolkit (FD-011). Absent in older files: matching falls back to the name.
+   */
+  toolkitIds?: Record<string, string>;
   forks: { countAsOwned: ForkPolicy };
   /** Search settings; absent means the defaults (vectors on when the model is installed). */
   index?: { vectors: boolean };
@@ -123,6 +128,19 @@ export function loadConfig(path: string): OmtConfig | null {
     config.toolkits = mergeToolkits([], names);
   }
 
+  const ids = data["toolkit_ids"];
+  if (ids !== undefined) {
+    if (!isRecord(ids)) throw invalid(path, "toolkit_ids", "must be a table of \"owner/repo\" = node id");
+    const known = new Set(config.toolkits.map((name) => name.toLowerCase()));
+    const pinned: Record<string, string> = {};
+    for (const [name, nodeId] of Object.entries(ids)) {
+      if (typeof nodeId !== "string" || nodeId === "") throw invalid(path, `toolkit_ids.${name}`, "must be a node id (text)");
+      // An id whose toolkit is no longer listed is stale: dropped, never applied.
+      if (known.has(name.toLowerCase())) pinned[name.toLowerCase()] = nodeId;
+    }
+    if (Object.keys(pinned).length > 0) config.toolkitIds = pinned;
+  }
+
   const forks = data["forks"];
   if (forks !== undefined) {
     if (!isRecord(forks)) throw invalid(path, "forks", "must be a table");
@@ -149,6 +167,9 @@ export function loadConfig(path: string): OmtConfig | null {
 /** The TOML text written by `saveConfig`: readable, commented, one value per line (AC-003). */
 export function formatConfig(config: OmtConfig): string {
   const toolkits = config.toolkits.map((name) => JSON.stringify(name)).join(", ");
+  // Only ids of toolkits still listed are kept: removing a toolkit forgets its id.
+  const listed = new Set(config.toolkits.map((name) => name.toLowerCase()));
+  const ids = Object.entries(config.toolkitIds ?? {}).filter(([name]) => listed.has(name));
   return [
     "# oh-my-tools settings. Written by `omt init`; change them with `omt config` or by hand.",
     "",
@@ -164,6 +185,14 @@ export function formatConfig(config: OmtConfig): string {
     "# When a fork in your account counts as your own code: when_ahead (it has your commits), always or never.",
     `count_as_owned = ${JSON.stringify(config.forks.countAsOwned)}`,
     "",
+    ...(ids.length === 0
+      ? []
+      : [
+          "[toolkit_ids]",
+          "# Written by `omt sync`: the stable id of each toolkit, so a renamed or transferred repository stays a toolkit.",
+          ...ids.map(([name, nodeId]) => `${JSON.stringify(name)} = ${JSON.stringify(nodeId)}`),
+          "",
+        ]),
     ...(config.index === undefined
       ? []
       : [

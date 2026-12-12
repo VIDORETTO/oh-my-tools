@@ -9,8 +9,13 @@
   "gap_type": "ambiguous",
   "id": "FD-015",
   "origin": "spec",
+  "resolution": "publicId takes the source id: gh: for GitHub (byte-identical), <source>: otherwise (local: for the local adapter).",
+  "resolution_evidence": [
+    "EV-172"
+  ],
+  "resolved_at": "2026-12-12T17:00:00+00:00",
   "severity": "minor",
   "source_ref": "FR-005",
-  "state": "open",
+  "state": "resolved",
   "summary": "publicId() always builds gh:<owner>/<repo>#<path>, so a non-GitHub source (TK-014 local adapter) gets gh:-prefixed ids; spec FR-025/plan item 6 fix the gh: format."
 }

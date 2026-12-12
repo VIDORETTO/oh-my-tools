@@ -2211,3 +2211,29 @@
 - Observations: exit=0; 0.13s
 - Evidence refs: none
 - Limitations: none recorded
+
+## EV-171 — passed
+
+- Ticket: `TK-008`
+- Acceptance: `AC-022`
+- Procedure: `npm run typecheck; npx vitest run (57 files, 671 tests); npm run eval:local (0.86/0.75/0.96); real omt sync (incremental, 8 calls, 10.5 s) and omt sync --full (10 calls, 52 s, 488 capabilities) with the new GitHub client.`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1; author's real GitHub account (read-only)
+- Tested revision: `local:d0b826f8598ea4df265a4739155a197a7031c59c0d66431f87fb4338cf0c1313`
+- Timestamp: `2026-12-12T15:06:44+00:00`
+- Observations: Follow-up to F1 findings FD-008, FD-011, FD-015, FD-025.
+- Evidence refs: none
+- Limitations: none recorded
+
+## EV-172 — passed
+
+- Ticket: `TK-014`
+- Acceptance: `AC-045`
+- Procedure: `npm run typecheck; npx vitest run (57 files, 671 tests); npm run eval:local (0.86/0.75/0.96); real omt sync (incremental, 8 calls, 10.5 s) and omt sync --full (10 calls, 52 s, 488 capabilities) with the new GitHub client.`
+- Execution: `executed`
+- Environment: Windows 11 Pro, Node v25.2.1; author's real GitHub account (read-only)
+- Tested revision: `local:d0b826f8598ea4df265a4739155a197a7031c59c0d66431f87fb4338cf0c1313`
+- Timestamp: `2026-12-12T15:06:45+00:00`
+- Observations: Follow-up to F1 findings FD-008, FD-011, FD-015, FD-025.
+- Evidence refs: none
+- Limitations: none recorded

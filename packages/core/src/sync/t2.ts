@@ -204,5 +204,5 @@ function buildT2Card(seg: Segment, blobs: readonly TreeEntry[], contents: Readon
   };
   const { observedAt: _ignored, ...stableProvenance } = card.provenance;
   const cardSha = sha256(JSON.stringify({ ...card, provenance: stableProvenance, origin: ctx.origin }));
-  return { id: publicId(ctx.fullName, seg.path), path: seg.path, kind: detection.kind, name, origin: ctx.origin, tier: "T2", flags: [...flags], card, cardSha };
+  return { id: publicId(ctx.sourceId, ctx.fullName, seg.path), path: seg.path, kind: detection.kind, name, origin: ctx.origin, tier: "T2", flags: [...flags], card, cardSha };
 }

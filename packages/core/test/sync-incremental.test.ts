@@ -137,6 +137,41 @@ describe("incremental sync (L0/L1)", () => {
     expect(report.capabilities).toBe(3);
   });
 
+  it("FD-008: a star removed and another added in the same interval keeps totalCount, yet the removed one goes gone in this run, not at the daily pass", async () => {
+    const fake = anaAccount();
+    const catalog = await synced(fake);
+
+    fake.unstar("bob/lib-x");
+    fake.star("zed/new-tool", { description: "A new tool for batch image resizing." });
+    const report = await catalog.sync();
+
+    expect(report.mode).toBe("full");
+    expect(rows<{ status: string }>("SELECT status FROM repositories WHERE full_name = ?", "bob/lib-x")).toEqual([{ status: "gone" }]);
+    expect((await catalog.find({ goal: "parsing library" })).items.map((i) => i.id)).not.toContain("gh:bob/lib-x#");
+    expect((await catalog.find({ goal: "new tool" })).items.map((i) => i.id)).toContain("gh:zed/new-tool#");
+  });
+
+  it("FD-008: a removed star plus a re-star of an already stored one (no new row) still diverges from totalCount and goes full in the same run", async () => {
+    const fake = anaAccount();
+    const catalog = await synced(fake);
+
+    fake.unstar("bob/lib-x");
+    fake.star("eve/tool-y");
+    const report = await catalog.sync();
+
+    expect(report.mode).toBe("full");
+    expect(rows<{ status: string }>("SELECT status FROM repositories WHERE full_name = ?", "bob/lib-x")).toEqual([{ status: "gone" }]);
+  });
+
+  it("FD-008: new stars matching the totalCount delta keep the sync incremental", async () => {
+    const fake = anaAccount();
+    const catalog = await synced(fake);
+
+    fake.star("zed/one", { description: "One." });
+    fake.star("zed/two", { description: "Two." });
+    expect((await catalog.sync()).mode).toBe("incremental");
+  });
+
   it("AC-023: a renamed repository (same node_id) → one capability under the new name, no duplicate, the old id resolves to it", async () => {
     const fake = anaAccount();
     const catalog = await synced(fake);

@@ -15,6 +15,8 @@ export interface SyncConfig {
   forks: { countAsOwned: ForkPolicy };
   /** `owner/name` of zero, one or more toolkit repositories (FR-004); none is built in. */
   toolkits: string[];
+  /** Node id of each toolkit already resolved, keyed by lower-cased name; those match by id, so a rename keeps them (FD-011). */
+  toolkitIds?: Record<string, string>;
 }
 
 export const DEFAULT_SYNC_CONFIG: SyncConfig = { forks: { countAsOwned: "when_ahead" }, toolkits: [] };
@@ -77,7 +79,7 @@ export class SyncEngine {
   async run(options: SyncRunOptions = {}): Promise<SyncReport> {
     const catalog = new CatalogRepo(this.store);
     const report = new SyncReportBuilder();
-    const configKey = JSON.stringify(this.config);
+    const configKey = JSON.stringify({ forks: this.config.forks, toolkits: this.config.toolkits });
     for (const raw of this.sources) {
       const source = new BudgetedSource(raw, {
         ...(options.budget === undefined ? {} : { budget: options.budget }),
@@ -89,7 +91,8 @@ export class SyncEngine {
       const reconcile: ReconcileOptions = {
         forkPolicy: this.config.forks.countAsOwned,
         now: now.toISOString(),
-        toolkits: new Set(this.config.toolkits.map((name) => name.trim().toLowerCase())),
+        toolkits: new Set(this.config.toolkits.map((name) => name.trim().toLowerCase()).filter((name) => this.config.toolkitIds?.[name] === undefined)),
+        toolkitNodeIds: new Set(Object.values(this.config.toolkitIds ?? {})),
       };
       let outcome: SourceOutcome | null = null;
       let hint: ChangeHint | null = null;

@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-tools/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local capability catalog: sync, search, details, status and configuration as a TypeScript library.",
   "license": "Apache-2.0",
   "repository": {
@@ -28,7 +28,7 @@
     "zod": "4.6.7"
   },
   "peerDependencies": {
-    "@oh-my-tools/embeddings": "0.1.0"
+    "@oh-my-tools/embeddings": "0.1.1"
   },
   "peerDependenciesMeta": {
     "@oh-my-tools/embeddings": {

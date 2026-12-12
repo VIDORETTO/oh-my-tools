@@ -8,9 +8,8 @@ import { createGitHubClient } from "@oh-my-tools/source-github/client";
 import { createGitHubSource, RECONCILE_PAGE_SIZE, RECONCILE_SMALL_PAGE_SIZE, rateLimitWaitMs } from "@oh-my-tools/source-github/source";
 import { FakeGitHub } from "../../source-github/test/fake-github.ts";
 
-// Each GitHub request costs ~120 ms of timers on Windows even against the in-memory fake: the Bottleneck limiters inside
-// the Octokit plugins yield with setTimeout(0), which is ~15.6 ms there (1 ms on Linux). Tests that sync a few hundred
-// repositories therefore use the smallest account that shows the behaviour, and this timeout is only a safety margin.
+// The client adds no timer to a request that succeeds (FD-025), so the fake account costs ~0.1 ms per request even on Windows.
+// The generous timeout is only a safety margin for slow CI machines.
 vi.setConfig({ testTimeout: 30_000 });
 
 let dataDir: string;

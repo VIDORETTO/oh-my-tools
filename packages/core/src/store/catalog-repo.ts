@@ -194,6 +194,14 @@ export class CatalogRepo {
     this.store = store;
   }
 
+  /** Node id of the active repository called `fullName` (any case), or null. */
+  findNodeId(sourceId: string, fullName: string): string | null {
+    const row = this.store.db
+      .prepare("SELECT node_id FROM repositories WHERE source_id = ? AND status = 'active' AND lower(full_name) = lower(?)")
+      .get(sourceId, fullName) as { node_id: string } | undefined;
+    return row?.node_id ?? null;
+  }
+
   getRepository(nodeId: string): StoredRepository | null {
     const row = this.store.db
       .prepare(
@@ -268,7 +276,7 @@ export class CatalogRepo {
       const updateId = this.store.db.prepare("UPDATE capabilities SET id = ? WHERE repo_node_id = ? AND path = ?");
       for (const other of others) {
         if (written.has(other.path)) continue;
-        const id = publicId(repo.fullName, other.path);
+        const id = publicId(write.sourceId, repo.fullName, other.path);
         if (id === other.id) continue;
         this.moveId(repo.nodeId, other.path, other.id, id, write.now);
         updateId.run(id, repo.nodeId, other.path);
