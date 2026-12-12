@@ -26,7 +26,9 @@ function rewrite(json) {
       Object.entries(json.exports).map(([key, target]) => [key, { types: dtsOf(target), default: jsOf(target) }]),
     );
   }
-  if (json.bin !== undefined) json.bin = Object.fromEntries(Object.entries(json.bin).map(([name, target]) => [name, jsOf(target)]));
+  // A bin that is already JS (e.g. cli/bin/omt.mjs, which picks src or dist itself) stays as is:
+  // npm validates `bin` against the manifest before prepack runs, so it must exist in both forms.
+  if (json.bin !== undefined) json.bin = Object.fromEntries(Object.entries(json.bin).map(([name, target]) => [name, target.endsWith(".ts") ? jsOf(target) : target]));
   return json;
 }
 
@@ -35,7 +37,7 @@ if (process.argv[2] === "prepack") {
   const built = spawnSync("npm run build", { cwd: root, shell: true, stdio: "inherit" });
   if (built.status !== 0) throw new Error("build failed");
   const json = JSON.parse(readFileSync(manifest, "utf8"));
-  for (const target of Object.values(json.exports ?? {}).concat(Object.values(json.bin ?? {}))) {
+  for (const target of Object.values(json.exports ?? {}).concat(Object.values(json.bin ?? {}).filter((t) => t.endsWith(".ts")))) {
     if (!existsSync(join(pkgDir, jsOf(target)))) throw new Error(`${jsOf(target)} is missing after the build`);
   }
   copyFileSync(manifest, backup);
