@@ -8,7 +8,7 @@ import { resolveProject } from "@oh-my-tools/core";
 let base: string;
 
 beforeEach(() => {
-  base = realpathSync(mkdtempSync(join(tmpdir(), "omt-project-")));
+  base = realpathSync.native(mkdtempSync(join(tmpdir(), "omt-project-")));
 });
 afterEach(() => {
   rmSync(base, { recursive: true, force: true });

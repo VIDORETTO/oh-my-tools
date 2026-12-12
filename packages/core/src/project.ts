@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 
 export interface Project {
@@ -38,13 +38,22 @@ export function normalizeRemote(url: string): string | null {
   return `${host}/${path}`.toLowerCase();
 }
 
+/** Long, case-correct form of an existing path (expands Windows 8.3 names such as RUNNER~1), so ids stay stable. */
+function canonical(path: string): string {
+  try {
+    return realpathSync.native(path);
+  } catch {
+    return path;
+  }
+}
+
 /** The project of a working directory: the git root and its normalized remote; `null` outside a repository (spec, "Limits"). */
 export function resolveProject(cwd: string): Project | null {
   const dir = resolve(cwd);
   if (!existsSync(dir)) return null;
   const top = git(dir, ["rev-parse", "--show-toplevel"]);
   if (top === null || top === "") return null;
-  const root = resolve(top);
+  const root = canonical(resolve(top));
   const remote = git(root, ["remote", "get-url", "origin"]) ?? git(root, ["config", "--get-regexp", "^remote\\..*\\.url$"])?.split(/\s+/)[1] ?? null;
   const id = remote === null ? null : normalizeRemote(remote);
   return { id: id ?? root, root };
