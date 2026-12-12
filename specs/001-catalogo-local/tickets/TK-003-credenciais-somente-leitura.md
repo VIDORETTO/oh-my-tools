@@ -5,7 +5,7 @@ id: TK-003
 effort: 001-catalogo-local
 type: delivery
 status: done
-ticket_revision: 22
+ticket_revision: 24
 requires: ["TK-001"]
 requirement_refs: ["FR-001"]
 acceptance_refs: ["AC-001", "AC-002", "AC-046"]
@@ -15,8 +15,10 @@ owned_areas: ["packages/core/src/sources/credentials.ts", "packages/source-githu
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Toca segurança (vazamento de token, escrita na API) e integra subprocesso do gh, keyring nativo e ganchos do Octokit; precisa de diagnóstico cuidadoso."}
-last_update: Re-verified after FD-020 client change; reviewed by coordinator.
+last_update: Regression re-run after TK-016 and parallel workers (2026-12-10); changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

@@ -46,6 +46,10 @@ export interface HarnessContext {
   /** Extra directories adapters may write into besides `home` and `dataDir` (e.g. `$CODEX_HOME`). */
   extraRoots?: string[];
   clock?: () => Date;
+  /** Environment for harness-specific overrides (`CODEX_HOME`, `PI_CODING_AGENT_DIR`, `XDG_CONFIG_HOME`); empty by default. */
+  env?: Record<string, string | undefined>;
+  /** `process.platform` of the machine the harness runs on; defaults to the current one. */
+  platform?: string;
 }
 
 export interface Detection {
@@ -134,6 +138,8 @@ export interface PlanOptions {
   entry?: ManifestEntry | undefined;
   /** Overwrite a same-name entry omt does not own. */
   force: boolean;
+  /** Manifest entries of the other harnesses (some share files, e.g. the skill under ~/.agents/skills). */
+  others: ManifestEntry[];
 }
 
 /** One coding agent (Claude Code, Codex, ...). Adapters hold harness knowledge; the engine holds manifest, dry-run and idempotence. */

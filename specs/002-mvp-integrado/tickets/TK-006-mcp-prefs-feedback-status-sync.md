@@ -1,22 +1,26 @@
 ---
 schema: hybrid/ticket
-schema_version: "1.0"
+schema_version: 1.0
 id: TK-006
 effort: 002-mvp-integrado
 type: delivery
-status: ready
-ticket_revision: 1
-requires: [TK-002, TK-003, TK-004]
-requirement_refs: [FR-001, FR-002, FR-009, FR-011, FR-013, FR-014]
-acceptance_refs: [AC-004, AC-008, AC-010, AC-013, AC-015, AC-016, AC-017]
+status: done
+ticket_revision: 4
+requires: ["TK-002", "TK-003", "TK-004"]
+requirement_refs: ["FR-001", "FR-002", "FR-009", "FR-011", "FR-013", "FR-014"]
+acceptance_refs: ["AC-004", "AC-008", "AC-010", "AC-013", "AC-015", "AC-016", "AC-017"]
 spec_revision: 1
 plan_revision: 1
-owned_areas: [packages/mcp, packages/cli/src/commands/mcp.ts, packages/cli/test/mcp-process.test.ts, packages/core/src/status.ts]
-shared_resources: [core-exports]
-verification_status: not_run
-review_status: pending
-recommendation: {"model_pair":"Terra/Sonnet","reasoning_effort":"medium","execution_mode":"direct","reason":"Liga módulos já prontos às 3 ferramentas restantes; a parte delicada é a sync em segundo plano sem bloquear o handshake e sem tocar o stdout."}
+owned_areas: ["packages/mcp", "packages/cli/src/commands/mcp.ts", "packages/cli/test/mcp-process.test.ts", "packages/core/src/status.ts"]
+shared_resources: ["core-exports"]
+verification_status: passed
+review_status: passed
+recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Liga módulos já prontos às 3 ferramentas restantes; a parte delicada é a sync em segundo plano sem bloquear o handshake e sem tocar o stdout."}
+last_update: "Reviewed by coordinator (round 3 integrated: 570 tests)."
 ---
+
+
+
 
 # TK-006 — MCP: manage_preferences, record_feedback, catalog_status, eventos suggested e sync preguiçosa
 

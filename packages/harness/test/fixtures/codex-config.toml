@@ -1,0 +1,31 @@
+# Shape captured from codex-cli 0.172.0 on Windows (names and paths replaced with fictional ones).
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+model = "example-model"
+model_provider = "openai"
+
+notify = [ "C:\\Program Files\\WindowsApps\\Example.Codex_1.0.0.0_x64__abc\\app\\notify.exe", "turn-ended" ]
+
+[projects."c:\\users\\ana\\work\\alpha"]
+trust_level = "trusted"
+
+[projects.'C:\Users\Ana\Documents\beta']
+trust_level = "trusted"
+
+[plugins."example-skills@example"]
+enabled = true
+
+# My own server, keep it.
+[mcp_servers.node_repl]
+args = []
+command = 'C:\Program Files\WindowsApps\Example.Codex_1.0.0.0_x64__abc\app\node_repl.exe'
+env_vars = ["EXAMPLE_PIPE_PATH", "EXAMPLE_EXECUTOR_ID"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+EXAMPLE_TIMEOUT_MS = "1000"
+EXAMPLE_HOME = 'C:\Users\Ana\.codex'
+
+[mcp_servers.github]
+url = "https://example.invalid/mcp/"
+env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]

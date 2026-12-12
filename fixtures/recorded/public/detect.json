@@ -2,16 +2,16 @@
   "viewer": {
     "login": "fixture-user",
     "starredRepositories": {
-      "totalCount": 153,
+      "totalCount": 154,
       "edges": [
         {
-          "starredAt": "2026-12-09T14:51:47Z",
+          "starredAt": "2026-12-11T17:10:25Z",
           "node": {
-            "id": "MDEwOlJlcG9zaXRvcnkyNTc3OTE1MDE=",
-            "nameWithOwner": "diced/zipline",
+            "id": "MDEwOlJlcG9zaXRvcnkxODY0MjMz",
+            "nameWithOwner": "frappe/erpnext",
             "isPrivate": false,
-            "pushedAt": "2026-12-08T15:23:35Z",
-            "updatedAt": "2026-12-09T14:51:47Z"
+            "pushedAt": "2026-12-12T12:47:07Z",
+            "updatedAt": "2026-12-12T12:43:12Z"
           }
         }
       ]
@@ -23,9 +23,9 @@
   },
   "rateLimit": {
     "cost": 1,
-    "remaining": 4966,
-    "resetAt": "2026-12-11T02:11:07Z",
+    "remaining": 4915,
+    "resetAt": "2026-12-12T13:41:51Z",
     "limit": 5000,
-    "used": 34
+    "used": 85
   }
 }

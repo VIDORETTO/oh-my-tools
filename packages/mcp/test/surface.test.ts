@@ -10,8 +10,8 @@ afterEach(async () => {
   await session.close();
 });
 
-/** Tools registered so far; TK-006 raises this to 5 and the budget stays at 1.500 tokens (NFR-06). */
-export const EXPECTED_TOOLS = ["find_capabilities", "get_capability"];
+/** All 5 tools (OT-002); their definitions stay within 1.500 tokens (NFR-06). */
+export const EXPECTED_TOOLS = ["find_capabilities", "get_capability", "manage_preferences", "record_feedback", "catalog_status"];
 export const TOOL_BUDGET_TOKENS = 1500;
 
 describe("server surface", () => {
@@ -19,6 +19,12 @@ describe("server surface", () => {
     const { tools } = await session.client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([...EXPECTED_TOOLS].sort());
     expect(estimateTokens(JSON.stringify(tools))).toBeLessThanOrEqual(TOOL_BUDGET_TOKENS);
+  });
+
+  it("annotations tell harnesses which tools need approval: reads are read-only, writes are not", async () => {
+    const { tools } = await session.client.listTools();
+    const readOnly = Object.fromEntries(tools.map((tool) => [tool.name, tool.annotations?.readOnlyHint]));
+    expect(readOnly).toEqual({ find_capabilities: true, get_capability: true, manage_preferences: false, record_feedback: false, catalog_status: false });
   });
 
   it("AC-004: instructions treat the user's request as the trigger and do not invite unprompted suggestions", async () => {

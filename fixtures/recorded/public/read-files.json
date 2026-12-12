@@ -21,10 +21,10 @@
     },
     "rateLimit": {
       "cost": 1,
-      "remaining": 4937,
-      "resetAt": "2026-12-11T01:47:23Z",
+      "remaining": 4803,
+      "resetAt": "2026-12-12T13:41:51Z",
       "limit": 5000,
-      "used": 63
+      "used": 197
     }
   }
 }

@@ -47,3 +47,21 @@ export function hasTomlTable(text: string, table: string): boolean {
   const escaped = table.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\./g, "\\s*\\.\\s*");
   return new RegExp(`^[ \\t]*\\[\\s*${escaped}\\s*\\]`, "m").test(text);
 }
+
+/** Removes a `[table]` and its `[table.sub]` tables (header to the next unrelated header). Used only for `--force` over a hand-written entry. */
+export function removeTomlTable(text: string, table: string): string {
+  const lines = text.split(/(?<=\n)/);
+  const header = /^[ \t]*\[\[?\s*([^\]]+?)\s*\]\]?[ \t]*(?:#.*)?\r?\n?$/;
+  const normalize = (name: string): string => name.replace(/\s*\.\s*/g, ".");
+  let skipping = false;
+  const kept: string[] = [];
+  for (const line of lines) {
+    const match = header.exec(line);
+    if (match !== null) {
+      const name = normalize(match[1]!);
+      skipping = name === table || name.startsWith(`${table}.`);
+    }
+    if (!skipping) kept.push(line);
+  }
+  return kept.join("");
+}

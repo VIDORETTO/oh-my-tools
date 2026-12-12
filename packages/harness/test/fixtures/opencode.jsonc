@@ -1,0 +1,20 @@
+{
+  // Shape captured from opencode v2.4.2 on Windows: V1 flat entries and V2 mcp.servers coexist.
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "permission": { "*": "ask", "webfetch": "allow" },
+  "mcp": {
+    // V1 entry (flat)
+    "legacy-tool": {
+      "type": "local",
+      "command": ["node", "C:/tools/legacy/server.js"],
+      "environment": { "EXAMPLE_KEY": "{env:EXAMPLE_KEY}" },
+      "timeout": 60000,
+      "enabled": true
+    },
+    "remote-docs": { "type": "remote", "url": "https://example.invalid/mcp", "enabled": true },
+    "servers": {
+      "my-v2-tool": { "type": "local", "command": ["node", "C:/tools/v2/server.js", "--stdio"] },
+    }
+  }
+}

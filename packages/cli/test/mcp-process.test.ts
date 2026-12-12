@@ -44,7 +44,7 @@ async function rawSession(requests: object[], waitForIds: number[]): Promise<str
 }
 
 describe("omt mcp (real process)", () => {
-  it("AC-004: every stdout line is JSON-RPC, the two tools are listed and the instructions come in the 2025 initialize", async () => {
+  it("AC-004: every stdout line is JSON-RPC, the five tools are listed and the instructions come in the 2025 initialize", async () => {
     const lines = await rawSession(
       [
         { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "raw", version: "0" } } },
@@ -59,8 +59,8 @@ describe("omt mcp (real process)", () => {
     const init = messages.find((message) => message.id === 1)!.result as { instructions?: string };
     expect(init.instructions).toMatch(/find_capabilities/);
     const tools = (messages.find((message) => message.id === 2)!.result as { tools: { name: string }[] }).tools;
-    expect(tools.map((tool) => tool.name).sort()).toEqual(["find_capabilities", "get_capability"]);
-    // Definitions budget (NFR-06): measured on what is registered; TK-006 completes the 5.
+    expect(tools.map((tool) => tool.name).sort()).toEqual(["catalog_status", "find_capabilities", "get_capability", "manage_preferences", "record_feedback"]);
+    // Definitions budget (NFR-06, OT-002): the 5 tools.
     expect(estimateTokens(JSON.stringify(tools))).toBeLessThanOrEqual(1500);
   });
 
@@ -85,7 +85,7 @@ describe("omt mcp (real process)", () => {
     await client.connect(transport);
     try {
       expect(client.getProtocolEra()).toBe("legacy");
-      expect((await client.listTools()).tools).toHaveLength(2);
+      expect((await client.listTools()).tools).toHaveLength(5);
     } finally {
       await client.close();
     }

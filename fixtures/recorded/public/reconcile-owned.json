@@ -8,92 +8,6 @@
       },
       "nodes": [
         {
-          "id": "R_kgDOVvsnAg",
-          "nameWithOwner": "fixture-user/agentes-chat",
-          "name": "agentes-chat",
-          "owner": {
-            "login": "fixture-user"
-          },
-          "url": "https://github.com/fixture-user/agentes-chat",
-          "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGPL-3.0.",
-          "homepageUrl": "https://agentes.chat",
-          "isPrivate": false,
-          "isFork": true,
-          "isArchived": false,
-          "isTemplate": false,
-          "isEmpty": false,
-          "pushedAt": "2026-12-10T19:01:11Z",
-          "updatedAt": "2026-11-16T03:09:26Z",
-          "stargazerCount": 0,
-          "forkCount": 0,
-          "primaryLanguage": {
-            "name": "TypeScript"
-          },
-          "languages": {
-            "edges": [
-              {
-                "size": 92612168,
-                "node": {
-                  "name": "TypeScript"
-                }
-              },
-              {
-                "size": 2309355,
-                "node": {
-                  "name": "CSS"
-                }
-              },
-              {
-                "size": 796190,
-                "node": {
-                  "name": "Rust"
-                }
-              },
-              {
-                "size": 525866,
-                "node": {
-                  "name": "JavaScript"
-                }
-              },
-              {
-                "size": 205318,
-                "node": {
-                  "name": "Swift"
-                }
-              }
-            ]
-          },
-          "repositoryTopics": {
-            "nodes": []
-          },
-          "licenseInfo": {
-            "spdxId": "AGPL-3.0",
-            "name": "GNU Affero General Public License v3.0"
-          },
-          "latestRelease": null,
-          "parent": {
-            "id": "R_kgDOVnleRw",
-            "nameWithOwner": "agentes-chat/agentes-chat",
-            "defaultBranchRef": {
-              "name": "main"
-            }
-          },
-          "defaultBranchRef": {
-            "name": "main",
-            "target": {
-              "oid": "e7c9ab616335c531ea013fcdec9220db19141328"
-            }
-          },
-          "readme": {
-            "oid": "a86340a23b1b7077537b047fdbcc65e62a5c3837",
-            "byteSize": 11118,
-            "isBinary": false,
-            "isTruncated": false,
-            "text": "README text omitted from the public fixture."
-          },
-          "readmeLower": null
-        },
-        {
           "id": "R_kgDOWKL_9g",
           "nameWithOwner": "fixture-user/DougBot",
           "name": "DougBot",
@@ -108,7 +22,7 @@
           "isArchived": false,
           "isTemplate": false,
           "isEmpty": false,
-          "pushedAt": "2026-12-10T12:20:04Z",
+          "pushedAt": "2026-12-11T23:15:57Z",
           "updatedAt": "2026-12-10T13:24:45Z",
           "stargazerCount": 0,
           "forkCount": 0,
@@ -118,19 +32,19 @@
           "languages": {
             "edges": [
               {
-                "size": 100733058,
+                "size": 102246723,
                 "node": {
                   "name": "TypeScript"
                 }
               },
               {
-                "size": 3276683,
+                "size": 3314858,
                 "node": {
                   "name": "CSS"
                 }
               },
               {
-                "size": 831048,
+                "size": 838093,
                 "node": {
                   "name": "JavaScript"
                 }
@@ -167,12 +81,98 @@
           "defaultBranchRef": {
             "name": "main",
             "target": {
-              "oid": "de41d493208acaea6da87bab85d9e14ac9c927c1"
+              "oid": "153b2b26e79a148a5a2ce4e9f9455ace0b61ba5d"
             }
           },
           "readme": {
             "oid": "517d1098c2c74d1e2687a23878553beb8cc96d7b",
             "byteSize": 1908,
+            "isBinary": false,
+            "isTruncated": false,
+            "text": "README text omitted from the public fixture."
+          },
+          "readmeLower": null
+        },
+        {
+          "id": "R_kgDOVvsnAg",
+          "nameWithOwner": "fixture-user/agentes-chat",
+          "name": "agentes-chat",
+          "owner": {
+            "login": "fixture-user"
+          },
+          "url": "https://github.com/fixture-user/agentes-chat",
+          "description": "Open-source, self-hosted Slack alternative where your team and AI agents work together in channels and DMs. Agents run on Claude, ChatGPT/Codex, Gemini or Grok, with MCP tools, their own computer and browser, routines, memory and approvals. Web, desktop and phone apps. Docker Compose + Postgres. AGPL-3.0.",
+          "homepageUrl": "https://agentes.chat",
+          "isPrivate": false,
+          "isFork": true,
+          "isArchived": false,
+          "isTemplate": false,
+          "isEmpty": false,
+          "pushedAt": "2026-12-11T17:38:23Z",
+          "updatedAt": "2026-11-16T03:09:26Z",
+          "stargazerCount": 0,
+          "forkCount": 0,
+          "primaryLanguage": {
+            "name": "TypeScript"
+          },
+          "languages": {
+            "edges": [
+              {
+                "size": 93566318,
+                "node": {
+                  "name": "TypeScript"
+                }
+              },
+              {
+                "size": 2370722,
+                "node": {
+                  "name": "CSS"
+                }
+              },
+              {
+                "size": 796190,
+                "node": {
+                  "name": "Rust"
+                }
+              },
+              {
+                "size": 543372,
+                "node": {
+                  "name": "JavaScript"
+                }
+              },
+              {
+                "size": 205318,
+                "node": {
+                  "name": "Swift"
+                }
+              }
+            ]
+          },
+          "repositoryTopics": {
+            "nodes": []
+          },
+          "licenseInfo": {
+            "spdxId": "AGPL-3.0",
+            "name": "GNU Affero General Public License v3.0"
+          },
+          "latestRelease": null,
+          "parent": {
+            "id": "R_kgDOVnleRw",
+            "nameWithOwner": "agentes-chat/agentes-chat",
+            "defaultBranchRef": {
+              "name": "main"
+            }
+          },
+          "defaultBranchRef": {
+            "name": "main",
+            "target": {
+              "oid": "9443903dec9f4e5953ee894fae031efdf7acbac2"
+            }
+          },
+          "readme": {
+            "oid": "a86340a23b1b7077537b047fdbcc65e62a5c3837",
+            "byteSize": 11118,
             "isBinary": false,
             "isTruncated": false,
             "text": "README text omitted from the public fixture."
@@ -194,7 +194,7 @@
           "isArchived": false,
           "isTemplate": false,
           "isEmpty": false,
-          "pushedAt": "2026-12-10T12:19:57Z",
+          "pushedAt": "2026-12-11T12:08:59Z",
           "updatedAt": "2026-11-29T04:21:17Z",
           "stargazerCount": 0,
           "forkCount": 0,
@@ -204,7 +204,7 @@
           "languages": {
             "edges": [
               {
-                "size": 232744889,
+                "size": 232637919,
                 "node": {
                   "name": "TypeScript"
                 }
@@ -216,19 +216,19 @@
                 }
               },
               {
-                "size": 1178238,
+                "size": 1190263,
                 "node": {
                   "name": "Kotlin"
                 }
               },
               {
-                "size": 1171671,
+                "size": 1186254,
                 "node": {
                   "name": "Swift"
                 }
               },
               {
-                "size": 706684,
+                "size": 709788,
                 "node": {
                   "name": "Astro"
                 }
@@ -253,7 +253,7 @@
           "defaultBranchRef": {
             "name": "main",
             "target": {
-              "oid": "21ac11ad4208a8f314f0a03a0fb1349bc3569169"
+              "oid": "7d2a45de747bd3e04f1759ee479c75d75e3ed850"
             }
           },
           "readme": {
@@ -394,9 +394,9 @@
   },
   "rateLimit": {
     "cost": 1,
-    "remaining": 4900,
-    "resetAt": "2026-12-11T02:11:07Z",
+    "remaining": 4804,
+    "resetAt": "2026-12-12T13:41:51Z",
     "limit": 5000,
-    "used": 100
+    "used": 196
   }
 }

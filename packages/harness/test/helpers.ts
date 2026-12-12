@@ -13,6 +13,8 @@ export interface FakeEnv {
   ctx: HarnessContext;
   /** Make `claude` startable (default) or absent from PATH. */
   setClaude(present: boolean): void;
+  /** Make another harness binary (codex, opencode, pi, omp) answer `--version`. */
+  setBinary(name: string, present: boolean): void;
   cleanup(): void;
 }
 
@@ -27,10 +29,12 @@ export function fakeEnv(): FakeEnv {
   mkdirSync(home, { recursive: true });
   const calls: string[][] = [];
   let claudePresent = true;
+  const binaries = new Set<string>();
   const claudeJson = join(home, ".claude.json");
   const readJson = (): Record<string, any> => (existsSync(claudeJson) ? JSON.parse(readFileSync(claudeJson, "utf8")) : {});
   const exec: ExecFn = async (command, args) => {
     calls.push([command, ...args]);
+    if (command !== "claude" && binaries.has(command) && args[0] === "--version") return { code: 0, stdout: "1.0.0\n", stderr: "" };
     if (command !== "claude" || !claudePresent) throw Object.assign(new Error(`spawn ${command} ENOENT`), { code: "ENOENT" });
     if (args[0] === "--version") return { code: 0, stdout: "2.1.345\n", stderr: "" };
     if (args[0] === "mcp" && args[1] === "add-json") {
@@ -56,9 +60,13 @@ export function fakeEnv(): FakeEnv {
     home,
     dataDir,
     calls,
-    ctx: { home, dataDir, fs: nodeFs, exec, mcp: FAKE_MCP, skill: FAKE_SKILL },
+    ctx: { home, dataDir, fs: nodeFs, exec, mcp: FAKE_MCP, skill: FAKE_SKILL, platform: "linux" },
     setClaude(present) {
       claudePresent = present;
+    },
+    setBinary(name, present) {
+      if (present) binaries.add(name);
+      else binaries.delete(name);
     },
     cleanup: () => rmSync(root, { recursive: true, force: true }),
   };

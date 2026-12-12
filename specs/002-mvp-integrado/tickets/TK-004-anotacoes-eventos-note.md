@@ -5,7 +5,7 @@ id: TK-004
 effort: 002-mvp-integrado
 type: delivery
 status: done
-ticket_revision: 4
+ticket_revision: 6
 requires: ["TK-001"]
 requirement_refs: ["FR-010", "FR-011", "FR-019"]
 acceptance_refs: ["AC-012", "AC-013", "AC-014"]
@@ -16,8 +16,10 @@ shared_resources: ["cli-registry", "core-exports"]
 verification_status: passed
 review_status: passed
 recommendation: {"model_pair": "Terra/Sonnet", "reasoning_effort": "medium", "execution_mode": "direct", "reason": "Migração que recria a view do FTS e os gatilhos, mais o texto vetorial; exige cuidado com o catalog_version do ADR-015, mas o comportamento tem exemplos literais."}
-last_update: "Reviewed by coordinator (round 2 integrated: 469 tests, eval 0.86/0.75/0.96)."
+last_update: Regression re-run after later F2 tickets; changed shared code reviewed by the coordinator.
 ---
+
+
 
 
 

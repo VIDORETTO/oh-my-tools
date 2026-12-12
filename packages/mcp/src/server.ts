@@ -1,12 +1,44 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-import { estimateTokens, FindResultSchema, formatCompact, formatFindText, isOmtError, SHOW_LEVELS } from "@oh-my-tools/core";
-import type { Catalog, ShowLevel } from "@oh-my-tools/core";
+import {
+  appendAudit,
+  createFeedback,
+  createPreferenceStore,
+  estimateTokens,
+  FindResultSchema,
+  formatCompact,
+  formatFindText,
+  SHOW_LEVELS,
+  type Catalog,
+  type Feedback,
+  type PreferenceStore,
+  type Project,
+  type ShowLevel,
+} from "@oh-my-tools/core";
 import pkg from "../package.json" with { type: "json" };
+import type { BackgroundSync } from "./background-sync.ts";
+import { registerFeedbackTool } from "./feedback-tool.ts";
+import { registerPreferencesTool } from "./preferences-tool.ts";
+import { registerStatusTool } from "./status-tool.ts";
+import { failure, ok, type ToolContext, type ToolResult } from "./tools-support.ts";
 
-/** What the server needs from the world. TK-006 adds more members (preferences, feedback, data dir). */
+/** What the server needs from the world. */
 export interface OmtServerDeps {
-  catalog: Pick<Catalog, "find" | "show">;
+  catalog: Catalog;
+  /**
+   * The ONE preference store of the process, created with `session: true`. The same instance must be given to
+   * `createCatalog({ preferences })`, so a session preference changes what `find_capabilities` returns.
+   * Absent: a private one (tests that never touch preferences).
+   */
+  preferences?: PreferenceStore;
+  /** Notes and `suggested`/`accepted`/`rejected` events. Absent: over `catalog.paths.dataDir`. */
+  feedback?: Feedback;
+  /** The working project at server start (`resolveProject(cwd)`); recorded in events and applied by `find`. */
+  project?: Project | null;
+  /** Starts a sync without waiting; `catalog_status` action `sync`. Absent: that action says no source is configured. */
+  sync?: BackgroundSync;
+  /** Called after `manage_preferences` changed `config.toml`, so the host can rebuild what read it at creation (the hidden sources). */
+  onConfigChanged?: () => void;
   version?: string;
 }
 
@@ -18,20 +50,19 @@ const DEFAULT_LIMIT = 5;
 export const INSTRUCTIONS = [
   "oh-my-tools finds the skills, agents, MCP servers and tools the user already has.",
   "Call find_capabilities when the user asks which tool to use, or says what they want to accomplish and wants an existing capability for it. Call get_capability to see how to install or run a result.",
+  "Use manage_preferences, record_feedback and catalog_status only when the user asks to change preferences or sources, give feedback on a result, or see the catalog state.",
   "Do not search or suggest capabilities unless the user asks. Report results with origin and why; the user decides.",
 ].join("\n");
 
-type ToolResult = { content: { type: "text"; text: string }[]; structuredContent?: Record<string, unknown>; isError?: true };
-
-function failure(error: unknown): ToolResult {
-  if (!isOmtError(error)) throw error;
-  const detail = { code: error.code, message: error.message, ...(error.hint ? { hint: error.hint } : {}), ...(error.suggestions ? { suggestions: error.suggestions } : {}) };
-  return { isError: true, content: [{ type: "text", text: `${error.code}: ${error.message}` }], structuredContent: { error: detail } };
-}
-
 export function createOmtServer(deps: OmtServerDeps): McpServer {
-  const server = new McpServer({ name: "oh-my-tools", version: deps.version ?? pkg.version },
-    { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "oh-my-tools", version: deps.version ?? pkg.version }, { instructions: INSTRUCTIONS });
+  const dataDir = deps.catalog.paths.dataDir;
+  const project = deps.project ?? null;
+  const preferences = deps.preferences ?? createPreferenceStore({ dataDir, project, session: true });
+  const feedback = deps.feedback ?? createFeedback({ dataDir });
+  /** The client's name from the handshake (e.g. `claude-code`), when it gave one. */
+  const harness = (): string | undefined => server.server.getClientVersion()?.name;
+  const stderr = (message: string) => process.stderr.write(`omt mcp: ${message}\n`);
 
   server.registerTool(
     "find_capabilities",
@@ -44,11 +75,20 @@ export function createOmtServer(deps: OmtServerDeps): McpServer {
         limit: z.number().int().min(1).max(50).optional().describe(`Most results (default ${DEFAULT_LIMIT}).`),
       }),
       outputSchema: FindResultSchema,
+      // Read-only for the user: the `suggested` event is bookkeeping in omt's own data, so harnesses must not ask approval for every search.
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ goal, limit }): Promise<ToolResult> => {
       try {
-        const result = await deps.catalog.find({ goal, limit: limit ?? DEFAULT_LIMIT });
+        const result = await deps.catalog.find({ goal, limit: limit ?? DEFAULT_LIMIT }, deps.project === undefined ? {} : { project: deps.project });
+        // Each item shown is a `suggested` event (FR-011). A failure here never costs the user the answer.
+        for (const item of result.items) {
+          try {
+            feedback.recordEvent({ type: "suggested", capabilityId: item.id, ...(project === null ? {} : { project: project.id }), ...(harness() === undefined ? {} : { harness: harness()! }) });
+          } catch (error) {
+            stderr(`could not record the suggestion of ${item.id}: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        }
         const full = formatFindText(result);
         const text = estimateTokens(full) <= FIND_TEXT_MAX_TOKENS ? full : formatCompact(result, { maxTokens: FIND_TEXT_MAX_TOKENS });
         return { content: [{ type: "text", text }], structuredContent: result };
@@ -72,12 +112,17 @@ export function createOmtServer(deps: OmtServerDeps): McpServer {
     async ({ id, level }): Promise<ToolResult> => {
       try {
         const shown = await deps.catalog.show(id, { level: level ?? "summary" });
-        return { content: [{ type: "text", text: JSON.stringify(shown, null, 2) }], structuredContent: shown as unknown as Record<string, unknown> };
+        return ok(shown as unknown as Record<string, unknown>);
       } catch (error) {
         return failure(error);
       }
     },
   );
+
+  const context = { server, deps, preferences, feedback, project, harness, audit: (action: string, summary: string, details?: Record<string, unknown>) => appendAudit(dataDir, { action, summary, ...(details === undefined ? {} : { details }) }) };
+  registerPreferencesTool(context);
+  registerFeedbackTool(context);
+  registerStatusTool(context);
 
   const uriId = (variable: string | string[] | undefined): string => decodeURIComponent(Array.isArray(variable) ? (variable[0] ?? "") : (variable ?? ""));
   server.registerResource(
@@ -89,6 +134,9 @@ export function createOmtServer(deps: OmtServerDeps): McpServer {
       return { contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(shown, null, 2) }] };
     },
   );
+  server.registerResource("preferences", "omt://preferences", { title: "Preferences", description: "The preferences in effect: global, this project and this session.", mimeType: "application/json" }, (uri) => ({
+    contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify({ preferences: preferences.list() }, null, 2) }],
+  }));
 
   server.registerPrompt(
     "omt-find",
